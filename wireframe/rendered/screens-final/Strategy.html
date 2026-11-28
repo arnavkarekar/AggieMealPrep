@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AggieMealPrep — Strategy</title>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../v2.css">
+<style>
+@font-face{font-family:"Manrope";src:url(../fonts/manrope.woff2) format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
+body{margin:0;background:#F4F4F4;display:flex;justify-content:center;}
+</style>
+</head>
+<body>
+<div class="amp phone" data-theme="light" style="min-height:960px">
+  <header class="p-head">
+    <div><span class="eyebrow">Your plan</span><h1>Strategy</h1></div>
+  </header>
+  <main class="p-body">
+
+    <div class="chip" style="background:var(--brand-soft);border-color:transparent;color:var(--brand-text);font-weight:600;">Goal: Lose 1 lb / week</div>
+
+    <section class="card" aria-label="How your target was set">
+      <div class="sec-t"><h2>How we set your target</h2></div>
+      <svg class="bigchart" viewBox="0 0 320 70" style="height:70px;margin-top:0;" preserveAspectRatio="none">
+        <path d="M4,20 L50,24 L96,18 L142,28 L188,22 L234,30 L280,24 L316,32" fill="none" stroke="var(--exp)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+      <p style="font-size:13.5px;color:var(--muted);line-height:1.6;margin-top:10px;">
+        Based on your logged weight and intake, we estimate you burn about <b style="color:var(--ink);font-weight:600;">2,350 kcal</b> a day. To lose <b style="color:var(--ink);font-weight:600;">1 lb a week</b>, we set your target <b style="color:var(--ink);font-weight:600;">500 kcal</b> below that — a pace that keeps enough protein and energy for campus life.
+      </p>
+      <div class="eq" style="margin-top:14px;">
+        <div class="t"><b>2,350</b><span><i style="background:var(--exp)"></i>Expenditure</span></div>
+        <span class="op" aria-hidden="true">−</span>
+        <div class="t"><b>500</b><span>Deficit</span></div>
+        <span class="op" aria-hidden="true">=</span>
+        <div class="t"><b>1,850</b><span>Target</span></div>
+      </div>
+    </section>
+
+    <section class="card" aria-label="This week's targets">
+      <div class="sec-t"><h2>This Week's Targets</h2></div>
+      <div class="prog">
+        <div class="pcol"><div class="kt">1850</div><div class="blk" style="height:46%;background:var(--p);color:var(--on-p)">165g</div><div class="blk" style="height:34%;background:var(--f);color:var(--on-f)">62g</div><div class="dl">S</div></div>
+        <div class="pcol"><div class="kt">1850</div><div class="blk" style="height:46%;background:var(--p);color:var(--on-p)">165g</div><div class="blk" style="height:34%;background:var(--f);color:var(--on-f)">62g</div><div class="dl">M</div></div>
+        <div class="pcol"><div class="kt">1850</div><div class="blk" style="height:46%;background:var(--p);color:var(--on-p)">165g</div><div class="blk" style="height:34%;background:var(--f);color:var(--on-f)">62g</div><div class="dl">T</div></div>
+        <div class="pcol"><div class="kt">1850</div><div class="blk" style="height:46%;background:var(--p);color:var(--on-p)">165g</div><div class="blk" style="height:34%;background:var(--f);color:var(--on-f)">62g</div><div class="dl">W</div></div>
+        <div class="pcol"><div class="kt">1850</div><div class="blk" style="height:46%;background:var(--p);color:var(--on-p)">165g</div><div class="blk" style="height:34%;background:var(--f);color:var(--on-f)">62g</div><div class="dl">T</div></div>
+        <div class="pcol"><div class="kt">1850</div><div class="blk" style="height:46%;background:var(--p);color:var(--on-p)">165g</div><div class="blk" style="height:34%;background:var(--f);color:var(--on-f)">62g</div><div class="dl">F</div></div>
+        <div class="pcol"><div class="kt">1850</div><div class="blk" style="height:46%;background:var(--p);color:var(--on-p)">165g</div><div class="blk" style="height:34%;background:var(--f);color:var(--on-f)">62g</div><div class="dl">S</div></div>
+      </div>
+    </section>
+
+    <p style="font-size:12px;color:var(--muted);text-align:center;margin:4px 0 10px;">Recalculates every Sunday from your logged weight and intake.</p>
+    <button class="btn line block">Adjust Strategy</button>
+
+  </main>
+  <nav class="v2-tabs" aria-label="Main">
+    <a href="Dashboard.html"><svg class="i" viewBox="0 0 24 24"><path d="M4 4h7v7H4z M13 4h7v7h-7z M4 13h7v7H4z M13 13h7v7h-7z"></path></svg>Dashboard</a>
+    <a href="FoodLog.html"><svg class="i" viewBox="0 0 24 24"><path d="M6 3h10a2 2 0 0 1 2 2v16l-3-2-3 2-3-2-3 2V5a2 2 0 0 1 2-2z M9 8h6 M9 12h6 M9 16h3"></path></svg>Food Log</a><a href="AddFood.html" class="tab-plus" aria-label="Log food"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14 M5 12h14"></path></svg></a>
+    <a href="Strategy.html" class="on"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="6" r="2.5"></circle><circle cx="6" cy="17" r="2.5"></circle><circle cx="18" cy="17" r="2.5"></circle><path d="M11 8.2l-3.8 6.6 M13 8.2l3.8 6.6 M8.5 17h7"></path></svg>Strategy</a>
+    <a href="More.html"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M8 12h.01 M12 12h.01 M16 12h.01"></path></svg>More</a>
+  </nav>
+</div>
+</body>
+</html>

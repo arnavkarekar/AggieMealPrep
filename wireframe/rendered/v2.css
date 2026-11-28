@@ -1,0 +1,80 @@
+/* AggieMealPrep v2 concepts — supplemental components, layered on tokens.css.
+   Reuses brand/macro tokens from .amp; adds only what tokens.css doesn't have. */
+
+.v2-tag{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;letter-spacing:0.04em;
+  text-transform:uppercase;color:var(--brand-text);background:var(--brand-soft);padding:4px 10px;border-radius:999px;}
+
+/* gauge arc (Dashboard A / Strategy B) — viewBox is cropped to the arc's
+   actual bounds (13px to 181px of a 220-tall circle) so the wrapper's
+   height matches what's drawn; the old 220/130 mismatch let the arc's
+   bottom third overlap the content below it. */
+.gaugewrap{position:relative;width:220px;height:196px;margin:0 auto;}
+.gaugewrap svg{width:220px;height:196px;position:absolute;top:0;left:0;}
+.gaugewrap .mid{position:absolute;left:0;right:0;top:64px;display:flex;flex-direction:column;align-items:center;}
+.gaugewrap .mid b{font-size:34px;font-weight:700;letter-spacing:-0.03em;line-height:1;}
+.gaugewrap .mid span{font-size:12.5px;color:var(--muted);margin-top:4px;text-align:center;}
+
+/* timeline rail (Food Log A) */
+.rail{display:flex;flex-direction:column;}
+.rail-day{display:flex;gap:14px;position:relative;}
+.rail-day:not(:last-child)::before{content:"";position:absolute;left:21px;top:38px;bottom:-14px;width:2px;background:var(--line-strong);}
+.rail-date{width:42px;flex:none;text-align:center;padding-top:2px;}
+.rail-date b{display:block;font-size:19px;font-weight:700;letter-spacing:-0.02em;}
+.rail-date span{font-size:10.5px;color:var(--muted);font-weight:500;}
+.rail-date.today b{color:var(--brand-text);}
+.rail-events{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px;padding-bottom:18px;}
+.rail-card{border-radius:14px;background:var(--surface);box-shadow:var(--shadow);padding:10px 14px;
+  border-left:3px solid var(--brand);display:flex;justify-content:space-between;align-items:center;gap:10px;}
+.amp[data-theme="light"] .rail-card{border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line);}
+.rail-card .nm{min-width:0;}
+.rail-card .nm b{display:block;font-size:13.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.rail-card .nm span{font-size:11.5px;color:var(--muted);}
+.rail-card .kc{text-align:right;font-size:13.5px;font-weight:600;flex:none;}
+.rail-card .kc small{display:block;font-size:10.5px;color:var(--muted);font-weight:400;}
+.rail-empty{font-size:12px;color:var(--muted);padding:8px 2px 18px;}
+
+/* month grid (Food Log B) */
+.cal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
+.cal-head b{font-size:16px;font-weight:700;}
+.cal-dow{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-bottom:4px;}
+.cal-dow span{text-align:center;font-size:10.5px;color:var(--muted);font-weight:600;}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;}
+.cal-cell{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  border-radius:10px;font-size:13px;gap:3px;border:1.5px solid transparent;color:var(--ink);}
+.cal-cell.muted{color:var(--muted);}
+.cal-cell.today{border-color:var(--brand-text);background:var(--brand-soft);font-weight:700;color:var(--brand-text);}
+.cal-cell.sel{background:var(--btn);color:var(--btn-ink);}
+.cal-cell .dot{width:4px;height:4px;border-radius:50%;background:var(--brand);}
+.cal-cell.sel .dot{background:var(--btn-ink);opacity:.7;}
+
+/* plain rectangular search field (Food Log A) — the pill-shaped, filled
+   .search from tokens.css reads as a button; this is a plain field instead. */
+.search-plain{display:flex;align-items:center;gap:10px;padding:10px 2px 14px;
+  border-bottom:1px solid var(--line-strong);color:var(--muted);font-size:14.5px;background:none;}
+.search-plain svg.i{width:18px;height:18px;flex:none;}
+
+/* icon badge rows (More A) */
+.ibadge{width:32px;height:32px;border-radius:9px;background:var(--brand-soft);color:var(--brand-text);
+  display:flex;align-items:center;justify-content:center;flex:none;}
+.ibadge svg.i{width:17px;height:17px;}
+
+/* disclosure (Strategy B) */
+details.disc{border-top:1px solid var(--line);padding:10px 0 2px;}
+details.disc:first-of-type{border-top:none;}
+details.disc summary{cursor:pointer;font-size:13.5px;font-weight:500;color:var(--brand-text);list-style:none;
+  display:flex;align-items:center;gap:6px;}
+details.disc summary::-webkit-details-marker{display:none;}
+details.disc summary::before{content:"▸";font-size:10px;transition:transform .15s ease;}
+details.disc[open] summary::before{transform:rotate(90deg);}
+details.disc p{font-size:12.5px;color:var(--muted);margin:8px 0 4px;line-height:1.5;}
+
+/* simple header for concept screens */
+.v2-tabs{display:flex;justify-content:space-around;border-top:1px solid var(--line);background:var(--bg);
+  padding:8px 10px 14px;position:sticky;bottom:0;}
+.v2-tabs a{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;color:var(--muted);min-width:56px;}
+.v2-tabs a.on{color:var(--brand-text);}
+.v2-tabs svg.i{width:20px;height:20px;}
+/* the center + reuses tokens.css's .tab-plus (filled brand circle); these
+   overrides beat the generic ".v2-tabs a" rule above so it stays a 48px
+   circle with a white icon instead of inheriting the column/gray-text layout. */
+.v2-tabs a.tab-plus{min-width:48px;flex-direction:row;gap:0;color:var(--brand-ink);}

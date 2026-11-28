@@ -1,0 +1,162 @@
+<title>AggieMealPrep — Design Handoff</title>
+
+<style>
+  :root{
+    --bg:#101012;
+    --panel:#17181B;
+    --line:rgba(242,242,242,0.10);
+    --line-strong:rgba(242,242,242,0.18);
+    --ink:#F2F2F2;
+    --ink-dim:#9A9A9A;
+    --accent:#A3243A;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;}
+  body{background:var(--bg);color:var(--ink);font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;}
+  .shell{display:flex;min-height:100vh;}
+
+  .side{width:240px;flex:none;background:var(--panel);border-right:1px solid var(--line);
+    padding:20px 14px;position:sticky;top:0;height:100vh;overflow-y:auto;}
+  .side h1{font-size:15px;margin:4px 8px 2px;font-weight:800;letter-spacing:-0.01em;}
+  .side .sub{font-size:11px;color:var(--ink-dim);margin:0 8px 18px;}
+  .grp-label{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:10.5px;color:var(--ink-dim);
+    text-transform:uppercase;letter-spacing:0.07em;margin:16px 8px 6px;}
+  .grp-label:first-of-type{margin-top:4px;}
+  .nav-btn{display:block;width:100%;text-align:left;background:none;border:none;color:var(--ink-dim);
+    font-size:12.5px;padding:8px 10px;border-radius:7px;cursor:pointer;margin-bottom:2px;}
+  .nav-btn:hover{background:rgba(242,242,242,0.05);color:var(--ink);}
+  .nav-btn.active{background:var(--accent);color:#fff;font-weight:600;}
+
+  .stage{flex:1;display:flex;flex-direction:column;align-items:center;padding:36px 24px;min-width:0;}
+  .stage-head{width:100%;max-width:900px;margin-bottom:18px;}
+  .stage-head h2{font-size:18px;margin:0 0 4px;font-weight:700;}
+  .stage-head p{font-size:12.5px;color:var(--ink-dim);margin:0;max-width:600px;}
+
+  .frame-holder{display:flex;justify-content:center;width:100%;}
+  .phone{border:1px solid var(--line-strong);border-radius:36px;padding:10px;background:#000;box-shadow:0 30px 60px -30px rgba(0,0,0,0.8);}
+  .phone iframe{display:block;border:none;border-radius:28px;background:#fff;}
+  .desktop-frame{border:1px solid var(--line-strong);border-radius:12px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,0.8);}
+  .desktop-frame iframe{display:block;border:none;}
+
+  footer{color:var(--ink-dim);font-size:11px;margin-top:22px;}
+</style>
+
+<div class="shell">
+  <nav class="side" id="nav">
+    <h1>AggieMealPrep</h1>
+    <p class="sub">Approved design handoff — rendered from the design-canvas source</p>
+
+    <div class="grp-label">Final app — light</div>
+    <button class="nav-btn active" data-src="screens/MobileLightLogin.html" data-w="390" data-h="844" data-kind="phone">Login</button>
+    <button class="nav-btn" data-src="screens/MobileLightOnboarding.html" data-w="390" data-h="844" data-kind="phone">Onboarding</button>
+    <button class="nav-btn" data-src="screens-final/Dashboard.html" data-w="390" data-h="860" data-kind="phone"
+      data-note="Final: gauge hero for today's calories, weight trend, goal progress bar. Gauge overlap bug fixed.">Dashboard</button>
+    <button class="nav-btn" data-src="screens-final/FoodLog.html" data-w="390" data-h="1060" data-kind="phone"
+      data-note="Final: timeline rail — meals sit on their date, no meal-period grouping. Search field is a plain rectangle, no pill/background.">Food Log</button>
+    <button class="nav-btn" data-src="screens-final/AddFood.html" data-w="390" data-h="1500" data-kind="phone"
+      data-note="Final: search + source chips, results grouped by source, selected food opens a bottom sheet with a serving stepper and after-adding totals.">Add Food</button>
+    <button class="nav-btn" data-src="screens-final/Strategy.html" data-w="390" data-h="960" data-kind="phone"
+      data-note="Final: plain-language explainer card, the expenditure equation, and the week's P/F/C targets.">Strategy</button>
+    <button class="nav-btn" data-src="screens-final/More.html" data-w="390" data-h="1060" data-kind="phone"
+      data-note="Final: compact welcome row, grouped settings with icon badges, Delete account / Sign out as a pair.">More</button>
+
+    <div class="grp-label">Final app — dark</div>
+    <button class="nav-btn" data-src="screens/MobileLogin.html" data-w="390" data-h="844" data-kind="phone">Login</button>
+    <button class="nav-btn" data-src="screens/MobileOnboarding.html" data-w="390" data-h="844" data-kind="phone">Onboarding</button>
+    <button class="nav-btn" data-src="screens-final/Dashboard-Dark.html" data-w="390" data-h="860" data-kind="phone">Dashboard</button>
+    <button class="nav-btn" data-src="screens-final/FoodLog-Dark.html" data-w="390" data-h="1060" data-kind="phone">Food Log</button>
+    <button class="nav-btn" data-src="screens-final/AddFood-Dark.html" data-w="390" data-h="1500" data-kind="phone">Add Food</button>
+    <button class="nav-btn" data-src="screens-final/Strategy-Dark.html" data-w="390" data-h="960" data-kind="phone">Strategy</button>
+    <button class="nav-btn" data-src="screens-final/More-Dark.html" data-w="390" data-h="1060" data-kind="phone">More</button>
+
+    <div class="grp-label">Original 8-screen handoff — light</div>
+    <button class="nav-btn" data-src="screens/MobileLightLogin.html" data-w="390" data-h="844" data-kind="phone">Login</button>
+    <button class="nav-btn" data-src="screens/MobileLightOnboarding.html" data-w="390" data-h="844" data-kind="phone">Onboarding</button>
+    <button class="nav-btn" data-src="screens/MobileLightDashboard.html" data-w="390" data-h="1440" data-kind="phone">Dashboard</button>
+    <button class="nav-btn" data-src="screens/MobileLightFoodLog.html" data-w="390" data-h="1100" data-kind="phone">Food Log</button>
+    <button class="nav-btn" data-src="screens/MobileLightAddFood.html" data-w="390" data-h="1500" data-kind="phone">Add Food</button>
+    <button class="nav-btn" data-src="screens/MobileLightStrategy.html" data-w="390" data-h="1480" data-kind="phone">Strategy</button>
+    <button class="nav-btn" data-src="screens/MobileLightInsights.html" data-w="390" data-h="1380" data-kind="phone">Insights</button>
+    <button class="nav-btn" data-src="screens/MobileLightMore.html" data-w="390" data-h="1380" data-kind="phone">More</button>
+
+    <div class="grp-label">Original 8-screen handoff — dark</div>
+    <button class="nav-btn" data-src="screens/MobileLogin.html" data-w="390" data-h="844" data-kind="phone">Login</button>
+    <button class="nav-btn" data-src="screens/MobileOnboarding.html" data-w="390" data-h="844" data-kind="phone">Onboarding</button>
+    <button class="nav-btn" data-src="screens/MobileDashboard.html" data-w="390" data-h="1440" data-kind="phone">Dashboard</button>
+    <button class="nav-btn" data-src="screens/MobileFoodLog.html" data-w="390" data-h="1100" data-kind="phone">Food Log</button>
+    <button class="nav-btn" data-src="screens/MobileAddFood.html" data-w="390" data-h="1500" data-kind="phone">Add Food</button>
+    <button class="nav-btn" data-src="screens/MobileStrategy.html" data-w="390" data-h="1480" data-kind="phone">Strategy</button>
+    <button class="nav-btn" data-src="screens/MobileInsights.html" data-w="390" data-h="1380" data-kind="phone">Insights</button>
+    <button class="nav-btn" data-src="screens/MobileMore.html" data-w="390" data-h="1380" data-kind="phone">More</button>
+
+    <div class="grp-label">Simplified v2 — pick one per screen</div>
+    <button class="nav-btn" data-src="screens-v2/DashboardA-Gauge.html" data-w="390" data-h="900" data-kind="phone"
+      data-note="Dashboard A: a single dial for today's calories, a trend card, a slim goal bar. Inspired by Lose It's circular weight gauge.">Dashboard A — Gauge hero</button>
+    <button class="nav-btn" data-src="screens-v2/DashboardB-Rings.html" data-w="390" data-h="900" data-kind="phone"
+      data-note="Dashboard B: two small progress rings side by side (today + week), then trend and goal cards below. Inspired by a student-insights dashboard's ring tiles.">Dashboard B — Twin rings</button>
+    <button class="nav-btn" data-src="screens-v2/FoodLogA-Rail.html" data-w="390" data-h="1100" data-kind="phone"
+      data-note="Food Log A: a vertical date rail — meals sit directly on their day as colored cards, no meal-period grouping. Inspired by a day-agenda scheduling app.">Food Log A — Timeline rail</button>
+    <button class="nav-btn" data-src="screens-v2/FoodLogB-Calendar.html" data-w="390" data-h="1100" data-kind="phone"
+      data-note="Food Log B: a real month grid with a dot on days you logged; tap a day to see its meals as a flat list below. Inspired by a classic calendar-app month view.">Food Log B — Month grid</button>
+    <button class="nav-btn" data-src="screens-v2/StrategyA-Explainer.html" data-w="390" data-h="1000" data-kind="phone"
+      data-note="Strategy A: leads with a plain-language paragraph explaining the math, then the equation and the week's targets. Inspired by a nutrition app's 'Current Strategy' card.">Strategy A — Explainer card</button>
+    <button class="nav-btn" data-src="screens-v2/StrategyB-Disclosure.html" data-w="390" data-h="1000" data-kind="phone"
+      data-note="Strategy B: leads with a goal-progress gauge and the equation, with the reasoning tucked into tap-to-expand rows. Inspired by fitness-app progress gauges.">Strategy B — Gauge + disclosure</button>
+    <button class="nav-btn" data-src="screens-v2/MoreA-Compact.html" data-w="390" data-h="1100" data-kind="phone"
+      data-note="More A: a slim welcome row (not a big hero), grouped settings with a small icon badge per row, Delete/Sign out side by side. Inspired by a settings/profile combo screen.">More A — Compact header</button>
+    <button class="nav-btn" data-src="screens-v2/MoreB-StatHeader.html" data-w="390" data-h="1100" data-kind="phone"
+      data-note="More B: profile-forward — avatar, name, then three small ring stats (streak, weigh-ins, days to goal) above the settings list. Inspired by a student-insights profile screen.">More B — Stat header</button>
+
+    <div class="grp-label">Reference</div>
+    <button class="nav-btn" data-src="screens/DataModel.html" data-w="1688" data-h="1080" data-kind="desktop">Data Model (ERD)</button>
+  </nav>
+
+  <main class="stage">
+    <div class="stage-head">
+      <h2 id="stageTitle">Login — Light</h2>
+      <p id="stageSub">Rendered static from the approved design-canvas handoff in wireframe/aggiemealprep-design.zip.</p>
+    </div>
+    <div class="frame-holder" id="frameHolder"></div>
+    <footer>Interactive controls in the original source (theme toggle, chips, range buttons) are inert here — this is a static render for review.</footer>
+  </main>
+</div>
+
+<script>
+  var nav = document.getElementById('nav');
+  var holder = document.getElementById('frameHolder');
+  var title = document.getElementById('stageTitle');
+  var MAXH = 760;
+
+  function render(btn){
+    document.querySelectorAll('.nav-btn').forEach(function(b){ b.classList.toggle('active', b === btn); });
+    var w = parseInt(btn.dataset.w, 10), h = parseInt(btn.dataset.h, 10);
+    var kind = btn.dataset.kind;
+    var scale = Math.min(1, MAXH / h);
+    holder.innerHTML = '';
+    var wrap = document.createElement('div');
+    wrap.className = kind === 'phone' ? 'phone' : 'desktop-frame';
+    var iframe = document.createElement('iframe');
+    iframe.src = btn.dataset.src;
+    iframe.width = w;
+    iframe.height = h;
+    iframe.style.transform = 'scale(' + scale + ')';
+    iframe.style.transformOrigin = 'top center';
+    wrap.style.width = (w * scale) + 'px';
+    wrap.style.height = (h * scale + (kind === 'phone' ? 20 : 0)) + 'px';
+    wrap.appendChild(iframe);
+    holder.appendChild(wrap);
+    var group = btn.previousElementSibling;
+    while(group && !group.classList.contains('grp-label')) group = group.previousElementSibling;
+    title.textContent = btn.textContent + ' — ' + (group ? group.textContent : '');
+    var sub = document.getElementById('stageSub');
+    sub.textContent = btn.dataset.note || "Rendered static from the approved design-canvas handoff in wireframe/aggiemealprep-design.zip.";
+  }
+
+  nav.addEventListener('click', function(e){
+    var btn = e.target.closest('.nav-btn');
+    if(!btn) return;
+    render(btn);
+  });
+
+  render(document.querySelector('.nav-btn.active'));
+</script>

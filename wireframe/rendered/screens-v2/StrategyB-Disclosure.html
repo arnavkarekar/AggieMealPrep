@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AggieMealPrep — Strategy concept B</title>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../v2.css">
+<style>
+@font-face{font-family:"Manrope";src:url(../fonts/manrope.woff2) format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
+body{margin:0;background:#F4F4F4;display:flex;justify-content:center;}
+</style>
+</head>
+<body>
+<div class="amp phone" data-theme="light" style="min-height:1000px">
+  <header class="p-head">
+    <div><span class="eyebrow">Your plan</span><h1>Strategy</h1></div>
+    <span class="v2-tag">Concept B — Gauge + disclosure</span>
+  </header>
+  <main class="p-body">
+
+    <section class="card" aria-label="Goal progress">
+      <div class="gaugewrap" role="img" aria-label="50 percent to goal, 9 pounds to go">
+        <svg viewBox="0 0 220 196" aria-hidden="true">
+          <path d="M46.36,173.64 A90,90 0 1 1 173.64,173.64" fill="none" stroke="var(--track)" stroke-width="14" stroke-linecap="round"></path>
+          <path d="M46.36,173.64 A90,90 0 0 1 110.00,20.00" fill="none" stroke="var(--brand)" stroke-width="14" stroke-linecap="round"></path>
+        </svg>
+        <div class="mid"><b>9 lb</b><span>to goal<br>178 → 150 lb</span></div>
+      </div>
+      <div class="chip" style="margin:4px auto 0;width:max-content;background:var(--brand-soft);border-color:transparent;color:var(--brand-text);font-weight:600;">Lose · 1 lb / week</div>
+    </section>
+
+    <section class="card" aria-label="Daily budget">
+      <div class="sec-t"><h2>Daily Budget</h2></div>
+      <div class="eq">
+        <div class="t"><b>2,350</b><span><i style="background:var(--exp)"></i>Expenditure</span></div>
+        <span class="op" aria-hidden="true">−</span>
+        <div class="t"><b>500</b><span>Deficit</span></div>
+        <span class="op" aria-hidden="true">=</span>
+        <div class="t"><b>1,850</b><span>Target</span></div>
+      </div>
+
+      <details class="disc" open>
+        <summary>How we estimated expenditure</summary>
+        <p>From your logged weight trend and intake over the last 3 weeks — not a formula from your height and weight alone, so it adjusts as your body does.</p>
+      </details>
+      <details class="disc">
+        <summary>Why 500 kcal/day</summary>
+        <p>500 kcal/day ≈ 1 lb of fat loss per week, the rate you chose during onboarding. A smaller deficit is slower but easier to sustain.</p>
+      </details>
+      <details class="disc">
+        <summary>When this updates</summary>
+        <p>Every Sunday, using the week's logged weight and food — no need to recalculate it yourself.</p>
+      </details>
+    </section>
+
+    <button class="btn line block">Adjust Strategy</button>
+
+  </main>
+  <nav class="v2-tabs" aria-label="Main">
+    <a href="DashboardB-Rings.html"><svg class="i" viewBox="0 0 24 24"><path d="M4 4h7v7H4z M13 4h7v7h-7z M4 13h7v7H4z M13 13h7v7h-7z"></path></svg>Dashboard</a>
+    <a href="FoodLogB-Calendar.html"><svg class="i" viewBox="0 0 24 24"><path d="M6 3h10a2 2 0 0 1 2 2v16l-3-2-3 2-3-2-3 2V5a2 2 0 0 1 2-2z M9 8h6 M9 12h6 M9 16h3"></path></svg>Food Log</a>
+    <a href="StrategyB-Disclosure.html" class="on"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="6" r="2.5"></circle><circle cx="6" cy="17" r="2.5"></circle><circle cx="18" cy="17" r="2.5"></circle><path d="M11 8.2l-3.8 6.6 M13 8.2l3.8 6.6 M8.5 17h7"></path></svg>Strategy</a>
+    <a href="MoreB-StatHeader.html"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M8 12h.01 M12 12h.01 M16 12h.01"></path></svg>More</a>
+  </nav>
+</div>
+</body>
+</html>

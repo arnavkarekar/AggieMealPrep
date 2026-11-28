@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AggieMealPrep — Dashboard concept B</title>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../v2.css">
+<style>
+@font-face{font-family:"Manrope";src:url(../fonts/manrope.woff2) format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
+body{margin:0;background:#F4F4F4;display:flex;justify-content:center;}
+</style>
+</head>
+<body>
+<div class="amp phone" data-theme="light" style="min-height:900px">
+  <header class="p-head">
+    <div><span class="eyebrow">Tuesday, Nov 25</span><h1>Dashboard</h1></div>
+    <span class="v2-tag">Concept B — Twin rings</span>
+  </header>
+  <main class="p-body">
+
+    <div class="habits" style="grid-template-columns:repeat(2,1fr);gap:12px;">
+      <div class="habit card" style="padding:14px;flex-direction:column;align-items:flex-start;gap:10px;">
+        <svg class="ring" viewBox="0 0 44 44" style="width:52px;height:52px;transform:rotate(-90deg)">
+          <circle cx="22" cy="22" r="19.5" fill="none" stroke-width="5" style="stroke:var(--track)"></circle>
+          <circle cx="22" cy="22" r="19.5" fill="none" stroke-width="5" stroke-linecap="round" stroke-dasharray="85.75 122.5" style="stroke:var(--brand)"></circle>
+        </svg>
+        <div><b style="font-size:17px;">1,295<small style="font-size:12px;font-weight:400;color:var(--muted)"> / 1,850</small></b><span style="display:block;font-size:11.5px;color:var(--muted)">kcal today</span></div>
+      </div>
+      <div class="habit card" style="padding:14px;flex-direction:column;align-items:flex-start;gap:10px;">
+        <svg class="ring" viewBox="0 0 44 44" style="width:52px;height:52px;transform:rotate(-90deg)">
+          <circle cx="22" cy="22" r="19.5" fill="none" stroke-width="5" style="stroke:var(--track)"></circle>
+          <circle cx="22" cy="22" r="19.5" fill="none" stroke-width="5" stroke-linecap="round" stroke-dasharray="105 122.5" style="stroke:var(--c)"></circle>
+        </svg>
+        <div><b style="font-size:17px;">6<small style="font-size:12px;font-weight:400;color:var(--muted)"> / 7</small></b><span style="display:block;font-size:11.5px;color:var(--muted)">days on target</span></div>
+      </div>
+    </div>
+
+    <section class="card" aria-label="Weight trend">
+      <div class="chart-head">
+        <div class="stat"><b>164.2<small style="font-size:14px;font-weight:400;"> lb</small></b><span>↓ 0.6 lb this week</span></div>
+        <svg class="i" viewBox="0 0 24 24" style="color:var(--good)"><path d="M9 6l6 6-6 6"></path></svg>
+      </div>
+      <svg class="bigchart" viewBox="0 0 320 110" style="height:110px;" preserveAspectRatio="none">
+        <path d="M4,30 L50,38 L96,34 L142,46 L188,52 L234,44 L280,62 L316,58" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+        <circle cx="316" cy="58" r="3.5" fill="var(--ink)"></circle>
+      </svg>
+    </section>
+
+    <section class="card" aria-label="Goal progress">
+      <div class="sec-t"><h2>Goal Progress</h2></div>
+      <div class="pbar"><div style="width:50%;background:var(--brand)"></div><span class="tick" style="left:50%"></span></div>
+      <div class="kv"><span>178 → 150 lb</span><b>9 lb to go</b></div>
+    </section>
+
+  </main>
+  <nav class="v2-tabs" aria-label="Main">
+    <a href="DashboardB-Rings.html" class="on"><svg class="i" viewBox="0 0 24 24"><path d="M4 4h7v7H4z M13 4h7v7h-7z M4 13h7v7H4z M13 13h7v7h-7z"></path></svg>Dashboard</a>
+    <a href="FoodLogB-Calendar.html"><svg class="i" viewBox="0 0 24 24"><path d="M6 3h10a2 2 0 0 1 2 2v16l-3-2-3 2-3-2-3 2V5a2 2 0 0 1 2-2z M9 8h6 M9 12h6 M9 16h3"></path></svg>Food Log</a>
+    <a href="StrategyB-Disclosure.html"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="6" r="2.5"></circle><circle cx="6" cy="17" r="2.5"></circle><circle cx="18" cy="17" r="2.5"></circle><path d="M11 8.2l-3.8 6.6 M13 8.2l3.8 6.6 M8.5 17h7"></path></svg>Strategy</a>
+    <a href="MoreB-StatHeader.html"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M8 12h.01 M12 12h.01 M16 12h.01"></path></svg>More</a>
+  </nav>
+</div>
+</body>
+</html>

@@ -1,0 +1,965 @@
+<title>AggieMealPrep</title>
+
+<!--
+  Aesthetic: MacroFactor-inspired — committed dark, data-forward, one
+  accent color doing all the work. Deliberate single-theme choice:
+  background and every color are painted explicitly, so the page holds
+  on either host ground regardless of viewer theme.
+-->
+
+<style>
+  :root{
+    --bg:#15171A;
+    --surface:#1D2024;
+    --surface-raised:#242830;
+    --surface-sunken:#101214;
+    --line:rgba(236,237,238,0.09);
+    --line-strong:rgba(236,237,238,0.16);
+    --ink:#ECEDEE;
+    --ink-dim:#9499A1;
+    --ink-faint:#656B74;
+    --accent:#FF6A3D;
+    --accent-ink:#1A0E09;
+    --good:#4FD68C;
+    --warn:#F2B84B;
+    --bad:#F2605A;
+    --aggie:#A3324A;
+    --shadow:0 20px 48px -24px rgba(0,0,0,0.7);
+    --radius:16px;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,"SF Pro Display","Segoe UI",Helvetica,Arial,sans-serif;
+    line-height:1.5;
+  }
+  .wrap{max-width:1280px;margin:0 auto;padding:56px 32px 120px;}
+  .mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-variant-numeric:tabular-nums;}
+  a{color:inherit;}
+
+  h1,h2,h3{font-family:-apple-system,"SF Pro Display","Segoe UI",sans-serif;margin:0;color:var(--ink);text-wrap:balance;letter-spacing:-0.01em;}
+  .eyebrow{
+    font-family:ui-monospace,"SF Mono",monospace;font-size:12px;color:var(--accent);
+    letter-spacing:0.08em;text-transform:uppercase;margin:0 0 12px;
+  }
+
+  /* ---------- intro hero (presentation doc, not app UI) ---------- */
+  .hero{padding-bottom:40px;border-bottom:1px solid var(--line);margin-bottom:36px;}
+  .hero h1{font-size:46px;line-height:1.05;font-weight:800;max-width:760px;}
+  .hero h1 span{color:var(--accent);}
+  .hero p.lede{max-width:640px;font-size:16px;color:var(--ink-dim);margin-top:16px;}
+
+  /* ---------- presentation page-switcher (meta nav for this doc only) ---------- */
+  .deck-nav{
+    position:sticky;top:0;z-index:20;
+    display:flex;gap:6px;flex-wrap:wrap;
+    background:rgba(21,23,26,0.92);backdrop-filter:blur(6px);
+    border:1px solid var(--line-strong);border-radius:12px;
+    padding:8px;margin-bottom:32px;
+  }
+  .deck-nav button{
+    font-family:ui-monospace,monospace;font-size:11.5px;letter-spacing:0.02em;
+    background:none;border:1px solid transparent;color:var(--ink-dim);
+    padding:8px 12px;border-radius:8px;cursor:pointer;
+  }
+  .deck-nav button:hover{color:var(--ink);background:var(--surface-raised);}
+  .deck-nav button.active{background:var(--accent);color:var(--accent-ink);font-weight:700;}
+  .deck-nav button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+
+  .view-toggle{display:flex;gap:4px;background:var(--surface-sunken);border:1px solid var(--line-strong);
+    border-radius:10px;padding:4px;margin:0 0 20px;width:max-content;}
+  .view-toggle button{font-family:ui-monospace,monospace;font-size:11.5px;color:var(--ink-dim);
+    background:none;border:none;padding:7px 14px;border-radius:7px;cursor:pointer;}
+  .view-toggle button.active{background:var(--accent);color:var(--accent-ink);font-weight:700;}
+
+  .page{display:none;}
+  .page.active{display:block;}
+  .page-label{display:flex;align-items:center;gap:10px;margin-bottom:16px;}
+  .page-label .n{font-family:ui-monospace,monospace;color:var(--accent);font-size:12px;}
+  .page-label h2{font-size:22px;font-weight:700;}
+  .page-note{font-size:13px;color:var(--ink-dim);max-width:640px;margin:-6px 0 20px;}
+
+  /* ---------- browser frame ---------- */
+  .device{
+    background:var(--surface);
+    border:1px solid var(--line-strong);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    overflow:hidden;
+  }
+  .chrome{
+    display:flex;align-items:center;gap:8px;
+    padding:11px 14px;background:var(--surface-raised);border-bottom:1px solid var(--line);
+  }
+  .chrome .dot{width:9px;height:9px;border-radius:50%;background:var(--line-strong);}
+  .chrome .url{margin-left:8px;font-size:11.5px;color:var(--ink-faint);font-family:ui-monospace,monospace;}
+
+  /* ---------- auth layout (login / signup / onboarding) ---------- */
+  .auth-screen{min-height:620px;display:flex;align-items:center;justify-content:center;
+    background:radial-gradient(ellipse at top,rgba(255,106,61,0.10),transparent 60%),var(--surface);padding:48px 24px;}
+  .auth-card{width:100%;max-width:400px;}
+  .auth-brand{display:flex;align-items:center;gap:8px;justify-content:center;margin-bottom:28px;font-weight:800;font-size:17px;}
+  .auth-brand .tag{background:var(--aggie);color:#F6D9DE;font-size:9px;font-family:ui-monospace,monospace;
+    padding:2px 6px;border-radius:5px;letter-spacing:0.04em;}
+  .auth-card h3{font-size:20px;font-weight:700;text-align:center;margin-bottom:6px;}
+  .auth-card .sub{font-size:13px;color:var(--ink-dim);text-align:center;margin-bottom:26px;}
+  .field{margin-bottom:14px;}
+  .field label{display:block;font-size:11.5px;color:var(--ink-dim);margin-bottom:6px;font-family:ui-monospace,monospace;letter-spacing:0.02em;}
+  .field input, .field select, .field textarea{
+    width:100%;background:var(--surface-sunken);border:1px solid var(--line-strong);border-radius:9px;
+    padding:11px 12px;color:var(--ink);font-size:13.5px;font-family:inherit;
+  }
+  .field input::placeholder{color:var(--ink-faint);}
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .checkrow{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink-dim);margin:14px 0;}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    border-radius:10px;padding:12px 16px;font-size:13.5px;font-weight:700;border:1px solid transparent;cursor:pointer;
+  }
+  .btn.primary{background:var(--accent);color:var(--accent-ink);width:100%;}
+  .btn.secondary{background:transparent;border-color:var(--line-strong);color:var(--ink);width:100%;}
+  .btn.ghost{background:transparent;color:var(--ink-dim);font-weight:500;}
+  .btn.destructive{background:transparent;border-color:var(--bad);color:var(--bad);}
+  .divider{display:flex;align-items:center;gap:10px;margin:18px 0;color:var(--ink-faint);font-size:11px;font-family:ui-monospace,monospace;}
+  .divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--line-strong);}
+  .auth-foot{text-align:center;font-size:12.5px;color:var(--ink-dim);margin-top:18px;}
+  .auth-foot a{color:var(--accent);font-weight:600;}
+
+  /* ---------- onboarding wizard ---------- */
+  .wizard{max-width:720px;margin:0 auto;padding:40px 24px;}
+  .wizard-progress{display:flex;gap:6px;margin-bottom:28px;}
+  .wizard-progress div{flex:1;height:4px;border-radius:3px;background:var(--line-strong);}
+  .wizard-progress div.done{background:var(--accent);}
+  .step-card{background:var(--surface-raised);border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:16px;}
+  .step-card .step-head{display:flex;align-items:center;gap:10px;margin-bottom:16px;}
+  .step-badge{font-family:ui-monospace,monospace;font-size:11px;background:var(--surface-sunken);color:var(--accent);
+    border:1px solid var(--line-strong);width:26px;height:26px;border-radius:7px;display:flex;align-items:center;justify-content:center;flex:none;}
+  .step-card h4{font-size:15px;font-weight:700;}
+  .chip-select{display:flex;gap:8px;flex-wrap:wrap;}
+  .chip-opt{font-size:12px;padding:8px 13px;border-radius:9px;border:1px solid var(--line-strong);color:var(--ink-dim);font-family:ui-monospace,monospace;cursor:pointer;}
+  .chip-opt.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700;}
+  .helptext{font-size:11.5px;color:var(--ink-faint);margin-top:6px;}
+
+  /* ---------- app shell (home / log / strategy / profile / settings) ---------- */
+  .app-shell{display:flex;min-height:640px;}
+  .sidebar{width:216px;flex:none;background:var(--surface-sunken);border-right:1px solid var(--line);padding:18px 14px;display:flex;flex-direction:column;}
+  .sidebar .brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:14.5px;padding:6px 8px 20px;}
+  .sidebar .brand .tag{background:var(--aggie);color:#F6D9DE;font-size:8.5px;font-family:ui-monospace,monospace;padding:2px 5px;border-radius:4px;}
+  .nav-item{display:flex;align-items:center;gap:10px;padding:10px 10px;border-radius:9px;font-size:13px;color:var(--ink-dim);margin-bottom:2px;cursor:pointer;}
+  .nav-item .badge{font-family:ui-monospace,monospace;font-size:10px;width:26px;height:26px;border-radius:7px;background:var(--surface-raised);
+    border:1px solid var(--line-strong);display:flex;align-items:center;justify-content:center;flex:none;color:var(--ink-faint);}
+  .nav-item.active{background:var(--surface-raised);color:var(--ink);}
+  .nav-item.active .badge{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);}
+  .sidebar .spacer{flex:1;}
+  .sidebar .user-row{display:flex;align-items:center;gap:9px;padding:10px 8px;border-top:1px solid var(--line);font-size:12px;color:var(--ink-dim);}
+  .sidebar .user-row .av{width:26px;height:26px;border-radius:50%;background:var(--surface-raised);border:1px solid var(--line-strong);
+    display:flex;align-items:center;justify-content:center;font-size:10px;font-family:ui-monospace,monospace;}
+  .sidebar-log-btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;
+    background:var(--accent);color:var(--accent-ink);border:none;border-radius:9px;padding:11px 10px;
+    font-weight:800;font-size:12.5px;cursor:pointer;margin:4px 0 10px;}
+  .sidebar-log-btn .plus{font-size:15px;line-height:1;}
+
+  /* ---------- mobile view ---------- */
+  body[data-view="mobile"] .device{max-width:390px;margin:0 auto;border-radius:30px;border-color:var(--line-strong);}
+  body[data-view="mobile"] .chrome{display:none;}
+  body[data-view="mobile"] .device::before{content:"9:41";display:block;text-align:center;
+    font-family:ui-monospace,monospace;font-size:12px;padding:12px 0 2px;color:var(--ink);}
+  body[data-view="mobile"] .app-shell{flex-direction:column;min-height:0;}
+  body[data-view="mobile"] .main{order:1;padding:14px;}
+  body[data-view="mobile"] .sidebar{order:2;width:100%;flex-direction:row;align-items:center;
+    justify-content:space-around;border-right:none;border-top:1px solid var(--line);padding:8px 10px 10px;}
+  body[data-view="mobile"] .sidebar .brand,
+  body[data-view="mobile"] .sidebar .user-row,
+  body[data-view="mobile"] .sidebar .spacer{display:none;}
+  body[data-view="mobile"] .nav-item{flex-direction:column;gap:3px;font-size:8.5px;padding:4px;margin:0;text-align:center;}
+  body[data-view="mobile"] .nav-item .badge{width:28px;height:28px;}
+  body[data-view="mobile"] .sidebar-log-btn{width:46px;height:46px;border-radius:50%;flex:none;
+    margin:-20px 0 0;padding:0;box-shadow:0 8px 18px -6px rgba(255,106,61,0.6);}
+  body[data-view="mobile"] .sidebar-log-btn .label{display:none;}
+  body[data-view="mobile"] .sidebar-log-btn .plus{font-size:20px;}
+  body[data-view="mobile"] .grid-2, body[data-view="mobile"] .grid-3, body[data-view="mobile"] .grid-4{grid-template-columns:1fr;}
+  body[data-view="mobile"] .field-row{grid-template-columns:1fr;}
+  body[data-view="mobile"] .topbar{flex-direction:column;align-items:flex-start;gap:8px;}
+  body[data-view="mobile"] .auth-screen{min-height:560px;padding:32px 20px;}
+
+  .main{flex:1;padding:24px 28px;min-width:0;}
+  .topbar{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px;}
+  .topbar h3{font-size:19px;font-weight:700;}
+  .topbar .date-switch{display:flex;align-items:center;gap:10px;font-family:ui-monospace,monospace;font-size:12.5px;color:var(--ink-dim);}
+  .date-switch button{background:var(--surface-raised);border:1px solid var(--line-strong);color:var(--ink-dim);width:24px;height:24px;border-radius:6px;cursor:pointer;}
+
+  .grid-2{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+  .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+  .card{background:var(--surface-raised);border:1px solid var(--line);border-radius:14px;padding:16px;}
+  .card .k{font-size:10.5px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:0.06em;font-family:ui-monospace,monospace;}
+  .card .v{font-size:22px;font-weight:700;font-family:ui-monospace,monospace;margin-top:4px;}
+  .card .v small{font-size:12px;color:var(--ink-dim);font-weight:400;}
+  .card .delta{font-size:11px;font-family:ui-monospace,monospace;margin-top:4px;}
+  .delta.good{color:var(--good);} .delta.warn{color:var(--warn);} .delta.bad{color:var(--bad);}
+
+  /* stat hero + ring (home) */
+  .stat-hero{padding:28px;}
+  .stat-hero .top{display:flex;justify-content:space-between;align-items:flex-start;}
+  .stat-hero .kcal{font-family:ui-monospace,monospace;font-size:56px;font-weight:700;line-height:1;}
+  .stat-hero .kcal small{font-size:15px;color:var(--ink-dim);font-weight:400;margin-left:8px;}
+  .ring{width:88px;height:88px;border-radius:50%;flex:none;
+    background:conic-gradient(var(--accent) 0deg 252deg, var(--line-strong) 252deg 360deg);
+    display:flex;align-items:center;justify-content:center;}
+  .ring::after{content:"70%";width:68px;height:68px;border-radius:50%;background:var(--surface-raised);
+    display:flex;align-items:center;justify-content:center;font-size:14px;font-family:ui-monospace,monospace;color:var(--accent);}
+  .macro-bars{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px;}
+  .macro-bar b{display:block;font-family:ui-monospace,monospace;font-size:19px;}
+  .macro-bar span.lbl{font-size:11px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:0.05em;}
+  .bar-track{height:6px;background:var(--line-strong);border-radius:3px;margin-top:8px;overflow:hidden;}
+  .bar-fill{height:100%;background:var(--accent);}
+  .bar-fill.c{background:var(--good);}
+  .bar-fill.f{background:var(--warn);}
+
+  /* sparkline */
+  .spark{width:100%;height:56px;}
+  .spark path.line{fill:none;stroke:var(--accent);stroke-width:2;}
+  .spark path.area{fill:var(--accent);opacity:0.12;stroke:none;}
+
+  /* food log */
+  .log-totals{display:flex;gap:18px;flex-wrap:wrap;background:var(--surface-raised);border:1px solid var(--line);
+    border-radius:12px;padding:14px 16px;margin-bottom:18px;}
+  .log-totals .item{font-family:ui-monospace,monospace;font-size:12.5px;color:var(--ink-dim);}
+  .log-totals .item b{display:block;font-size:16px;color:var(--ink);}
+  .meal-section{margin-bottom:16px;}
+  .meal-section .head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}
+  .meal-section .head b{font-size:14px;font-weight:700;}
+  .meal-section .head span{font-family:ui-monospace,monospace;font-size:11.5px;color:var(--ink-dim);}
+  .log-row{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border:1px solid var(--line);
+    border-radius:10px;background:var(--surface-raised);margin-bottom:6px;gap:12px;}
+  .log-row .time{font-family:ui-monospace,monospace;font-size:11px;color:var(--ink-dim);width:62px;flex:none;}
+  .log-row .nm{font-size:13px;flex:1;}
+  .log-row .nm small{display:block;color:var(--ink-faint);font-size:10.5px;font-family:ui-monospace,monospace;margin-top:2px;}
+  .log-row .right{display:flex;align-items:center;gap:14px;}
+  .log-row .macro{font-family:ui-monospace,monospace;font-size:11px;color:var(--ink-dim);white-space:nowrap;}
+  .icon-btn{width:24px;height:24px;border-radius:7px;border:1px solid var(--line-strong);color:var(--ink-faint);
+    display:flex;align-items:center;justify-content:center;font-size:12px;background:none;cursor:pointer;}
+  .add-row{border:1px dashed var(--line-strong);background:none;color:var(--accent);font-family:ui-monospace,monospace;
+    font-size:12px;padding:9px 14px;}
+
+  /* add food page */
+  .search-bar{display:flex;gap:8px;margin-bottom:16px;}
+  .search-bar input{flex:1;background:var(--surface-sunken);border:1px solid var(--line-strong);border-radius:10px;
+    padding:11px 14px;color:var(--ink);font-size:13.5px;}
+  .source-tabs{display:flex;gap:6px;margin-bottom:14px;border-bottom:1px solid var(--line);padding-bottom:12px;}
+  .source-tab{font-size:12px;padding:8px 14px;border-radius:9px;color:var(--ink-dim);font-family:ui-monospace,monospace;cursor:pointer;}
+  .source-tab.active{background:var(--surface-raised);color:var(--accent);font-weight:700;border:1px solid var(--line-strong);}
+  .chip-row{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap;}
+  .chip{font-size:10.5px;padding:5px 10px;border-radius:8px;border:1px solid var(--line-strong);color:var(--ink-dim);font-family:ui-monospace,monospace;}
+  .chip.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600;}
+  .menu-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-top:1px solid var(--line);}
+  .menu-row:first-of-type{border-top:none;}
+  .menu-row .nm{font-size:12.5px;}
+  .menu-row .nm small{display:block;color:var(--ink-faint);font-size:10.5px;font-family:ui-monospace,monospace;margin-top:2px;}
+  .menu-row .add{width:24px;height:24px;border-radius:50%;border:1px solid var(--accent);color:var(--accent);
+    display:flex;align-items:center;justify-content:center;font-size:14px;flex:none;}
+  .upload-zone{border:1.5px dashed var(--line-strong);border-radius:12px;padding:22px;text-align:center;color:var(--ink-dim);
+    font-size:12.5px;margin-bottom:16px;}
+  .upload-zone b{display:block;color:var(--ink);font-size:13px;margin-bottom:4px;}
+
+  /* strategy */
+  .strategy-chart{width:100%;height:170px;}
+  .eq-row{display:flex;align-items:center;gap:10px;font-family:ui-monospace,monospace;font-size:13px;flex-wrap:wrap;padding:10px 0;border-top:1px solid var(--line);}
+  .eq-row:first-of-type{border-top:none;}
+  .eq-row .lbl{color:var(--ink-dim);flex:1;min-width:140px;}
+  .eq-row .num{font-weight:700;}
+  .eq-row .op{color:var(--ink-faint);}
+
+  /* profile */
+  .profile-head{display:flex;gap:18px;align-items:center;margin-bottom:20px;}
+  .big-av{width:64px;height:64px;border-radius:50%;background:var(--surface-raised);border:1px solid var(--line-strong);
+    display:flex;align-items:center;justify-content:center;font-size:20px;font-family:ui-monospace,monospace;flex:none;}
+  .profile-head h3{font-size:19px;}
+  .profile-head .sub{font-size:12.5px;color:var(--ink-dim);margin-top:3px;}
+  .tag-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;}
+  .tag{font-size:10.5px;padding:4px 9px;border-radius:7px;background:var(--surface-sunken);border:1px solid var(--line-strong);color:var(--ink-dim);font-family:ui-monospace,monospace;}
+
+  /* settings */
+  .settings-group{margin-bottom:22px;}
+  .settings-group h4{font-size:12px;text-transform:uppercase;letter-spacing:0.06em;color:var(--ink-faint);font-family:ui-monospace,monospace;margin-bottom:10px;}
+  .settings-row{display:flex;justify-content:space-between;align-items:center;padding:13px 16px;background:var(--surface-raised);
+    border:1px solid var(--line);border-radius:10px;margin-bottom:6px;}
+  .settings-row .lbl{font-size:13px;}
+  .settings-row .lbl small{display:block;color:var(--ink-dim);font-size:11.5px;margin-top:2px;}
+  .settings-row .val{font-size:12.5px;color:var(--ink-dim);font-family:ui-monospace,monospace;}
+  .switch{width:34px;height:20px;border-radius:999px;background:var(--line-strong);position:relative;flex:none;}
+  .switch.on{background:var(--accent);}
+  .switch::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:var(--ink);}
+  .switch.on::after{left:16px;}
+
+  /* ERD page reuse */
+  .erd-wrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--radius);
+    padding:18px;box-shadow:var(--shadow);}
+  svg text{fill:currentColor;}
+  .legend{display:flex;gap:22px;margin-top:14px;font-size:12px;color:var(--ink-dim);flex-wrap:wrap;}
+  .legend b{color:var(--ink);font-family:ui-monospace,monospace;}
+
+  .notes-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;}
+  .note-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;}
+  .note-card .n{font-family:ui-monospace,monospace;color:var(--accent);font-size:11px;letter-spacing:0.05em;}
+  .note-card h3{font-size:15px;margin:6px 0 6px;font-weight:700;}
+  .note-card p{font-size:13px;color:var(--ink-dim);margin:0;}
+
+  footer{border-top:1px solid var(--line);padding-top:22px;font-size:12.5px;color:var(--ink-faint);margin-top:40px;}
+
+  @media (max-width:860px){
+    .grid-2,.grid-3{grid-template-columns:1fr;}
+    .app-shell{flex-direction:column;}
+    .sidebar{width:100%;flex-direction:row;overflow-x:auto;}
+    .sidebar .spacer{display:none;}
+  }
+</style>
+
+<div class="wrap">
+
+  <div class="hero">
+    <p class="eyebrow">Concept &amp; data design — v0.3 · full page wireframes</p>
+    <h1>Aggie<span>Meal</span>Prep</h1>
+    <p class="lede">Nine screens covering the full first-run and daily-use path: sign up, the one-time onboarding form, the stats-only home screen, food logging across dining halls / restaurants / custom entries, the overall strategy, profile, and settings.</p>
+  </div>
+
+  <nav class="deck-nav" id="deckNav">
+    <button data-page="login" class="active">01 Login</button>
+    <button data-page="signup">02 Sign Up</button>
+    <button data-page="onboarding">03 Onboarding</button>
+    <button data-page="home">04 Home</button>
+    <button data-page="log">05 Food Log</button>
+    <button data-page="addfood">06 Add Food</button>
+    <button data-page="strategy">07 Strategy</button>
+    <button data-page="profile">08 Profile &amp; Settings</button>
+    <button data-page="erd">09 Data Model</button>
+  </nav>
+
+  <div class="view-toggle" id="viewToggle">
+    <button data-view="desktop" class="active">Desktop</button>
+    <button data-view="mobile">Mobile</button>
+  </div>
+
+  <!-- ============ 01 LOGIN ============ -->
+  <div class="page active" id="page-login">
+    <div class="page-label"><span class="n">01</span><h2>Login</h2></div>
+    <div class="device">
+      <div class="chrome"><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="url">aggiemealprep.app/login</div></div>
+      <div class="auth-screen">
+        <div class="auth-card">
+          <div class="auth-brand">AggieMealPrep<span class="tag">TAMU</span></div>
+          <h3>Welcome back</h3>
+          <p class="sub">Log in to pick up today's plan.</p>
+          <div class="field"><label>Email</label><input placeholder="netid@tamu.edu"></div>
+          <div class="field"><label>Password</label><input type="password" placeholder="••••••••"></div>
+          <div class="checkrow"><input type="checkbox" checked> Remember me &nbsp;·&nbsp; <a href="#" style="color:var(--accent);margin-left:auto;">Forgot password?</a></div>
+          <button class="btn primary">Log In</button>
+          <div class="divider">OR</div>
+          <button class="btn secondary">Continue with TAMU NetID</button>
+          <p class="auth-foot">New here? <a href="#">Create an account</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 02 SIGNUP ============ -->
+  <div class="page" id="page-signup">
+    <div class="page-label"><span class="n">02</span><h2>Sign Up</h2></div>
+    <div class="device">
+      <div class="chrome"><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="url">aggiemealprep.app/signup</div></div>
+      <div class="auth-screen">
+        <div class="auth-card">
+          <div class="auth-brand">AggieMealPrep<span class="tag">TAMU</span></div>
+          <h3>Create your account</h3>
+          <p class="sub">Takes two minutes — then a quick setup form.</p>
+          <div class="field"><label>Full name</label><input placeholder="Jordan Ramirez"></div>
+          <div class="field"><label>TAMU email</label><input placeholder="netid@tamu.edu"></div>
+          <div class="field-row">
+            <div class="field"><label>Password</label><input type="password" placeholder="••••••••"></div>
+            <div class="field"><label>Confirm</label><input type="password" placeholder="••••••••"></div>
+          </div>
+          <div class="checkrow"><input type="checkbox" checked> I agree to the Terms &amp; Privacy Policy</div>
+          <button class="btn primary">Create Account →</button>
+          <p class="auth-foot">Already have an account? <a href="#">Log in</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 03 ONBOARDING ============ -->
+  <div class="page" id="page-onboarding">
+    <div class="page-label"><span class="n">03</span><h2>Onboarding form</h2></div>
+    <p class="page-note">Shown once, right after signup, before the account can see Home. All four steps are laid out below in sequence for review; in product this is a swipeable wizard with one step on screen at a time.</p>
+    <div class="device">
+      <div class="chrome"><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="url">aggiemealprep.app/welcome</div></div>
+      <div class="wizard">
+        <div class="wizard-progress"><div class="done"></div><div class="done"></div><div class="done"></div><div></div></div>
+
+        <div class="step-card">
+          <div class="step-head"><div class="step-badge">1</div><h4>About you</h4></div>
+          <div class="field-row">
+            <div class="field"><label>Sex</label><select><option>Female</option><option>Male</option></select></div>
+            <div class="field"><label>Birthdate</label><input placeholder="MM / DD / YYYY"></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label>Height</label><input placeholder="5 ft 8 in"></div>
+            <div class="field"><label>Current weight</label><input placeholder="162 lb"></div>
+          </div>
+          <span class="helptext">Units switch to kg / cm any time in Settings.</span>
+        </div>
+
+        <div class="step-card">
+          <div class="step-head"><div class="step-badge">2</div><h4>Activity &amp; eating pattern</h4></div>
+          <div class="field"><label>Activity level</label>
+            <div class="chip-select">
+              <span class="chip-opt">Sedentary</span><span class="chip-opt on">Lightly active</span>
+              <span class="chip-opt">Active</span><span class="chip-opt">Very active</span>
+            </div>
+          </div>
+          <div class="field" style="margin-top:14px;"><label>Meals per day</label>
+            <div class="chip-select"><span class="chip-opt">2</span><span class="chip-opt on">3</span><span class="chip-opt">4</span><span class="chip-opt">5+</span></div>
+          </div>
+          <div class="field" style="margin-top:14px;"><label>Home dining hall (optional)</label>
+            <div class="chip-select"><span class="chip-opt on">Sbisa</span><span class="chip-opt">Duncan</span><span class="chip-opt">1877</span><span class="chip-opt">Rev's</span></div>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-head"><div class="step-badge">3</div><h4>Your goal</h4></div>
+          <div class="field"><label>Goal type</label>
+            <div class="chip-select"><span class="chip-opt on">Cut</span><span class="chip-opt">Maintain</span><span class="chip-opt">Bulk</span></div>
+          </div>
+          <div class="field-row" style="margin-top:14px;">
+            <div class="field"><label>Rate of change</label><input placeholder="−1.0 lb / week"></div>
+            <div class="field"><label>Goal weight (optional)</label><input placeholder="150 lb"></div>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-head"><div class="step-badge">4</div><h4>Dietary preferences</h4></div>
+          <div class="field"><label>Diet type</label>
+            <div class="chip-select"><span class="chip-opt on">No restriction</span><span class="chip-opt">Vegetarian</span><span class="chip-opt">Vegan</span><span class="chip-opt">Halal</span><span class="chip-opt">Kosher</span></div>
+          </div>
+          <div class="field" style="margin-top:14px;"><label>Allergies</label>
+            <div class="chip-select"><span class="chip-opt on">Peanuts</span><span class="chip-opt">Tree nuts</span><span class="chip-opt">Shellfish</span><span class="chip-opt">Dairy</span><span class="chip-opt">Gluten</span></div>
+          </div>
+        </div>
+
+        <button class="btn primary">Finish Setup →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 04 HOME ============ -->
+  <div class="page" id="page-home">
+    <div class="page-label"><span class="n">04</span><h2>Home</h2></div>
+    <p class="page-note">Stats only, no meal list — logging lives on the Food Log page. Adding food is a single sidebar button, not a tile competing with the stats.</p>
+    <div class="device">
+      <div class="chrome"><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="url">aggiemealprep.app/home</div></div>
+      <div class="app-shell">
+        <div class="sidebar">
+          <div class="brand">AggieMealPrep<span class="tag">TAMU</span></div>
+          <div class="nav-item active"><span class="badge">HM</span>Home</div>
+          <div class="nav-item"><span class="badge">FL</span>Food Log</div>
+          <button class="sidebar-log-btn"><span class="plus">+</span><span class="label">Log Food</span></button>
+          <div class="nav-item"><span class="badge">ST</span>Strategy</div>
+          <div class="nav-item"><span class="badge">PR</span>Profile</div>
+          <div class="spacer"></div>
+          <div class="user-row"><div class="av">JR</div>Jordan Ramirez</div>
+        </div>
+        <div class="main">
+          <div class="topbar">
+            <h3>Good afternoon, Jordan</h3>
+            <div class="date-switch"><button>‹</button>Tue, Nov 25<button>›</button></div>
+          </div>
+
+          <div class="card stat-hero">
+            <div class="top">
+              <div>
+                <div class="kcal">1,295<small>/ 1,850 kcal</small></div>
+                <div class="delta good">↓ 555 remaining · on pace for cut</div>
+              </div>
+              <div class="ring"></div>
+            </div>
+            <div class="macro-bars">
+              <div class="macro-bar"><span class="lbl">Protein</span><b>142 / 165g</b><div class="bar-track"><div class="bar-fill" style="width:86%"></div></div></div>
+              <div class="macro-bar"><span class="lbl">Carbs</span><b>118 / 170g</b><div class="bar-track"><div class="bar-fill c" style="width:69%"></div></div></div>
+              <div class="macro-bar"><span class="lbl">Fat</span><b>41 / 62g</b><div class="bar-track"><div class="bar-fill f" style="width:66%"></div></div></div>
+            </div>
+          </div>
+
+          <div class="grid-4" style="margin-top:16px;">
+            <div class="card">
+              <div class="k">7-day avg weight</div>
+              <div class="v">164.2<small>lb</small></div>
+              <div class="delta good">−0.6 this week</div>
+              <svg class="spark" viewBox="0 0 240 56" preserveAspectRatio="none">
+                <path class="area" d="M0,30 L40,26 L80,32 L120,24 L160,28 L200,18 L240,20 L240,56 L0,56 Z"/>
+                <path class="line" d="M0,30 L40,26 L80,32 L120,24 L160,28 L200,18 L240,20"/>
+              </svg>
+            </div>
+            <div class="card">
+              <div class="k">Avg. calories (7d)</div>
+              <div class="v">1,780<small>kcal</small></div>
+              <div class="delta good">on target</div>
+              <svg class="spark" viewBox="0 0 240 56" preserveAspectRatio="none">
+                <path class="area" d="M0,38 L40,30 L80,34 L120,20 L160,26 L200,22 L240,24 L240,56 L0,56 Z"/>
+                <path class="line" d="M0,38 L40,30 L80,34 L120,20 L160,26 L200,22 L240,24"/>
+              </svg>
+            </div>
+            <div class="card"><div class="k">Protein hit rate</div><div class="v">86<small>%</small></div><div class="delta good">6 of 7 days</div></div>
+            <div class="card"><div class="k">Logging streak</div><div class="v">12<small>days</small></div><div class="delta warn">log today to keep it</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 05 FOOD LOG ============ -->
+  <div class="page" id="page-log">
+    <div class="page-label"><span class="n">05</span><h2>Food Log</h2></div>
+    <p class="page-note">Everything eaten today, in one chronological list by time logged rather than a breakfast/lunch/dinner split — each row is editable/removable.</p>
+    <div class="device">
+      <div class="chrome"><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="url">aggiemealprep.app/log</div></div>
+      <div class="app-shell">
+        <div class="sidebar">
+          <div class="brand">AggieMealPrep<span class="tag">TAMU</span></div>
+          <div class="nav-item"><span class="badge">HM</span>Home</div>
+          <div class="nav-item active"><span class="badge">FL</span>Food Log</div>
+          <button class="sidebar-log-btn"><span class="plus">+</span><span class="label">Log Food</span></button>
+          <div class="nav-item"><span class="badge">ST</span>Strategy</div>
+          <div class="nav-item"><span class="badge">PR</span>Profile</div>
+          <div class="spacer"></div>
+          <div class="user-row"><div class="av">JR</div>Jordan Ramirez</div>
+        </div>
+        <div class="main">
+          <div class="topbar">
+            <h3>Food Log</h3>
+            <div class="date-switch"><button>‹</button>Tue, Nov 25<button>›</button></div>
+          </div>
+
+          <div class="log-totals">
+            <div class="item"><b>1,295</b>kcal logged</div>
+            <div class="item"><b>142g</b>protein</div>
+            <div class="item"><b>118g</b>carbs</div>
+            <div class="item"><b>41g</b>fat</div>
+            <div class="item" style="margin-left:auto;"><b>555</b>remaining</div>
+          </div>
+
+          <div class="meal-section">
+            <div class="log-row"><span class="time">7:42 AM</span><div class="nm">Egg White &amp; Spinach Scramble<small>Duncan · Dining Hall</small></div>
+              <div class="right"><span class="macro">P32 C8 F14 · 230 kcal</span><button class="icon-btn">✎</button><button class="icon-btn">✕</button></div></div>
+            <div class="log-row"><span class="time">7:45 AM</span><div class="nm">Steel-Cut Oats, 1 cup<small>Duncan · Dining Hall</small></div>
+              <div class="right"><span class="macro">P6 C27 F3 · 180 kcal</span><button class="icon-btn">✎</button><button class="icon-btn">✕</button></div></div>
+            <div class="log-row"><span class="time">12:18 PM</span><div class="nm">Grilled Chicken Burrito Bowl<small>Chipotle · Restaurant</small></div>
+              <div class="right"><span class="macro">P45 C58 F14 · 520 kcal</span><button class="icon-btn">✎</button><button class="icon-btn">✕</button></div></div>
+            <div class="log-row"><span class="time">6:30 PM</span><div class="nm">Baked Salmon, 5oz<small>Duncan · Dining Hall</small></div>
+              <div class="right"><span class="macro">P34 C0 F18 · 300 kcal</span><button class="icon-btn">✎</button><button class="icon-btn">✕</button></div></div>
+            <div class="log-row"><span class="time">6:32 PM</span><div class="nm">Protein Shake<small>My Foods · Custom entry</small></div>
+              <div class="right"><span class="macro">P25 C4 F2 · 130 kcal</span><button class="icon-btn">✎</button><button class="icon-btn">✕</button></div></div>
+            <button class="log-row add-row" style="width:100%;text-align:left;">+ Add food</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 06 ADD FOOD ============ -->
+  <div class="page" id="page-addfood">
+    <div class="page-label"><span class="n">06</span><h2>Add Food</h2></div>
+    <p class="page-note">Reached from the Home + button or a Food Log "add" row. Four sources: campus dining halls, campus/nearby restaurants, the user's saved foods, and a manual quick-add — including a photo upload for a nutrition label or plate.</p>
+    <div class="device">
+      <div class="chrome"><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="url">aggiemealprep.app/log/add</div></div>
+      <div class="app-shell">
+        <div class="sidebar">
+          <div class="brand">AggieMealPrep<span class="tag">TAMU</span></div>
+          <div class="nav-item"><span class="badge">HM</span>Home</div>
+          <div class="nav-item active"><span class="badge">FL</span>Food Log</div>
+          <button class="sidebar-log-btn"><span class="plus">+</span><span class="label">Log Food</span></button>
+          <div class="nav-item"><span class="badge">ST</span>Strategy</div>
+          <div class="nav-item"><span class="badge">PR</span>Profile</div>
+          <div class="spacer"></div>
+          <div class="user-row"><div class="av">JR</div>Jordan Ramirez</div>
+        </div>
+        <div class="main">
+          <div class="topbar"><h3>Add Food</h3><button class="icon-btn" style="width:28px;height:28px;">✕</button></div>
+
+          <div class="search-bar"><input placeholder="Search dining halls, restaurants, or your foods…"></div>
+          <div class="source-tabs">
+            <span class="source-tab active">Dining Halls</span>
+            <span class="source-tab">Restaurants</span>
+            <span class="source-tab">My Foods</span>
+            <span class="source-tab">Quick Add</span>
+          </div>
+
+          <!-- Dining halls view -->
+          <div class="chip-row">
+            <span class="chip on">Sbisa</span><span class="chip">Duncan</span><span class="chip">1877</span><span class="chip">Rev's</span>
+          </div>
+          <div class="card" style="padding:14px;margin-bottom:10px;">
+            <div style="font-size:12px;color:var(--ink-faint);font-family:ui-monospace,monospace;margin-bottom:6px;">MONGOLIAN GRILL</div>
+            <div class="menu-row"><div class="nm">Grilled Chicken Breast, 6oz<small>P48 · C0 · F6 · 260 kcal</small></div><div class="add">+</div></div>
+            <div class="menu-row"><div class="nm">Beef &amp; Pepper Stir-fry, 1 cup<small>P22 · C14 · F11 · 240 kcal</small></div><div class="add">+</div></div>
+            <div class="menu-row"><div class="nm">Jasmine Rice, 1 cup<small>P4 · C45 · F0 · 205 kcal</small></div><div class="add">+</div></div>
+          </div>
+
+          <div class="helptext" style="margin:14px 0;">— showing Dining Halls. Switch the tab above for Restaurants, My Foods, or Quick Add. —</div>
+
+          <!-- Restaurants preview row -->
+          <div class="card" style="padding:14px;margin-bottom:10px;">
+            <div style="font-size:12px;color:var(--ink-faint);font-family:ui-monospace,monospace;margin-bottom:6px;">RESTAURANTS · NORTHGATE &amp; MSC</div>
+            <div class="chip-row" style="margin-bottom:10px;">
+              <span class="chip on">Chick-fil-A</span><span class="chip">Panda Express</span><span class="chip">Chipotle</span><span class="chip">Which Wich</span><span class="chip">Freebirds</span>
+            </div>
+            <div class="menu-row"><div class="nm">Grilled Chicken Sandwich<small>Chick-fil-A · P43 · C40 · F15 · 420 kcal</small></div><div class="add">+</div></div>
+            <div class="menu-row"><div class="nm">Greek Yogurt Parfait<small>Chick-fil-A · P14 · C32 · F4 · 220 kcal</small></div><div class="add">+</div></div>
+          </div>
+
+          <!-- Quick add / custom -->
+          <div class="card" style="padding:16px;">
+            <div style="font-size:12px;color:var(--ink-faint);font-family:ui-monospace,monospace;margin-bottom:10px;">QUICK ADD · NOT IN THE CATALOG</div>
+            <div class="upload-zone"><b>Upload a photo</b>Snap the nutrition label or the plate — we'll pre-fill what we can read, you confirm the rest.</div>
+            <div class="field-row">
+              <div class="field"><label>Food name</label><input placeholder="Mom's chicken alfredo"></div>
+              <div class="field"><label>Serving size</label><input placeholder="1 bowl (350g)"></div>
+            </div>
+            <div class="field-row">
+              <div class="field"><label>Calories</label><input placeholder="610"></div>
+              <div class="field"><label>Protein (g)</label><input placeholder="34"></div>
+            </div>
+            <div class="field-row">
+              <div class="field"><label>Carbs (g)</label><input placeholder="58"></div>
+              <div class="field"><label>Fat (g)</label><input placeholder="22"></div>
+            </div>
+            <div class="checkrow"><input type="checkbox" checked> Save to My Foods for next time</div>
+            <button class="btn primary">Add to Food Log</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 07 STRATEGY ============ -->
+  <div class="page" id="page-strategy">
+    <div class="page-label"><span class="n">07</span><h2>Strategy</h2></div>
+    <p class="page-note">The plan, not the diary — current program, where the calorie budget comes from, and the trend it's steering toward. Mirrors MacroFactor's "Program" tab rather than a day-by-day meal plan.</p>
+    <div class="device">
+      <div class="chrome"><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="url">aggiemealprep.app/strategy</div></div>
+      <div class="app-shell">
+        <div class="sidebar">
+          <div class="brand">AggieMealPrep<span class="tag">TAMU</span></div>
+          <div class="nav-item"><span class="badge">HM</span>Home</div>
+          <div class="nav-item"><span class="badge">FL</span>Food Log</div>
+          <button class="sidebar-log-btn"><span class="plus">+</span><span class="label">Log Food</span></button>
+          <div class="nav-item active"><span class="badge">ST</span>Strategy</div>
+          <div class="nav-item"><span class="badge">PR</span>Profile</div>
+          <div class="spacer"></div>
+          <div class="user-row"><div class="av">JR</div>Jordan Ramirez</div>
+        </div>
+        <div class="main">
+          <div class="topbar">
+            <h3>Current Program</h3>
+            <button class="btn secondary" style="width:auto;padding:9px 14px;">Adjust Strategy</button>
+          </div>
+
+          <div class="card" style="margin-bottom:14px;">
+            <div class="k">Program</div>
+            <div class="v" style="margin-bottom:10px;">Cut · −1.0 lb / week</div>
+            <svg class="strategy-chart" viewBox="0 0 640 170" preserveAspectRatio="none">
+              <line x1="0" y1="40" x2="640" y2="40" stroke="var(--line-strong)" stroke-width="1"/>
+              <line x1="0" y1="90" x2="640" y2="90" stroke="var(--line-strong)" stroke-width="1"/>
+              <line x1="0" y1="140" x2="640" y2="140" stroke="var(--line-strong)" stroke-width="1"/>
+              <path d="M0,60 L80,58 L160,64 L240,56 L320,62 L400,50 L480,55 L560,44" fill="none" stroke="var(--ink-dim)" stroke-width="2"/>
+              <path d="M400,50 L480,80 L560,108 L640,138" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="5 4"/>
+              <circle cx="400" cy="50" r="4" fill="var(--accent)"/>
+              <circle cx="640" cy="138" r="4" fill="var(--accent)"/>
+              <text x="405" y="38" font-family="ui-monospace,monospace" font-size="10.5" fill="var(--ink-dim)">today · 164 lb</text>
+              <text x="560" y="158" font-family="ui-monospace,monospace" font-size="10.5" fill="var(--accent)">goal · 150 lb, 9 wks</text>
+            </svg>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="k" style="margin-bottom:6px;">Daily budget</div>
+              <div class="eq-row"><span class="lbl">Estimated maintenance (TDEE)</span><span class="num">2,350</span></div>
+              <div class="eq-row"><span class="lbl">Deficit for −1.0 lb/wk</span><span class="op">−</span><span class="num">500</span></div>
+              <div class="eq-row"><span class="lbl" style="font-weight:700;color:var(--ink);">Daily calorie target</span><span class="op">=</span><span class="num" style="color:var(--accent);">1,850</span></div>
+              <p class="helptext" style="margin-top:10px;">Recalculated weekly from logged weight + intake — this isn't a fixed number, it adapts as your data comes in.</p>
+            </div>
+            <div class="card">
+              <div class="k" style="margin-bottom:10px;">Macro targets</div>
+              <div class="macro-bars" style="grid-template-columns:1fr;gap:12px;">
+                <div class="macro-bar"><span class="lbl">Protein — 1.0g / lb bodyweight</span><b>165g · 660 kcal</b><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div></div>
+                <div class="macro-bar"><span class="lbl">Fat — 30% of budget</span><b>62g · 555 kcal</b><div class="bar-track"><div class="bar-fill f" style="width:100%"></div></div></div>
+                <div class="macro-bar"><span class="lbl">Carbs — remainder</span><b>170g · 680 kcal</b><div class="bar-track"><div class="bar-fill c" style="width:100%"></div></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 08 PROFILE ============ -->
+  <div class="page" id="page-profile">
+    <div class="page-label"><span class="n">08</span><h2>Profile &amp; Settings</h2></div>
+    <p class="page-note">Combined into one page — who you are and the account controls, in one scroll instead of two destinations.</p>
+    <div class="device">
+      <div class="chrome"><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="url">aggiemealprep.app/profile</div></div>
+      <div class="app-shell">
+        <div class="sidebar">
+          <div class="brand">AggieMealPrep<span class="tag">TAMU</span></div>
+          <div class="nav-item"><span class="badge">HM</span>Home</div>
+          <div class="nav-item"><span class="badge">FL</span>Food Log</div>
+          <button class="sidebar-log-btn"><span class="plus">+</span><span class="label">Log Food</span></button>
+          <div class="nav-item"><span class="badge">ST</span>Strategy</div>
+          <div class="nav-item active"><span class="badge">PR</span>Profile</div>
+          <div class="spacer"></div>
+          <div class="user-row"><div class="av">JR</div>Jordan Ramirez</div>
+        </div>
+        <div class="main">
+          <div class="topbar"><h3>Profile</h3><button class="btn secondary" style="width:auto;padding:9px 14px;">Edit Profile</button></div>
+
+          <div class="profile-head">
+            <div class="big-av">JR</div>
+            <div>
+              <h3>Jordan Ramirez</h3>
+              <div class="sub">Class of 2027 · Member since Aug 2025</div>
+              <div class="tag-row"><span class="tag">Cut</span><span class="tag">Vegetarian</span><span class="tag">Peanut allergy</span></div>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div class="card"><div class="k">Starting weight</div><div class="v">178<small>lb</small></div></div>
+            <div class="card"><div class="k">Current weight</div><div class="v">164<small>lb</small></div></div>
+            <div class="card"><div class="k">Goal weight</div><div class="v">150<small>lb</small></div></div>
+          </div>
+          <div class="grid-3" style="margin-top:14px;margin-bottom:28px;">
+            <div class="card"><div class="k">Height</div><div class="v">5'8"<small>173 cm</small></div></div>
+            <div class="card"><div class="k">Logging streak</div><div class="v">12<small>days</small></div></div>
+            <div class="card"><div class="k">Favorite hall</div><div class="v" style="font-size:17px;">Sbisa</div></div>
+          </div>
+
+          <div class="settings-group">
+            <h4>Account</h4>
+            <div class="settings-row"><div class="lbl">Email<small>jramirez@tamu.edu</small></div><div class="val">Edit</div></div>
+            <div class="settings-row"><div class="lbl">Password<small>Last changed 3 months ago</small></div><div class="val">Change</div></div>
+            <div class="settings-row"><div class="lbl">TAMU NetID<small>Linked for single sign-on</small></div><div class="val">Connected</div></div>
+          </div>
+
+          <div class="settings-group">
+            <h4>Preferences</h4>
+            <div class="settings-row"><div class="lbl">Units<small>Weight &amp; measurements</small></div><div class="val">lb / in</div></div>
+            <div class="settings-row"><div class="lbl">Meal reminders<small>Nudge to log a meal</small></div><div class="switch on"></div></div>
+            <div class="settings-row"><div class="lbl">Weekly strategy recalculation<small>Auto-adjust budget from logged weight</small></div><div class="switch on"></div></div>
+          </div>
+
+          <div class="settings-group">
+            <h4>Dietary &amp; restrictions</h4>
+            <div class="settings-row"><div class="lbl">Diet type<small>Affects menu filtering</small></div><div class="val">Vegetarian</div></div>
+            <div class="settings-row"><div class="lbl">Allergies<small>Hidden from search &amp; flagged in results</small></div><div class="val">Peanuts</div></div>
+            <div class="settings-row"><div class="lbl">Re-run setup form<small>Update goals, activity, or body stats</small></div><div class="val">Start →</div></div>
+          </div>
+
+          <div class="settings-group">
+            <h4>Data &amp; privacy</h4>
+            <div class="settings-row"><div class="lbl">Export my data<small>Download logs &amp; profile as CSV</small></div><div class="val">Export</div></div>
+            <div class="settings-row"><div class="lbl">Delete account<small>Permanently removes all data</small></div><div class="val" style="color:var(--bad);">Delete</div></div>
+          </div>
+
+          <button class="btn destructive" style="width:auto;padding:10px 16px;">Log Out</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 09 DATA MODEL (ERD) ============ -->
+  <div class="page" id="page-erd">
+    <div class="page-label"><span class="n">09</span><h2>Entity-relationship diagram</h2></div>
+    <p class="page-note">Unchanged from the approved draft. <span class="mono">menu_items</span> currently models dining-hall items only — Restaurants and My Foods in the Add Food screen imply extending this catalog (e.g. a <span class="mono">source_type</span> + a <span class="mono">restaurants</span> table, and a per-user <span class="mono">custom_foods</span> table) as a follow-up, not reflected below yet.</p>
+
+    <div class="erd-wrap">
+      <svg viewBox="0 0 1480 1020" role="img" aria-label="Entity relationship diagram with seven tables: users, user_profiles, dining_halls, menu_items, meal_plans, meal_plan_items, favorites, and goal_logs, showing primary and foreign key relationships between them.">
+        <defs>
+          <marker id="one" markerWidth="12" markerHeight="12" refX="6" refY="6" orient="auto">
+            <line x1="3" y1="2" x2="3" y2="10" stroke="currentColor" stroke-width="1.4"/>
+          </marker>
+          <marker id="many" markerWidth="14" markerHeight="14" refX="10" refY="7" orient="auto">
+            <path d="M1,7 L13,1 M1,7 L13,7 M1,7 L13,13" fill="none" stroke="currentColor" stroke-width="1.2"/>
+          </marker>
+        </defs>
+
+        <style>
+          .ebox{fill:none;stroke:currentColor;stroke-opacity:0.35;stroke-width:1.2;}
+          .ehead{font-family:-apple-system,"SF Pro Display",sans-serif;font-weight:700;font-size:14px;}
+          .efield{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;}
+          .etype{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10px;opacity:0.55;}
+          .erow{stroke:currentColor;stroke-opacity:0.14;stroke-width:1;}
+          .rel{fill:none;stroke:currentColor;stroke-opacity:0.55;stroke-width:1.3;}
+          .pk{text-decoration:underline;}
+        </style>
+
+        <g transform="translate(40,40)">
+          <rect class="ebox" width="260" height="150" rx="8"/>
+          <rect width="260" height="32" rx="8" fill="currentColor" opacity="0.08"/>
+          <text class="ehead" x="14" y="21">users</text>
+          <line class="erow" x1="0" y1="32" x2="260" y2="32"/>
+          <text class="efield pk" x="14" y="52">user_id</text><text class="etype" x="150" y="52">pk · uuid</text>
+          <text class="efield" x="14" y="72">full_name</text><text class="etype" x="150" y="72">text</text>
+          <text class="efield" x="14" y="92">email</text><text class="etype" x="150" y="92">text, unique</text>
+          <text class="efield" x="14" y="112">password_hash</text><text class="etype" x="150" y="112">text</text>
+          <text class="efield" x="14" y="132">created_at</text><text class="etype" x="150" y="132">timestamp</text>
+        </g>
+
+        <g transform="translate(400,40)">
+          <rect class="ebox" width="280" height="230" rx="8"/>
+          <rect width="280" height="32" rx="8" fill="currentColor" opacity="0.08"/>
+          <text class="ehead" x="14" y="21">user_profiles</text>
+          <line class="erow" x1="0" y1="32" x2="280" y2="32"/>
+          <text class="efield pk" x="14" y="52">user_id</text><text class="etype" x="170" y="52">pk, fk → users</text>
+          <text class="efield" x="14" y="72">sex</text><text class="etype" x="170" y="72">enum</text>
+          <text class="efield" x="14" y="92">age</text><text class="etype" x="170" y="92">int</text>
+          <text class="efield" x="14" y="112">height_cm / weight_kg</text><text class="etype" x="170" y="112">numeric</text>
+          <text class="efield" x="14" y="132">activity_level</text><text class="etype" x="170" y="132">enum</text>
+          <text class="efield" x="14" y="152">goal_type</text><text class="etype" x="170" y="152">enum</text>
+          <text class="efield" x="14" y="172">target_calories</text><text class="etype" x="170" y="172">int</text>
+          <text class="efield" x="14" y="192">target_protein_g</text><text class="etype" x="170" y="192">int</text>
+          <text class="efield" x="14" y="212">target_carbs_g / fat_g</text><text class="etype" x="170" y="212">int</text>
+        </g>
+
+        <g transform="translate(1160,40)">
+          <rect class="ebox" width="280" height="130" rx="8"/>
+          <rect width="280" height="32" rx="8" fill="currentColor" opacity="0.08"/>
+          <text class="ehead" x="14" y="21">dining_halls</text>
+          <line class="erow" x1="0" y1="32" x2="280" y2="32"/>
+          <text class="efield pk" x="14" y="52">hall_id</text><text class="etype" x="170" y="52">pk · uuid</text>
+          <text class="efield" x="14" y="72">name</text><text class="etype" x="170" y="72">text</text>
+          <text class="efield" x="14" y="92">campus_location</text><text class="etype" x="170" y="92">text</text>
+          <text class="efield" x="14" y="112">hours</text><text class="etype" x="170" y="112">jsonb</text>
+        </g>
+
+        <g transform="translate(1140,260)">
+          <rect class="ebox" width="300" height="290" rx="8"/>
+          <rect width="300" height="32" rx="8" fill="currentColor" opacity="0.08"/>
+          <text class="ehead" x="14" y="21">menu_items</text>
+          <line class="erow" x1="0" y1="32" x2="300" y2="32"/>
+          <text class="efield pk" x="14" y="52">item_id</text><text class="etype" x="190" y="52">pk · uuid</text>
+          <text class="efield" x="14" y="72">hall_id</text><text class="etype" x="190" y="72">fk → dining_halls</text>
+          <text class="efield" x="14" y="92">name</text><text class="etype" x="190" y="92">text</text>
+          <text class="efield" x="14" y="112">station</text><text class="etype" x="190" y="112">text</text>
+          <text class="efield" x="14" y="132">meal_period</text><text class="etype" x="190" y="132">enum</text>
+          <text class="efield" x="14" y="152">calories</text><text class="etype" x="190" y="152">int</text>
+          <text class="efield" x="14" y="172">protein_g / carbs_g / fat_g</text><text class="etype" x="190" y="192">numeric</text>
+          <text class="efield" x="14" y="212">serving_size</text><text class="etype" x="190" y="212">text</text>
+          <text class="efield" x="14" y="232">allergens</text><text class="etype" x="190" y="232">text[]</text>
+          <text class="efield" x="14" y="252">is_vegetarian / vegan</text><text class="etype" x="190" y="252">bool</text>
+          <text class="efield" x="14" y="272">date_available</text><text class="etype" x="190" y="272">date</text>
+        </g>
+
+        <g transform="translate(40,340)">
+          <rect class="ebox" width="260" height="190" rx="8"/>
+          <rect width="260" height="32" rx="8" fill="currentColor" opacity="0.08"/>
+          <text class="ehead" x="14" y="21">meal_plans</text>
+          <line class="erow" x1="0" y1="32" x2="260" y2="32"/>
+          <text class="efield pk" x="14" y="52">plan_id</text><text class="etype" x="150" y="52">pk · uuid</text>
+          <text class="efield" x="14" y="72">user_id</text><text class="etype" x="150" y="72">fk → users</text>
+          <text class="efield" x="14" y="92">plan_date</text><text class="etype" x="150" y="92">date</text>
+          <text class="efield" x="14" y="112">meal_period</text><text class="etype" x="150" y="112">enum</text>
+          <text class="efield" x="14" y="132">total_calories</text><text class="etype" x="150" y="132">int</text>
+          <text class="efield" x="14" y="152">total_protein_g</text><text class="etype" x="150" y="152">int</text>
+          <text class="efield" x="14" y="172">generated_at</text><text class="etype" x="150" y="172">timestamp</text>
+        </g>
+
+        <g transform="translate(540,440)">
+          <rect class="ebox" width="280" height="150" rx="8"/>
+          <rect width="280" height="32" rx="8" fill="currentColor" opacity="0.08"/>
+          <text class="ehead" x="14" y="21">meal_plan_items</text>
+          <line class="erow" x1="0" y1="32" x2="280" y2="32"/>
+          <text class="efield pk" x="14" y="52">plan_item_id</text><text class="etype" x="190" y="52">pk · uuid</text>
+          <text class="efield" x="14" y="72">plan_id</text><text class="etype" x="190" y="72">fk → meal_plans</text>
+          <text class="efield" x="14" y="92">item_id</text><text class="etype" x="190" y="92">fk → menu_items</text>
+          <text class="efield" x="14" y="112">quantity</text><text class="etype" x="190" y="112">numeric</text>
+          <text class="efield" x="14" y="132">is_swapped</text><text class="etype" x="190" y="132">bool</text>
+        </g>
+
+        <g transform="translate(220,700)">
+          <rect class="ebox" width="260" height="110" rx="8"/>
+          <rect width="260" height="32" rx="8" fill="currentColor" opacity="0.08"/>
+          <text class="ehead" x="14" y="21">favorites</text>
+          <line class="erow" x1="0" y1="32" x2="260" y2="32"/>
+          <text class="efield pk" x="14" y="52">favorite_id</text><text class="etype" x="155" y="52">pk · uuid</text>
+          <text class="efield" x="14" y="72">user_id</text><text class="etype" x="155" y="72">fk → users</text>
+          <text class="efield" x="14" y="92">item_id</text><text class="etype" x="155" y="92">fk → menu_items</text>
+        </g>
+
+        <g transform="translate(560,700)">
+          <rect class="ebox" width="260" height="130" rx="8"/>
+          <rect width="260" height="32" rx="8" fill="currentColor" opacity="0.08"/>
+          <text class="ehead" x="14" y="21">goal_logs</text>
+          <line class="erow" x1="0" y1="32" x2="260" y2="32"/>
+          <text class="efield pk" x="14" y="52">log_id</text><text class="etype" x="155" y="52">pk · uuid</text>
+          <text class="efield" x="14" y="72">user_id</text><text class="etype" x="155" y="72">fk → users</text>
+          <text class="efield" x="14" y="92">log_date</text><text class="etype" x="155" y="92">date</text>
+          <text class="efield" x="14" y="112">weight_kg</text><text class="etype" x="155" y="112">numeric</text>
+        </g>
+
+        <path class="rel" d="M300,95 H400" marker-end="url(#one)"/>
+        <path class="rel" d="M170,190 V340" marker-end="url(#many)"/>
+        <path class="rel" d="M120,190 C90,400 220,560 300,700" marker-end="url(#many)"/>
+        <path class="rel" d="M220,190 C320,420 500,560 620,700" marker-end="url(#many)"/>
+        <path class="rel" d="M1300,170 V260" marker-end="url(#many)"/>
+        <path class="rel" d="M300,470 C420,480 480,500 540,510" marker-end="url(#many)"/>
+        <path class="rel" d="M1140,480 C1000,490 920,500 820,510" marker-end="url(#many)"/>
+        <path class="rel" d="M1140,500 C800,650 600,700 480,745" marker-end="url(#many)"/>
+      </svg>
+    </div>
+
+    <div class="legend">
+      <div><b>—o&lt;</b> one-to-many</div>
+      <div><b>—|</b> one-to-one</div>
+      <div><b>pk</b> underlined field is the primary key</div>
+      <div><b>fk →</b> references the named table's primary key</div>
+    </div>
+
+    <div class="notes-grid" style="margin-top:24px;">
+      <div class="note-card">
+        <div class="n">01</div>
+        <h3>Goals live off to the side</h3>
+        <p>user_profiles is split from users so the goal math (targets, activity level) can change without touching login data, and so a future "goal history" is just more rows, not a schema change.</p>
+      </div>
+      <div class="note-card">
+        <div class="n">02</div>
+        <h3>The dining side doesn't know about students</h3>
+        <p>dining_halls and menu_items are populated by a daily scrape/import job and have zero foreign keys pointing at users — they're a catalog, swappable or re-sourced without migrating anyone's data.</p>
+      </div>
+      <div class="note-card">
+        <div class="n">03</div>
+        <h3>A plan is just chosen rows</h3>
+        <p>meal_plan_items is a thin join table — totals on meal_plans are a cached rollup, recomputed on every swap, so "today's macros" is always one indexed read, not a live aggregate query.</p>
+      </div>
+    </div>
+  </div>
+
+  <footer>AggieMealPrep · wireframe deck v0.3 · not affiliated with Texas A&amp;M University, A&amp;M Dining, MacroFactor, or any restaurant shown</footer>
+</div>
+
+<script>
+  document.getElementById('deckNav').addEventListener('click', function(e){
+    var btn = e.target.closest('button[data-page]');
+    if(!btn) return;
+    var target = btn.getAttribute('data-page');
+    document.querySelectorAll('.deck-nav button').forEach(function(b){ b.classList.toggle('active', b === btn); });
+    document.querySelectorAll('.page').forEach(function(p){ p.classList.toggle('active', p.id === 'page-' + target); });
+    window.scrollTo({top:0, behavior:'instant'});
+  });
+
+  document.getElementById('viewToggle').addEventListener('click', function(e){
+    var btn = e.target.closest('button[data-view]');
+    if(!btn) return;
+    document.querySelectorAll('#viewToggle button').forEach(function(b){ b.classList.toggle('active', b === btn); });
+    document.body.setAttribute('data-view', btn.getAttribute('data-view'));
+  });
+</script>
