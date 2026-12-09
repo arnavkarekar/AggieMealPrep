@@ -306,9 +306,9 @@ const styles = StyleSheet.create({
     marginBottom: 10,
   },
   secTitle: {
-    fontFamily: FONTS.bold,
+    fontFamily: FONTS.displayBold,
     fontSize: 18,
-    letterSpacing: -0.4,
+    letterSpacing: -0.3,
   },
   explainer: {
     fontFamily: FONTS.regular,

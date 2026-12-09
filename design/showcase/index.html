@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en" data-shell-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AggieMealPrep · Asset Showcase</title>
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="components/showcase.css">
+</head>
+<body>
+  <div class="workbench">
+    <aside class="rail-nav" aria-label="Showcase navigation">
+      <div class="rail-brand">
+        <span class="eyebrow-tag">Design System Assets</span>
+        <h1>AggieMealPrep</h1>
+        <p>Interactive UI primitives and behavior specimens</p>
+      </div>
+
+      <div class="mode-switch" role="tablist" aria-label="Showcase mode">
+        <button type="button" id="modeLabBtn" class="active" role="tab" aria-selected="true">Asset Lab</button>
+        <button type="button" id="modeFlowBtn" role="tab" aria-selected="false">Phone Flow</button>
+      </div>
+
+      <div id="labNavGroups">
+        <div class="nav-group">
+          <div class="nav-group-label">01 Foundations</div>
+          <button type="button" class="jump-link active" data-jump="sec-tokens">Color &amp; Macro Tokens <code>18</code></button>
+          <button type="button" class="jump-link" data-jump="sec-brand">Brand &amp; Iconography <code>21</code></button>
+        </div>
+        <div class="nav-group">
+          <div class="nav-group-label">02 Controls</div>
+          <button type="button" class="jump-link" data-jump="sec-buttons">Buttons &amp; Actions <code>6</code></button>
+          <button type="button" class="jump-link" data-jump="sec-inputs">Inputs &amp; Selection <code>4</code></button>
+        </div>
+        <div class="nav-group">
+          <div class="nav-group-label">03 Data &amp; Gauges</div>
+          <button type="button" class="jump-link" data-jump="sec-gauge">Calorie Gauge &amp; Macros <code>2</code></button>
+          <button type="button" class="jump-link" data-jump="sec-charts">Weight Sparkline &amp; Goal <code>2</code></button>
+        </div>
+        <div class="nav-group">
+          <div class="nav-group-label">04 Domain Modules</div>
+          <button type="button" class="jump-link" data-jump="sec-rail">Timeline Food Rail <code>1</code></button>
+          <button type="button" class="jump-link" data-jump="sec-sheet">Search &amp; Food Sheet <code>1</code></button>
+          <button type="button" class="jump-link" data-jump="sec-strategy">Strategy Equation <code>1</code></button>
+          <button type="button" class="jump-link" data-jump="sec-settings">Settings &amp; Switches <code>1</code></button>
+        </div>
+        <div class="nav-group">
+          <div class="nav-group-label">05 Shells</div>
+          <button type="button" class="jump-link" data-jump="sec-nav">Tab Bar &amp; Auth / Setup <code>3</code></button>
+        </div>
+      </div>
+
+      <div class="rail-footer">
+        <button type="button" id="globalThemeBtn" class="theme-pill" style="width:100%;justify-content:center;">
+          <span id="globalThemeLabel">Theme: Light</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="canvas">
+      <header class="topbar-shell">
+        <div>
+          <span class="kicker" id="viewKicker">Interactive Asset Laboratory</span>
+          <h2 id="viewTitle">UI Assets &amp; Component Behavior</h2>
+          <p id="viewSub">Every component below renders with live AggieMealPrep tokens. Interact directly or adjust controls to inspect state transitions, edge cases, and light/dark parity.</p>
+        </div>
+        <div class="toolbar-actions">
+          <button type="button" id="topThemeToggle" class="theme-pill">Switch to Dark</button>
+        </div>
+      </header>
+
+      <div id="labView"></div>
+      <div id="flowView" class="hidden"></div>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

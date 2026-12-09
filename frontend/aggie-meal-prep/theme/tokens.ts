@@ -104,10 +104,15 @@ export const DARK_PALETTE: ThemePalette = {
 };
 
 export const FONTS = {
-  regular: 'Manrope_400Regular',
-  medium: 'Manrope_500Medium',
-  semiBold: 'Manrope_600SemiBold',
-  bold: 'Manrope_700Bold',
+  // Body & UI — DM Sans (Premium Sans pair)
+  regular: 'DMSans_400Regular',
+  medium: 'DMSans_500Medium',
+  semiBold: 'DMSans_600SemiBold',
+  bold: 'DMSans_700Bold',
+  // Headings & Display — Plus Jakarta Sans (Premium Sans pair)
+  displayMedium: 'PlusJakartaSans_500Medium',
+  display: 'PlusJakartaSans_600SemiBold',
+  displayBold: 'PlusJakartaSans_700Bold',
 } as const;
 
 export const RADII = {

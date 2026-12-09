@@ -518,9 +518,9 @@ const styles = StyleSheet.create({
     textTransform: 'uppercase',
   },
   h1: {
-    fontFamily: FONTS.bold,
+    fontFamily: FONTS.displayBold,
     fontSize: 30,
-    letterSpacing: -0.75,
+    letterSpacing: -0.5,
     marginTop: 8,
   },
   sub: {

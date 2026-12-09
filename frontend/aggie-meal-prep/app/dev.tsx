@@ -33,6 +33,7 @@ import { RadioOptionCard } from '@/components/ui/RadioOptionCard';
 import { StrategyVisuals } from '@/components/ui/StrategyVisuals';
 import { AnimatedPlusButton } from '@/components/ui/AnimatedPlusButton';
 import { AnimatedTabBarShell } from '@/components/ui/CustomTabBar';
+import { hapticMedium, hapticSelect, hapticTap } from '@/utils/haptics';
 
 const ALL_ICONS: IconName[] = [
   'dashboard',
@@ -265,6 +266,7 @@ export default function DevShowcaseScreen() {
         <Section num="04" title="Buttons" subtitle="Solid, Outlined, Danger, Pill, Icon & Disabled">
           <Card style={{ gap: 10 }}>
             <Pressable
+              onPress={hapticMedium}
               style={({ pressed }) => [
                 styles.btnSolid,
                 {
@@ -278,6 +280,7 @@ export default function DevShowcaseScreen() {
             </Pressable>
 
             <Pressable
+              onPress={hapticTap}
               style={({ pressed, hovered }: { pressed: boolean; hovered?: boolean }) => [
                 styles.btnLine,
                 {
@@ -290,6 +293,7 @@ export default function DevShowcaseScreen() {
             </Pressable>
 
             <Pressable
+              onPress={hapticMedium}
               style={({ pressed, hovered }: { pressed: boolean; hovered?: boolean }) => [
                 styles.btnLine,
                 {
@@ -303,6 +307,7 @@ export default function DevShowcaseScreen() {
 
             <View style={styles.rowWrap}>
               <Pressable
+                onPress={hapticTap}
                 style={({ pressed, hovered }: { pressed: boolean; hovered?: boolean }) => [
                   styles.pillBtn,
                   {
@@ -316,6 +321,7 @@ export default function DevShowcaseScreen() {
               </Pressable>
 
               <Pressable
+                onPress={hapticTap}
                 style={({ pressed, hovered }: { pressed: boolean; hovered?: boolean }) => [
                   styles.iconBtn,
                   {
@@ -620,6 +626,7 @@ export default function DevShowcaseScreen() {
               ].map((it) => (
                 <Pressable
                   key={it.name}
+                  onPress={hapticTap}
                   style={({ pressed, hovered }: { pressed: boolean; hovered?: boolean }) => [
                     styles.railCard,
                     {
@@ -703,7 +710,10 @@ export default function DevShowcaseScreen() {
               return (
                 <Pressable
                   key={item.name}
-                  onPress={() => setSelectedFoodIdx(idx)}
+                  onPress={() => {
+                    hapticSelect();
+                    setSelectedFoodIdx(idx);
+                  }}
                   style={({ pressed, hovered }: { pressed: boolean; hovered?: boolean }) => [
                     styles.resRow,
                     idx > 0 && { borderTopWidth: 1, borderTopColor: colors.line },
@@ -756,7 +766,7 @@ export default function DevShowcaseScreen() {
           subtitle="Interactive hover & press feedback on card & rows"
         >
           <View style={{ gap: 12 }}>
-            <Pressable>
+            <Pressable onPress={hapticTap}>
               {({ pressed, hovered }: { pressed: boolean; hovered?: boolean }) => (
                 <Card
                   style={[
@@ -814,7 +824,7 @@ export default function DevShowcaseScreen() {
                   { icon: 'target', title: 'Body stats', sub: "5'8\" · 164.2 lb" },
                 ] as { icon: IconName; title: string; sub: string }[]
               ).map((r, i) => (
-                <Pressable key={r.title}>
+                <Pressable key={r.title} onPress={hapticTap}>
                   {({ pressed, hovered }: { pressed: boolean; hovered?: boolean }) => (
                     <View
                       style={[
@@ -951,9 +961,9 @@ const styles = StyleSheet.create({
     fontVariant: ['tabular-nums'],
   },
   secTitle: {
-    fontFamily: FONTS.bold,
+    fontFamily: FONTS.displayBold,
     fontSize: 17,
-    letterSpacing: -0.3,
+    letterSpacing: -0.25,
   },
   secSub: {
     fontFamily: FONTS.regular,

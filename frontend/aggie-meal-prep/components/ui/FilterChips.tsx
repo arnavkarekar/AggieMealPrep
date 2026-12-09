@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import { Animated, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useTheme } from '@/theme/ThemeContext';
 import { FONTS, RADII } from '@/theme/tokens';
+import { hapticSelect } from '@/utils/haptics';
 
 interface FilterChipProps {
   label: string;
@@ -51,7 +52,14 @@ export function FilterChip({ label, selected, onPress }: FilterChipProps) {
   });
 
   return (
-    <Pressable onPress={onPress} onPressIn={handlePressIn} onPressOut={handlePressOut}>
+    <Pressable
+      onPress={() => {
+        hapticSelect();
+        onPress();
+      }}
+      onPressIn={handlePressIn}
+      onPressOut={handlePressOut}
+    >
       {({ hovered }: { hovered?: boolean }) => (
         <Animated.View style={{ transform: [{ scale }] }}>
           <Animated.View

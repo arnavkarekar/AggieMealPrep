@@ -399,9 +399,9 @@ const styles = StyleSheet.create({
     paddingTop: 2,
   },
   dayNum: {
-    fontFamily: FONTS.bold,
+    fontFamily: FONTS.displayBold,
     fontSize: 19,
-    letterSpacing: -0.4,
+    letterSpacing: -0.3,
     fontVariant: ['tabular-nums'],
   },
   dow: {

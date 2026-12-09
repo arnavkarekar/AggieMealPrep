@@ -1,0 +1,32 @@
+# Local environment (keep *.example templates)
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Keys, certs, and signing material
+*.pem
+*.key
+*.p8
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.mobileprovision
+
+# Cloud and service credentials
+credentials.json
+google-services.json
+GoogleService-Info.plist
+service-account*.json
+serviceAccount*.json
+*-firebase-adminsdk-*.json
+.aws/
+
+# Database dumps
+*.dump
+*.sql.gz
+*.bak
+
+# Local toolchain archive
+swiftly-x86_64.tar.gz

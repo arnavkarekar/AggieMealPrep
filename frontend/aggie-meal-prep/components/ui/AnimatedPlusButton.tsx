@@ -2,6 +2,7 @@ import React, { useRef, useState } from 'react';
 import { Animated, Pressable, StyleSheet } from 'react-native';
 import { useTheme } from '@/theme/ThemeContext';
 import { Icon } from './Icons';
+import { hapticSuccess } from '@/utils/haptics';
 
 interface AnimatedPlusButtonProps {
   onPress?: () => void;
@@ -15,6 +16,7 @@ export function AnimatedPlusButton({ onPress }: AnimatedPlusButtonProps) {
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const handlePress = () => {
+    hapticSuccess();
     if (timerRef.current) clearTimeout(timerRef.current);
     setAdded(true);
 

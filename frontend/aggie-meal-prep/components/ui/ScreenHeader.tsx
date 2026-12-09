@@ -54,10 +54,10 @@ const styles = StyleSheet.create({
     textTransform: 'uppercase',
   },
   title: {
-    fontFamily: FONTS.bold,
+    fontFamily: FONTS.displayBold,
     fontSize: 30,
-    letterSpacing: -0.75,
-    lineHeight: 35,
+    letterSpacing: -0.5,
+    lineHeight: 36,
     marginTop: 2,
   },
   right: {

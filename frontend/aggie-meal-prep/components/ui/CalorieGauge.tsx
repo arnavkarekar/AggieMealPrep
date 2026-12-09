@@ -149,9 +149,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   bigNum: {
-    fontFamily: FONTS.bold,
+    fontFamily: FONTS.displayBold,
     fontSize: 34,
-    letterSpacing: -1,
+    letterSpacing: -0.6,
     lineHeight: 38,
     fontVariant: ['tabular-nums'],
   },

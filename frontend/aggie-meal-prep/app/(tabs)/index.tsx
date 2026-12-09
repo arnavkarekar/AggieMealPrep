@@ -185,9 +185,9 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   secTitle: {
-    fontFamily: FONTS.bold,
+    fontFamily: FONTS.displayBold,
     fontSize: 18,
-    letterSpacing: -0.4,
+    letterSpacing: -0.3,
   },
   modalBackdrop: {
     flex: 1,
@@ -206,7 +206,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   modalTitle: {
-    fontFamily: FONTS.bold,
+    fontFamily: FONTS.displayBold,
     fontSize: 20,
   },
   closeBtn: {

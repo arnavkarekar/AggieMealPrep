@@ -219,9 +219,9 @@ const styles = StyleSheet.create({
     marginBottom: 34,
   },
   heading: {
-    fontFamily: FONTS.bold,
+    fontFamily: FONTS.displayBold,
     fontSize: 30,
-    letterSpacing: -0.75,
+    letterSpacing: -0.5,
     textAlign: 'center',
   },
   sub: {

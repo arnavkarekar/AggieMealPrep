@@ -3,6 +3,7 @@ import { Animated, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useTheme } from '@/theme/ThemeContext';
 import { FONTS, RADII } from '@/theme/tokens';
 import { Icon } from './Icons';
+import { hapticSelect } from '@/utils/haptics';
 
 interface QuantityStepperProps {
   value: number;
@@ -52,11 +53,13 @@ export function QuantityStepper({
   };
 
   const dec = () => {
+    hapticSelect();
     const next = Math.max(min, Math.round((value - step) * 10) / 10);
     onChange(next);
   };
 
   const inc = () => {
+    hapticSelect();
     const next = Math.min(max, Math.round((value + step) * 10) / 10);
     onChange(next);
   };
@@ -142,7 +145,10 @@ export function QuantityStepper({
             return (
               <Pressable
                 key={p}
-                onPress={() => onChange(p)}
+                onPress={() => {
+                  hapticSelect();
+                  onChange(p);
+                }}
                 style={[
                   styles.presetPill,
                   {

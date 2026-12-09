@@ -4,6 +4,7 @@ import Svg, { Circle, Defs, LinearGradient, Path, Stop } from 'react-native-svg'
 import { useTheme } from '@/theme/ThemeContext';
 import { FONTS, RADII } from '@/theme/tokens';
 import { StrategyPlan } from '@/store/types';
+import { hapticSelect } from '@/utils/haptics';
 
 interface StrategyVisualsProps {
   expenditure: number;
@@ -214,7 +215,10 @@ export function StrategyVisuals({
               return (
                 <Pressable
                   key={`${day}-${idx}`}
-                  onPress={() => setSelectedDay(idx)}
+                  onPress={() => {
+                    hapticSelect();
+                    setSelectedDay(idx);
+                  }}
                   style={styles.pcolPress}
                 >
                   {({ hovered }: { hovered?: boolean }) => (
@@ -316,9 +320,9 @@ const styles = StyleSheet.create({
     marginBottom: 4,
   },
   eqVal: {
-    fontFamily: FONTS.bold,
+    fontFamily: FONTS.displayBold,
     fontSize: 18,
-    letterSpacing: -0.4,
+    letterSpacing: -0.3,
     fontVariant: ['tabular-nums'],
   },
   eqLbl: {

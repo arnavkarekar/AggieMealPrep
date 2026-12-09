@@ -16,6 +16,7 @@ import { FONTS, RADII } from '@/theme/tokens';
 import { UnitSystem, WeightPoint, WeightRange } from '@/store/types';
 import { formatWeightNumber } from '@/store/seedData';
 import { SegmentedControl } from './SegmentedControl';
+import { hapticSelect, hapticTap } from '@/utils/haptics';
 
 interface WeightChartProps {
   seriesByRange: Record<WeightRange, WeightPoint[]>;
@@ -100,8 +101,12 @@ export function WeightChart({ seriesByRange, units, onPressLogWeight }: WeightCh
       : '';
 
   const selPt = coords[safeIdx] || coords[0];
-  const pillX = selPt ? Math.max(38, Math.min(282, selPt.x)) : 160;
-  const pillY = selPt ? Math.max(18, selPt.y - 24) : 24;
+  const pillWidth = 82;
+  const pillHeight = 22;
+  const pillX = selPt
+    ? Math.max(pillWidth / 2 + 4, Math.min(320 - pillWidth / 2 - 4, selPt.x))
+    : 160;
+  const pillY = selPt ? Math.max(16, selPt.y - 26) : 24;
 
   const handleRangeChange = (next: WeightRange) => {
     setRange(next);
@@ -119,7 +124,10 @@ export function WeightChart({ seriesByRange, units, onPressLogWeight }: WeightCh
             </Text>
             {onPressLogWeight ? (
               <Pressable
-                onPress={onPressLogWeight}
+                onPress={() => {
+                  hapticTap();
+                  onPressLogWeight();
+                }}
                 style={({ pressed }) => [
                   styles.logBtn,
                   {
@@ -184,7 +192,13 @@ export function WeightChart({ seriesByRange, units, onPressLogWeight }: WeightCh
           {coords.map((pt) => {
             const isSel = pt.i === safeIdx;
             return (
-              <G key={pt.label + pt.i} onPress={() => setSelectedIdx(pt.i)}>
+              <G
+                key={pt.label + pt.i}
+                onPress={() => {
+                  hapticSelect();
+                  setSelectedIdx(pt.i);
+                }}
+              >
                 <Circle cx={pt.x} cy={pt.y} r={16} fill="transparent" />
                 <Circle
                   cx={pt.x}
@@ -201,24 +215,24 @@ export function WeightChart({ seriesByRange, units, onPressLogWeight }: WeightCh
           {selPt && rise > 0.25 ? (
             <G opacity={Math.min(1, (rise - 0.25) / 0.45)}>
               <Rect
-                x={pillX - 35}
-                y={pillY - 12}
-                width={70}
-                height={20}
-                rx={10}
+                x={pillX - pillWidth / 2}
+                y={pillY - pillHeight / 2}
+                width={pillWidth}
+                height={pillHeight}
+                rx={pillHeight / 2}
                 fill={colors.sunken}
                 stroke={colors.lineStrong}
                 strokeWidth={1}
               />
               <SvgText
                 x={pillX}
-                y={pillY + 2}
+                y={pillY + 3.5}
                 textAnchor="middle"
+                fontFamily={FONTS.semiBold}
                 fontSize={10.5}
-                fontWeight="600"
                 fill={colors.ink}
               >
-                {formatWeightNumber(selPt.w, units)} {unitLabel}
+                {`${formatWeightNumber(selPt.w, units)} ${unitLabel}`}
               </SvgText>
             </G>
           ) : null}
@@ -247,9 +261,9 @@ const styles = StyleSheet.create({
     flexWrap: 'wrap',
   },
   weightVal: {
-    fontFamily: FONTS.bold,
+    fontFamily: FONTS.displayBold,
     fontSize: 28,
-    letterSpacing: -0.8,
+    letterSpacing: -0.5,
     fontVariant: ['tabular-nums'],
   },
   weightUnit: {

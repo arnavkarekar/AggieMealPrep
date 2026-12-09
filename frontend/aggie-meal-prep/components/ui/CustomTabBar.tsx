@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
   Animated,
+  Easing,
   LayoutChangeEvent,
   Platform,
   Pressable,
@@ -13,6 +14,7 @@ import { useRouter } from 'expo-router';
 import { useTheme } from '@/theme/ThemeContext';
 import { FONTS, RADII } from '@/theme/tokens';
 import { Icon, IconName } from './Icons';
+import { hapticMedium, hapticSelect } from '@/utils/haptics';
 
 interface CustomTabBarProps {
   state: {
@@ -71,18 +73,16 @@ export function AnimatedTabBarShell({
       return;
     }
     Animated.parallel([
-      Animated.spring(pillX, {
+      Animated.timing(pillX, {
         toValue: target.x,
-        stiffness: 300,
-        damping: 26,
-        mass: 0.75,
+        duration: 220,
+        easing: Easing.out(Easing.cubic),
         useNativeDriver: false,
       }),
-      Animated.spring(pillW, {
+      Animated.timing(pillW, {
         toValue: target.width,
-        stiffness: 300,
-        damping: 26,
-        mass: 0.75,
+        duration: 220,
+        easing: Easing.out(Easing.cubic),
         useNativeDriver: false,
       }),
     ]).start();
@@ -110,7 +110,10 @@ export function AnimatedTabBarShell({
         accessibilityRole="button"
         accessibilityState={{ selected: isFocused }}
         accessibilityLabel={tab.label}
-        onPress={() => onSelectTab(tab.name)}
+        onPress={() => {
+          hapticSelect();
+          onSelectTab(tab.name);
+        }}
         style={({ pressed }) => [
           styles.tab,
           pressed && { opacity: 0.75, transform: [{ scale: 0.96 }] },
@@ -176,7 +179,10 @@ export function AnimatedTabBarShell({
         <Pressable
           accessibilityRole="button"
           accessibilityLabel="Log food"
-          onPress={onPressFab}
+          onPress={() => {
+            hapticMedium();
+            onPressFab();
+          }}
           onPressIn={() =>
             Animated.spring(fabScale, {
               toValue: 0.9,

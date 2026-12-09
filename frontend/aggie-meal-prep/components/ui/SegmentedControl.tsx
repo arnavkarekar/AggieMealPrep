@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
   Animated,
+  Easing,
   LayoutChangeEvent,
   Pressable,
   StyleProp,
@@ -11,6 +12,7 @@ import {
 } from 'react-native';
 import { useTheme } from '@/theme/ThemeContext';
 import { FONTS, RADII } from '@/theme/tokens';
+import { hapticSelect } from '@/utils/haptics';
 
 export interface SegmentOption<T extends string | number> {
   value: T;
@@ -57,18 +59,16 @@ export function SegmentedControl<T extends string | number>({
     }
 
     Animated.parallel([
-      Animated.spring(translateX, {
+      Animated.timing(translateX, {
         toValue: target.x,
-        stiffness: 320,
-        damping: 28,
-        mass: 0.75,
+        duration: 220,
+        easing: Easing.out(Easing.cubic),
         useNativeDriver: false,
       }),
-      Animated.spring(pillWidth, {
+      Animated.timing(pillWidth, {
         toValue: target.width,
-        stiffness: 320,
-        damping: 28,
-        mass: 0.75,
+        duration: 220,
+        easing: Easing.out(Easing.cubic),
         useNativeDriver: false,
       }),
     ]).start();
@@ -116,7 +116,10 @@ export function SegmentedControl<T extends string | number>({
           <Pressable
             key={String(opt.value)}
             onLayout={handleLayout(idx)}
-            onPress={() => onChange(opt.value)}
+            onPress={() => {
+              hapticSelect();
+              onChange(opt.value);
+            }}
             style={({ pressed }) => [
               styles.btn,
               compact ? styles.btnCompact : styles.btnNormal,

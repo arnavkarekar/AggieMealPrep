@@ -102,9 +102,9 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   title: {
-    fontFamily: FONTS.bold,
+    fontFamily: FONTS.displayBold,
     fontSize: 18,
-    letterSpacing: -0.4,
+    letterSpacing: -0.3,
   },
   range: {
     fontFamily: FONTS.semiBold,
