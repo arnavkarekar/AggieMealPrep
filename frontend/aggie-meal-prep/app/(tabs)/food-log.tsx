@@ -19,10 +19,12 @@ import { ScreenHeader } from '@/components/ui/ScreenHeader';
 import { Icon } from '@/components/ui/Icons';
 import { PricePill } from '@/components/ui/PricePill';
 import { PriceInput } from '@/components/ui/PriceInput';
+import { usePullToRefresh } from '@/hooks/usePullToRefresh';
 
 export default function FoodLogScreen() {
   const { colors, mode } = useTheme();
   const { state, removeFoodEntry, updateFoodEntryPrice } = useAppState();
+  const { refreshControl } = usePullToRefresh();
   const router = useRouter();
 
   const [query, setQuery] = useState('');
@@ -94,6 +96,7 @@ export default function FoodLogScreen() {
       <ScrollView
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
+        refreshControl={refreshControl}
         keyboardShouldPersistTaps="handled"
       >
         <ScreenHeader eyebrow="November 2025" title="Food Log" />

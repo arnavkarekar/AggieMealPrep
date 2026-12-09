@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import {
   Alert,
+  Image,
   KeyboardAvoidingView,
   Platform,
   Pressable,
@@ -16,31 +17,111 @@ import { useTheme } from '@/theme/ThemeContext';
 import { FONTS, RADII } from '@/theme/tokens';
 import { useAppState } from '@/store/AppContext';
 import { BrandLockup, Icon } from '@/components/ui/Icons';
+import { hapticMedium, hapticSelect, hapticTap } from '@/utils/haptics';
+
+/**
+ * Google's pre-approved sign-in button, used unmodified. Their branding
+ * guidelines forbid changing the logo's size or colour or rebuilding the
+ * button, and the current "G" is a conic-gradient mark that react-native-svg
+ * cannot draw anyway — so we ship their asset rather than an imitation.
+ * Natural size is 188x44; the aspect ratio must be preserved when scaling.
+ */
+const GOOGLE_BTN = {
+  light: require('@/assets/images/google/signin-light.png'),
+  dark: require('@/assets/images/google/signin-dark.png'),
+};
+const GOOGLE_BTN_ASPECT = 188 / 44;
+const GOOGLE_BTN_HEIGHT = 48;
 
 export default function LoginScreen() {
-  const { colors, toggleTheme } = useTheme();
+  const { colors, mode, toggleTheme } = useTheme();
   const { signIn, state } = useAppState();
   const router = useRouter();
 
-  const [email, setEmail] = useState(state.profile.email || 'jramirez@tamu.edu');
+  // RN 0.88 types the instance as _TextInputInstance, not the component class.
+  const passwordRef = useRef<React.ComponentRef<typeof TextInput>>(null);
+
+  const [username, setUsername] = useState(state.profile.username || '');
   const [password, setPassword] = useState('');
-  const [error, setError] = useState<string | null>(null);
+  const [showPassword, setShowPassword] = useState(false);
+  const [errors, setErrors] = useState<{ username?: string; password?: string }>({});
+
+  const clearError = (field: 'username' | 'password') => {
+    setErrors((prev) => (prev[field] ? { ...prev, [field]: undefined } : prev));
+  };
 
   const handleLogin = () => {
-    const trimmed = email.trim();
-    if (!trimmed || !trimmed.includes('@')) {
-      setError('Enter a valid TAMU email address.');
+    const name = username.trim();
+    const next: typeof errors = {};
+    if (!name) next.username = 'Enter your username.';
+    if (!password) next.password = 'Enter your password.';
+
+    if (next.username || next.password) {
+      setErrors(next);
+      hapticTap();
       return;
     }
-    setError(null);
-    signIn(trimmed);
+
+    setErrors({});
+    hapticMedium();
+    signIn(name);
     router.replace('/(tabs)');
   };
 
-  const handleNetId = () => {
-    setError(null);
-    signIn(email.trim() || 'jramirez@tamu.edu');
+  const handleGoogle = () => {
+    hapticMedium();
+    // TODO: real OAuth. Needs expo-auth-session plus iOS/Android/web client IDs
+    // from a Google Cloud project; until then this signs in locally like the
+    // password path so the rest of the app stays reachable.
+    signIn(state.profile.email || undefined);
     router.replace('/(tabs)');
+  };
+
+  const renderField = (
+    field: 'username' | 'password',
+    props: React.ComponentProps<typeof TextInput>
+  ) => {
+    const invalid = Boolean(errors[field]);
+    return (
+      <View style={styles.field}>
+        <View
+          style={[
+            styles.inputWrap,
+            {
+              backgroundColor: colors.surface,
+              borderColor: invalid ? colors.bad : colors.lineStrong,
+            },
+          ]}
+        >
+          <Icon
+            name={field === 'username' ? 'user' : 'lock'}
+            size={18}
+            color={invalid ? colors.bad : colors.muted}
+          />
+          <TextInput
+            placeholderTextColor={colors.muted}
+            style={[styles.input, { color: colors.ink }]}
+            {...props}
+          />
+          {field === 'password' ? (
+            <Pressable
+              onPress={() => {
+                hapticSelect();
+                setShowPassword((v) => !v);
+              }}
+              hitSlop={10}
+              accessibilityRole="button"
+              accessibilityLabel={showPassword ? 'Hide password' : 'Show password'}
+            >
+              <Icon name={showPassword ? 'eyeOff' : 'eye'} size={18} color={colors.muted} />
+            </Pressable>
+          ) : null}
+        </View>
+        {errors[field] ? (
+          <Text style={[styles.err, { color: colors.bad }]}>{errors[field]}</Text>
+        ) : null}
+      </View>
+    );
   };
 
   return (
@@ -51,7 +132,11 @@ export default function LoginScreen() {
       >
         <View style={styles.topRow}>
           <Pressable
-            onPress={toggleTheme}
+            onPress={() => {
+              hapticTap();
+              toggleTheme();
+            }}
+            accessibilityRole="button"
             accessibilityLabel="Switch theme"
             style={({ pressed }) => [
               styles.iconBtn,
@@ -69,6 +154,7 @@ export default function LoginScreen() {
         <ScrollView
           contentContainerStyle={styles.scrollContent}
           keyboardShouldPersistTaps="handled"
+          showsVerticalScrollIndicator={false}
         >
           <View style={styles.box}>
             <View style={styles.brandWrap}>
@@ -80,52 +166,58 @@ export default function LoginScreen() {
               Log in to see today&apos;s targets.
             </Text>
 
-            <View style={styles.field}>
-              <Text style={[styles.label, { color: colors.muted }]}>TAMU email</Text>
-              <TextInput
-                value={email}
-                onChangeText={(t) => {
-                  setEmail(t);
-                  if (error) setError(null);
-                }}
-                placeholder="netid@tamu.edu"
-                placeholderTextColor={colors.muted}
-                keyboardType="email-address"
-                autoCapitalize="none"
-                autoCorrect={false}
-                style={[
-                  styles.input,
-                  {
-                    backgroundColor: colors.surface,
-                    borderColor: error ? colors.bad : colors.lineStrong,
-                    color: colors.ink,
-                  },
-                ]}
-              />
-              {error ? <Text style={[styles.err, { color: colors.bad }]}>{error}</Text> : null}
-            </View>
+            {renderField('username', {
+              value: username,
+              onChangeText: (t) => {
+                setUsername(t);
+                clearError('username');
+              },
+              placeholder: 'Username',
+              autoCapitalize: 'none',
+              autoCorrect: false,
+              autoComplete: 'username',
+              textContentType: 'username',
+              returnKeyType: 'next',
+              onSubmitEditing: () => passwordRef.current?.focus(),
+              submitBehavior: 'submit',
+              accessibilityLabel: 'Username',
+            })}
 
-            <View style={styles.field}>
-              <Text style={[styles.label, { color: colors.muted }]}>Password</Text>
-              <TextInput
-                value={password}
-                onChangeText={setPassword}
-                placeholder="••••••••"
-                placeholderTextColor={colors.muted}
-                secureTextEntry
-                style={[
-                  styles.input,
-                  {
-                    backgroundColor: colors.surface,
-                    borderColor: colors.lineStrong,
-                    color: colors.ink,
-                  },
-                ]}
-              />
-            </View>
+            {renderField('password', {
+              ref: passwordRef,
+              value: password,
+              onChangeText: (t) => {
+                setPassword(t);
+                clearError('password');
+              },
+              placeholder: 'Password',
+              secureTextEntry: !showPassword,
+              autoCapitalize: 'none',
+              autoCorrect: false,
+              autoComplete: 'current-password',
+              textContentType: 'password',
+              returnKeyType: 'go',
+              onSubmitEditing: handleLogin,
+              accessibilityLabel: 'Password',
+            })}
+
+            <Pressable
+              onPress={() =>
+                Alert.alert(
+                  'Reset password',
+                  `A password reset link would be sent to the email on ${
+                    username.trim() || 'your account'
+                  }.`
+                )
+              }
+              style={styles.forgotWrap}
+            >
+              <Text style={[styles.link, { color: colors.brandText }]}>Forgot password?</Text>
+            </Pressable>
 
             <Pressable
               onPress={handleLogin}
+              accessibilityRole="button"
               style={({ pressed }) => [
                 styles.solidBtn,
                 {
@@ -145,35 +237,23 @@ export default function LoginScreen() {
             </View>
 
             <Pressable
-              onPress={handleNetId}
-              style={({ pressed }) => [
-                styles.lineBtn,
-                {
-                  borderColor: colors.lineStrong,
-                  backgroundColor: pressed ? colors.raised : 'transparent',
-                },
-              ]}
+              onPress={handleGoogle}
+              accessibilityRole="button"
+              accessibilityLabel="Sign in with Google"
+              style={({ pressed }) => [styles.googleBtn, { opacity: pressed ? 0.85 : 1 }]}
             >
-              <Text style={[styles.lineBtnText, { color: colors.ink }]}>
-                Continue with TAMU NetID
-              </Text>
+              <Image
+                source={mode === 'dark' ? GOOGLE_BTN.dark : GOOGLE_BTN.light}
+                style={styles.googleImg}
+                resizeMode="contain"
+                accessible={false}
+              />
             </Pressable>
 
             <View style={styles.footRow}>
               <Text style={[styles.footText, { color: colors.muted }]}>New here? </Text>
               <Pressable onPress={() => router.push('/onboarding')}>
                 <Text style={[styles.link, { color: colors.brandText }]}>Create an account</Text>
-              </Pressable>
-              <Text style={[styles.footText, { color: colors.muted }]}> · </Text>
-              <Pressable
-                onPress={() =>
-                  Alert.alert(
-                    'Reset password',
-                    `A password reset link would be sent to ${email || 'your TAMU email'}.`
-                  )
-                }
-              >
-                <Text style={[styles.link, { color: colors.brandText }]}>Forgot password?</Text>
               </Pressable>
             </View>
           </View>
@@ -235,16 +315,18 @@ const styles = StyleSheet.create({
     gap: 6,
     marginBottom: 14,
   },
-  label: {
-    fontFamily: FONTS.medium,
-    fontSize: 13,
-  },
-  input: {
-    minHeight: 50,
-    paddingHorizontal: 16,
-    paddingVertical: 12,
+  inputWrap: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    minHeight: 52,
+    paddingHorizontal: 14,
     borderRadius: RADII.md,
     borderWidth: 1,
+  },
+  input: {
+    flex: 1,
+    paddingVertical: 14,
     fontFamily: FONTS.regular,
     fontSize: 15,
   },
@@ -252,12 +334,16 @@ const styles = StyleSheet.create({
     fontFamily: FONTS.medium,
     fontSize: 12,
   },
+  forgotWrap: {
+    alignSelf: 'flex-end',
+    paddingVertical: 2,
+    marginBottom: 16,
+  },
   solidBtn: {
-    minHeight: 48,
+    minHeight: 50,
     borderRadius: RADII.pill,
     alignItems: 'center',
     justifyContent: 'center',
-    marginTop: 6,
   },
   solidBtnText: {
     fontFamily: FONTS.semiBold,
@@ -267,7 +353,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 12,
-    marginVertical: 16,
+    marginVertical: 20,
   },
   orLine: {
     flex: 1,
@@ -277,22 +363,19 @@ const styles = StyleSheet.create({
     fontFamily: FONTS.regular,
     fontSize: 12,
   },
-  lineBtn: {
-    minHeight: 48,
-    borderRadius: RADII.pill,
-    borderWidth: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
+  googleBtn: {
+    alignSelf: 'center',
   },
-  lineBtnText: {
-    fontFamily: FONTS.semiBold,
-    fontSize: 15,
+  googleImg: {
+    height: GOOGLE_BTN_HEIGHT,
+    width: GOOGLE_BTN_HEIGHT * GOOGLE_BTN_ASPECT,
   },
   footRow: {
     flexDirection: 'row',
     flexWrap: 'wrap',
     justifyContent: 'center',
-    marginTop: 22,
+    alignItems: 'center',
+    marginTop: 26,
   },
   footText: {
     fontFamily: FONTS.regular,

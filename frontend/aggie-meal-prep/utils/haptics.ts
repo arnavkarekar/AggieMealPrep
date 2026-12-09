@@ -38,6 +38,19 @@ export function hapticMedium() {
   Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium).catch(() => {});
 }
 
+/**
+ * Fired the moment a pull-to-refresh crosses its trigger threshold — the
+ * "thunk" that tells you the gesture took, before any data has arrived.
+ * Rigid reads crisper than Light at the end of a drag.
+ */
+export function hapticPullTrigger() {
+  if (Platform.OS === 'web') {
+    webVibrate(12);
+    return;
+  }
+  Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Rigid).catch(() => {});
+}
+
 /** Success notification pulse when logging food or saving */
 export function hapticSuccess() {
   if (Platform.OS === 'web') {

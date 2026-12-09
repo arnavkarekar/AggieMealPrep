@@ -23,10 +23,12 @@ import { MealSpendStrip } from '@/components/ui/MealSpendStrip';
 import { WeightChart } from '@/components/ui/WeightChart';
 import { GoalProgressCard } from '@/components/ui/GoalProgressCard';
 import { Icon } from '@/components/ui/Icons';
+import { usePullToRefresh } from '@/hooks/usePullToRefresh';
 
 export default function DashboardScreen() {
   const { colors } = useTheme();
   const { state, plan, todayTotals, logWeighIn } = useAppState();
+  const { refreshControl } = usePullToRefresh();
   const router = useRouter();
   const [weighModalOpen, setWeighModalOpen] = useState(false);
   const [weightInput, setWeightInput] = useState('');
@@ -59,6 +61,7 @@ export default function DashboardScreen() {
       <ScrollView
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
+        refreshControl={refreshControl}
       >
         <ScreenHeader eyebrow="Tuesday, Nov 25" title="Dashboard" />
 

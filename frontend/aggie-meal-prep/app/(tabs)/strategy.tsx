@@ -20,12 +20,14 @@ import { Icon } from '@/components/ui/Icons';
 import { StrategyVisuals } from '@/components/ui/StrategyVisuals';
 import { SegmentedControl } from '@/components/ui/SegmentedControl';
 import { FilterChip } from '@/components/ui/FilterChips';
+import { usePullToRefresh } from '@/hooks/usePullToRefresh';
 
 const DAYS = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
 
 export default function StrategyScreen() {
   const { colors } = useTheme();
   const { state, plan, updateStrategy } = useAppState();
+  const { refreshControl } = usePullToRefresh();
 
   const [adjustOpen, setAdjustOpen] = useState(false);
   const [draftGoal, setDraftGoal] = useState<GoalMode>(state.strategy.goal);
@@ -105,6 +107,7 @@ export default function StrategyScreen() {
       <ScrollView
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
+        refreshControl={refreshControl}
       >
         <ScreenHeader eyebrow="Your plan" title="Strategy" />
 

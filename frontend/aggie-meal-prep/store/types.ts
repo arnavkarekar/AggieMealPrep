@@ -49,6 +49,7 @@ export interface WeightPoint {
 
 export interface UserProfile {
   fullName: string;
+  username: string;
   email: string;
   sex: 'male' | 'female' | 'other';
   age: number;

@@ -29,7 +29,10 @@ export type IconName =
   | 'trash'
   | 'dollar'
   | 'edit'
-  | 'check';
+  | 'check'
+  | 'user'
+  | 'eye'
+  | 'eyeOff';
 
 interface IconProps {
   name: IconName;
@@ -154,6 +157,28 @@ export function Icon({ name, size = 20, color, strokeWidth = 1.8 }: IconProps) {
         />
       )}
       {name === 'check' && <Path d="M5 13l4 4L19 7" {...common} />}
+      {name === 'user' && (
+        <>
+          <Circle cx="12" cy="8" r="3.6" {...common} />
+          <Path d="M4.8 20a7.2 7.2 0 0 1 14.4 0" {...common} />
+        </>
+      )}
+      {name === 'eye' && (
+        <>
+          <Path d="M2.5 12S6 5.75 12 5.75 21.5 12 21.5 12S18 18.25 12 18.25 2.5 12 2.5 12z" {...common} />
+          <Circle cx="12" cy="12" r="3" {...common} />
+        </>
+      )}
+      {name === 'eyeOff' && (
+        <>
+          <Path
+            d="M10.6 6a7.9 7.9 0 0 1 1.4-.12c6 0 9.5 6.12 9.5 6.12a17 17 0 0 1-2.5 3.32M6.4 7.9A17.4 17.4 0 0 0 2.5 12S6 18.25 12 18.25a8.3 8.3 0 0 0 3.5-.77"
+            {...common}
+          />
+          <Path d="M9.9 9.9a3 3 0 0 0 4.2 4.2" {...common} />
+          <Path d="M3.5 3.5l17 17" {...common} />
+        </>
+      )}
     </Svg>
   );
 }

@@ -1,4 +1,11 @@
-import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
+import React, {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+} from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {
   FoodItem,
@@ -26,11 +33,13 @@ interface TodayTotals {
 
 interface AppContextValue {
   hydrated: boolean;
+  /** Re-read persisted state from storage; backs pull-to-refresh. */
+  refresh: () => Promise<void>;
   state: PersistedAppState;
   plan: StrategyPlan;
   allFoods: FoodItem[];
   todayTotals: TodayTotals;
-  signIn: (email?: string) => void;
+  signIn: (identifier?: string) => void;
   signOut: () => void;
   completeOnboarding: (updates: {
     profile?: Partial<UserProfile>;
@@ -52,39 +61,49 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
   const [state, setState] = useState<PersistedAppState>(INITIAL_STATE);
   const [hydrated, setHydrated] = useState(false);
 
+  /**
+   * Read persisted state back out of AsyncStorage and merge it over the
+   * current state. Used both for first-mount hydration and for pull-to-refresh.
+   */
+  const hydrateFromStorage = useCallback(async () => {
+    const raw = await AsyncStorage.getItem(STORAGE_KEY);
+    if (!raw) return;
+
+    const parsed = JSON.parse(raw) as Partial<PersistedAppState>;
+    const normalizedLogDays = parsed.logDays?.map((day) => ({
+      ...day,
+      items: day.items.map((item) => ({
+        ...item,
+        price:
+          typeof item.price === 'number' && Number.isFinite(item.price)
+            ? item.price
+            : (SEED_ENTRY_PRICES[item.id] ?? 0),
+      })),
+    }));
+    const normalizedCustomFoods = parsed.customFoods?.map((food) => ({
+      ...food,
+      price: typeof food.price === 'number' && Number.isFinite(food.price) ? food.price : 0,
+    }));
+    setState((prev) => ({
+      ...prev,
+      ...parsed,
+      profile: { ...prev.profile, ...(parsed.profile || {}) },
+      strategy: { ...prev.strategy, ...(parsed.strategy || {}) },
+      ...(normalizedLogDays ? { logDays: normalizedLogDays } : {}),
+      ...(normalizedCustomFoods ? { customFoods: normalizedCustomFoods } : {}),
+    }));
+  }, []);
+
   useEffect(() => {
-    AsyncStorage.getItem(STORAGE_KEY)
-      .then((raw) => {
-        if (raw) {
-          const parsed = JSON.parse(raw) as Partial<PersistedAppState>;
-          const normalizedLogDays = parsed.logDays?.map((day) => ({
-            ...day,
-            items: day.items.map((item) => ({
-              ...item,
-              price:
-                typeof item.price === 'number' && Number.isFinite(item.price)
-                  ? item.price
-                  : (SEED_ENTRY_PRICES[item.id] ?? 0),
-            })),
-          }));
-          const normalizedCustomFoods = parsed.customFoods?.map((food) => ({
-            ...food,
-            price:
-              typeof food.price === 'number' && Number.isFinite(food.price) ? food.price : 0,
-          }));
-          setState((prev) => ({
-            ...prev,
-            ...parsed,
-            profile: { ...prev.profile, ...(parsed.profile || {}) },
-            strategy: { ...prev.strategy, ...(parsed.strategy || {}) },
-            ...(normalizedLogDays ? { logDays: normalizedLogDays } : {}),
-            ...(normalizedCustomFoods ? { customFoods: normalizedCustomFoods } : {}),
-          }));
-        }
-      })
+    hydrateFromStorage()
       .catch(() => {})
       .finally(() => setHydrated(true));
-  }, []);
+  }, [hydrateFromStorage]);
+
+  /** Re-read persisted state. Rejects on failure so callers can surface it. */
+  const refresh = useCallback(async () => {
+    await hydrateFromStorage();
+  }, [hydrateFromStorage]);
 
   const persist = (updater: (prev: PersistedAppState) => PersistedAppState) => {
     setState((prev) => {
@@ -117,12 +136,22 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
     return { ...totals, spend: Math.round(totals.spend * 100) / 100 };
   }, [state.logDays]);
 
-  const signIn = (email?: string) => {
+  /**
+   * Sign in with whatever the user typed. The login form takes a single
+   * identifier field, so decide here which profile slot it belongs in rather
+   * than making the screen guess: anything with an "@" is an email, anything
+   * else is a username.
+   */
+  const signIn = (identifier?: string) => {
+    const trimmed = identifier?.trim();
     persist((prev) => ({
       ...prev,
       isAuthenticated: true,
-      profile: email?.trim()
-        ? { ...prev.profile, email: email.trim() }
+      profile: trimmed
+        ? {
+            ...prev.profile,
+            ...(trimmed.includes('@') ? { email: trimmed } : { username: trimmed }),
+          }
         : prev.profile,
     }));
   };
@@ -248,6 +277,7 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
     <AppContext.Provider
       value={{
         hydrated,
+        refresh,
         state,
         plan,
         allFoods,

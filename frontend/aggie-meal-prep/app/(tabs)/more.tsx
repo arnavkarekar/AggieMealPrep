@@ -19,6 +19,7 @@ import { formatHeight, formatWeight, getInitials } from '@/store/seedData';
 import { ScreenHeader } from '@/components/ui/ScreenHeader';
 import { Card } from '@/components/ui/Card';
 import { Icon, IconName } from '@/components/ui/Icons';
+import { usePullToRefresh } from '@/hooks/usePullToRefresh';
 
 type ActiveModal = null | 'profile' | 'body' | 'dietary' | 'appearance' | 'password';
 
@@ -28,6 +29,7 @@ const ALLERGY_OPTIONS = ['Peanuts', 'Tree Nuts', 'Dairy', 'Shellfish', 'Soy', 'E
 export default function MoreScreen() {
   const { colors, mode, preference, setPreference } = useTheme();
   const { state, plan, updateProfile, signOut, resetAllData } = useAppState();
+  const { refreshControl } = usePullToRefresh();
   const router = useRouter();
 
   const [modal, setModal] = useState<ActiveModal>(null);
@@ -142,6 +144,7 @@ export default function MoreScreen() {
       <ScrollView
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
+        refreshControl={refreshControl}
       >
         <ScreenHeader eyebrow="Account" title="More" />
 

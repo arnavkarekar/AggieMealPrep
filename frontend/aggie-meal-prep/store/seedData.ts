@@ -338,6 +338,7 @@ export const INITIAL_STATE: PersistedAppState = {
   hasCompletedOnboarding: true,
   profile: {
     fullName: 'Jordan Ramirez',
+    username: 'jramirez',
     email: 'jramirez@tamu.edu',
     sex: 'male',
     age: 20,
