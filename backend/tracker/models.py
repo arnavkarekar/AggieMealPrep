@@ -127,6 +127,44 @@ class Profile(models.Model):
     def local_today(self) -> date_cls:
         return timezone.now().astimezone(self.tzinfo).date()
 
+    # -- imperial views of the canonical columns -------------------------
+    # The API speaks pounds and inches because the client contract does.
+    # Keeping the conversion in settable properties means the serializer never
+    # has to know which direction it is going, and there is exactly one place
+    # where a factor could be wrong.
+
+    @property
+    def height_inches(self) -> float:
+        return inches_from_cm(self.height_cm)
+
+    @height_inches.setter
+    def height_inches(self, value: float) -> None:
+        self.height_cm = cm_from_inches(value)
+
+    @property
+    def start_weight_lb(self) -> float:
+        return lb_from_kg(self.start_weight_kg)
+
+    @start_weight_lb.setter
+    def start_weight_lb(self, value: float) -> None:
+        self.start_weight_kg = kg_from_lb(value)
+
+    @property
+    def current_weight_lb(self) -> float:
+        return lb_from_kg(self.current_weight_kg)
+
+    @current_weight_lb.setter
+    def current_weight_lb(self, value: float) -> None:
+        self.current_weight_kg = kg_from_lb(value)
+
+    @property
+    def goal_weight_lb(self) -> float:
+        return lb_from_kg(self.goal_weight_kg)
+
+    @goal_weight_lb.setter
+    def goal_weight_lb(self, value: float) -> None:
+        self.goal_weight_kg = kg_from_lb(value)
+
 
 class Strategy(models.Model):
     """The three inputs the calorie plan is computed from.
@@ -350,3 +388,7 @@ class WeighIn(models.Model):
     @property
     def weight_lb(self) -> float:
         return self.weight_kg * LB_PER_KG
+
+    @weight_lb.setter
+    def weight_lb(self, value: float) -> None:
+        self.weight_kg = kg_from_lb(value)

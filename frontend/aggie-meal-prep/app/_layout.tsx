@@ -26,6 +26,11 @@ import 'react-native-reanimated';
 
 import { AppThemeProvider, useTheme } from '@/theme/ThemeContext';
 import { AppStateProvider, useAppState } from '@/store/AppContext';
+import {
+  countScheduledReminders,
+  installNotificationHandler,
+  scheduleMealReminders,
+} from '@/lib/notifications';
 
 export { ErrorBoundary } from 'expo-router';
 
@@ -62,6 +67,7 @@ export default function RootLayout() {
         <AppStateProvider>
           <SplashGate />
           <AuthGate />
+          <ReminderGate />
           <RootNavigator />
         </AppStateProvider>
       </AppThemeProvider>
@@ -77,6 +83,33 @@ function SplashGate() {
       SplashScreen.hideAsync().catch(() => {});
     }
   }, [hydrated, authReady]);
+
+  return null;
+}
+
+/**
+ * Re-arm meal reminders for a user who has them on.
+ *
+ * The OS keeps scheduled notifications across restarts, so this is usually a
+ * no-op. It matters after a reinstall, after the app is restored to a new
+ * phone, or when the user turned reminders on in a build that could not
+ * schedule them: without it the setting would read "on" with nothing behind it.
+ */
+function ReminderGate() {
+  const { hydrated, state } = useAppState();
+
+  useEffect(() => {
+    if (!hydrated || !state.isAuthenticated || !state.profile.mealReminders) return;
+    let cancelled = false;
+    installNotificationHandler();
+    (async () => {
+      const already = await countScheduledReminders();
+      if (!cancelled && already === 0) await scheduleMealReminders();
+    })().catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [hydrated, state.isAuthenticated, state.profile.mealReminders]);
 
   return null;
 }

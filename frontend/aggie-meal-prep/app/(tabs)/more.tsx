@@ -22,6 +22,7 @@ import { Icon, IconName } from '@/components/ui/Icons';
 import { usePullToRefresh } from '@/hooks/usePullToRefresh';
 import { TagPicker } from '@/components/ui/TagPicker';
 import { ALLERGY_OPTIONS, DIETARY_OPTIONS } from '@/store/dietary';
+import { DEFAULT_MEAL_REMINDERS, setMealRemindersEnabled } from '@/lib/notifications';
 import {
   heightFromInput,
   inchesToCm,
@@ -85,6 +86,45 @@ export default function MoreScreen() {
     setDraftHeightCm(String(Math.round(inchesToCm(profile.heightInches))));
     setBodyError(null);
     setModal(which);
+  };
+
+  const [reminderBusy, setReminderBusy] = useState(false);
+
+  /**
+   * The switch used to only write a boolean into the profile, so "Meal
+   * reminders: on" meant nothing at all. It now actually schedules them, and
+   * the stored value follows what the OS agreed to rather than what was tapped:
+   * if permission is refused the switch goes back, because a toggle that says
+   * "on" while nothing is scheduled is worse than one that says "off".
+   */
+  const handleToggleReminders = async (next: boolean) => {
+    if (reminderBusy) return;
+    setReminderBusy(true);
+    try {
+      const result = await setMealRemindersEnabled(next);
+      updateProfile({ mealReminders: result.enabled });
+
+      if (next && !result.enabled) {
+        Alert.alert(
+          result.outcome === 'unsupported'
+            ? 'Reminders are not available here'
+            : 'Notifications are off',
+          result.outcome === 'unsupported'
+            ? 'This device or build cannot schedule local notifications. Try it on your phone.'
+            : 'Turn on notifications for AggieMealPrep in Settings, then switch meal reminders back on.'
+        );
+      } else if (result.enabled) {
+        const times = DEFAULT_MEAL_REMINDERS.map((reminder) =>
+          new Date(2000, 0, 1, reminder.hour, reminder.minute).toLocaleTimeString(undefined, {
+            hour: 'numeric',
+            minute: '2-digit',
+          })
+        ).join(', ');
+        Alert.alert('Reminders set', `You will be nudged to log at ${times}.`);
+      }
+    } finally {
+      setReminderBusy(false);
+    }
   };
 
   const handleToggleUnits = () => {
@@ -251,10 +291,12 @@ export default function MoreScreen() {
               {renderRow({
                 icon: 'bell',
                 label: 'Meal reminders',
+                sub: profile.mealReminders ? 'Breakfast, lunch and dinner' : undefined,
                 right: (
                   <Switch
                     value={profile.mealReminders}
-                    onValueChange={(v) => updateProfile({ mealReminders: v })}
+                    disabled={reminderBusy}
+                    onValueChange={handleToggleReminders}
                     trackColor={{ false: colors.track, true: colors.brand }}
                     thumbColor="#FFFFFF"
                   />

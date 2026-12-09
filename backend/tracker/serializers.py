@@ -35,10 +35,6 @@ from .models import (
     Strategy,
     StrategyAdjustment,
     WeighIn,
-    cm_from_inches,
-    inches_from_cm,
-    kg_from_lb,
-    lb_from_kg,
 )
 
 #: A log date may be one day ahead of the server's idea of today: the user's
@@ -83,10 +79,20 @@ class ProfileSerializer(serializers.ModelSerializer):
 
     fullName = serializers.CharField(source="full_name", allow_blank=True, required=False, max_length=200)
     email = serializers.SerializerMethodField()
-    heightInches = serializers.FloatField(min_value=30, max_value=100, required=False)
-    startWeightLb = serializers.FloatField(min_value=50, max_value=1200, required=False)
-    currentWeightLb = serializers.FloatField(min_value=50, max_value=1200, required=False)
-    goalWeightLb = serializers.FloatField(min_value=50, max_value=1200, required=False)
+    # `source` points at the imperial properties on the model, which do the
+    # conversion in both directions; nothing here touches a factor.
+    heightInches = serializers.FloatField(
+        source="height_inches", min_value=30, max_value=100, required=False
+    )
+    startWeightLb = serializers.FloatField(
+        source="start_weight_lb", min_value=50, max_value=1200, required=False
+    )
+    currentWeightLb = serializers.FloatField(
+        source="current_weight_lb", min_value=50, max_value=1200, required=False
+    )
+    goalWeightLb = serializers.FloatField(
+        source="goal_weight_lb", min_value=50, max_value=1200, required=False
+    )
     activityLevel = serializers.ChoiceField(
         source="activity_level", choices=Profile.ActivityLevel.choices, required=False
     )
@@ -132,10 +138,12 @@ class ProfileSerializer(serializers.ModelSerializer):
 
     def to_representation(self, instance: Profile) -> dict:
         data = super().to_representation(instance)
-        data["heightInches"] = round(inches_from_cm(instance.height_cm) or 0, 1)
-        data["startWeightLb"] = round(lb_from_kg(instance.start_weight_kg) or 0, 1)
-        data["currentWeightLb"] = round(lb_from_kg(instance.current_weight_kg) or 0, 1)
-        data["goalWeightLb"] = round(lb_from_kg(instance.goal_weight_kg) or 0, 1)
+        # Rounded on the way out: 164.19999999999999 lb in a text input is a
+        # bug report waiting to happen, and a tenth of a pound is below the
+        # resolution of any bathroom scale.
+        for key in ("heightInches", "startWeightLb", "currentWeightLb", "goalWeightLb"):
+            if data.get(key) is not None:
+                data[key] = round(data[key], 1)
         return data
 
     def validate_timezone(self, value: str) -> str:
@@ -144,21 +152,6 @@ class ProfileSerializer(serializers.ModelSerializer):
         if value and value not in zoneinfo.available_timezones():
             raise serializers.ValidationError("Not a known IANA timezone name.")
         return value
-
-    def validate(self, attrs: dict) -> dict:
-        # The imperial inputs are declared above with `heightInches` style names
-        # and no `source`, so they arrive here under those keys; translate them
-        # into the canonical metric columns before the model ever sees them.
-        mapping = {
-            "heightInches": ("height_cm", cm_from_inches),
-            "startWeightLb": ("start_weight_kg", kg_from_lb),
-            "currentWeightLb": ("current_weight_kg", kg_from_lb),
-            "goalWeightLb": ("goal_weight_kg", kg_from_lb),
-        }
-        for wire_key, (column, convert) in mapping.items():
-            if wire_key in attrs:
-                attrs[column] = convert(attrs.pop(wire_key))
-        return attrs
 
 
 # --------------------------------------------------------------------------
@@ -379,7 +372,7 @@ class CustomFoodSerializer(serializers.ModelSerializer):
 class WeighInSerializer(serializers.ModelSerializer):
     """One reading. The API speaks pounds; the column holds kilograms."""
 
-    weightLb = serializers.FloatField(min_value=50, max_value=1200)
+    weightLb = serializers.FloatField(source="weight_lb", min_value=50, max_value=1200)
     label = serializers.SerializerMethodField()
 
     class Meta:
@@ -397,11 +390,6 @@ class WeighInSerializer(serializers.ModelSerializer):
         data["weightLb"] = round(instance.weight_lb, 1)
         return data
 
-    def validate(self, attrs: dict) -> dict:
-        if "weightLb" in attrs:
-            attrs["weight_kg"] = kg_from_lb(attrs.pop("weightLb"))
-        return attrs
-
 
 # --------------------------------------------------------------------------
 # Bootstrap
@@ -416,7 +404,7 @@ class BootstrapSerializer(serializers.Serializer):
     ever rewrites the same values.
     """
 
-    profile = ProfileSerializer(required=False, partial=True)
-    strategy = StrategySerializer(required=False, partial=True)
+    profile = ProfileSerializer(required=False)
+    strategy = StrategySerializer(required=False)
     #: Marks onboarding done in the same call that supplies its answers.
     completeOnboarding = serializers.BooleanField(required=False, default=True)
