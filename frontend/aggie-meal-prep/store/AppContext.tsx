@@ -23,8 +23,10 @@ import {
   StrategyConfig,
   StrategyPlan,
   UserProfile,
+  WeightPoint,
 } from './types';
 import { computeStrategyPlan, FOOD_CATALOG, INITIAL_LOG_DAYS, INITIAL_STATE } from './seedData';
+import { emptyDay, findToday, reconcileLogDays, todayId } from './calendar';
 
 const STORAGE_PREFIX = '@aggiemealprep/state_v1';
 
@@ -48,6 +50,9 @@ const SIGNED_OUT_STATE: PersistedAppState = {
   ...INITIAL_STATE,
   isAuthenticated: false,
   hasCompletedOnboarding: false,
+  logDays: [],
+  customFoods: [],
+  weightSeries: { '7D': [], '14D': [], '30D': [] },
 };
 
 /**
@@ -59,6 +64,14 @@ const FRESH_ACCOUNT_STATE: PersistedAppState = {
   ...INITIAL_STATE,
   isAuthenticated: true,
   hasCompletedOnboarding: false,
+  // A new account starts empty. The seed log, weight series and demo profile in
+  // seedData.ts exist for the design screens and app/dev.tsx; handing them to a
+  // real sign-up showed them somebody else's breakfast and a weight trend they
+  // never logged, and made onboarding's "current weight" a lie.
+  profile: { ...INITIAL_STATE.profile, fullName: '', username: '', email: '' },
+  logDays: [emptyDay(todayId())],
+  customFoods: [],
+  weightSeries: { '7D': [], '14D': [], '30D': [] },
 };
 
 const SEED_ENTRY_PRICES: Record<string, number> = Object.fromEntries(
@@ -137,16 +150,20 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
     if (!raw) return;
 
     const parsed = JSON.parse(raw) as Partial<PersistedAppState>;
-    const normalizedLogDays = parsed.logDays?.map((day) => ({
-      ...day,
-      items: day.items.map((item) => ({
-        ...item,
-        price:
-          typeof item.price === 'number' && Number.isFinite(item.price)
-            ? item.price
-            : (SEED_ENTRY_PRICES[item.id] ?? 0),
-      })),
-    }));
+    const normalizedLogDays = parsed.logDays
+      ? reconcileLogDays(
+          parsed.logDays.map((day) => ({
+            ...day,
+            items: (day.items ?? []).map((item) => ({
+              ...item,
+              price:
+                typeof item.price === 'number' && Number.isFinite(item.price)
+                  ? item.price
+                  : (SEED_ENTRY_PRICES[item.id] ?? 0),
+            })),
+          }))
+        )
+      : undefined;
     const normalizedCustomFoods = parsed.customFoods?.map((food) => ({
       ...food,
       price: typeof food.price === 'number' && Number.isFinite(food.price) ? food.price : 0,
@@ -249,7 +266,7 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
   );
 
   const todayTotals = useMemo<TodayTotals>(() => {
-    const today = state.logDays.find((d) => d.today) || state.logDays[0];
+    const today = findToday(state.logDays);
     if (!today) return { kcal: 0, p: 0, c: 0, f: 0, spend: 0 };
     const totals = today.items.reduce(
       (acc, item) => ({
@@ -331,12 +348,19 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
 
   const addFoodToToday = (entry: Omit<FoodLogEntry, 'id'>) => {
     const id = `entry_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
-    persist((prev) => ({
-      ...prev,
-      logDays: prev.logDays.map((day) =>
-        day.today ? { ...day, items: [...day.items, { ...entry, id }] } : day
-      ),
-    }));
+    persist((prev) => {
+      // reconcileLogDays guarantees a row for the real today exists, so a meal
+      // logged just after midnight lands on the new day rather than vanishing
+      // because no day was flagged `today` any more.
+      const days = reconcileLogDays(prev.logDays);
+      const today = todayId();
+      return {
+        ...prev,
+        logDays: days.map((day) =>
+          day.id === today ? { ...day, items: [...day.items, { ...entry, id }] } : day
+        ),
+      };
+    });
   };
 
   const updateFoodEntryPrice = (dayId: string, entryId: string, price: number) => {
@@ -383,20 +407,36 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
     const rounded = Math.round(weightLb * 10) / 10;
     const todayLabel = 'Today';
     persist((prev) => {
-      const updateList = (list: { label: string; w: number }[]) => {
+      /**
+       * Append today's reading, or replace it if there is already one.
+       *
+       * The previous version dropped the oldest point on every weigh-in to keep
+       * the array a fixed length, which meant a new account — whose series
+       * starts empty — could never accumulate a trend at all, and a user who
+       * weighed twice in one day lost a day of history. Each range keeps its own
+       * cap and simply fills up.
+       */
+      const updateList = (list: WeightPoint[], cap: number): WeightPoint[] => {
         const last = list[list.length - 1];
-        if (last && last.label === todayLabel) {
-          return [...list.slice(0, -1), { label: todayLabel, w: rounded }];
-        }
-        return [...list.slice(1), { label: todayLabel, w: rounded }];
+        const next =
+          last && last.label === todayLabel
+            ? [...list.slice(0, -1), { label: todayLabel, w: rounded }]
+            : [...list, { label: todayLabel, w: rounded }];
+        return next.slice(-cap);
       };
       return {
         ...prev,
-        profile: { ...prev.profile, currentWeightLb: rounded },
+        profile: {
+          ...prev.profile,
+          currentWeightLb: rounded,
+          // The first weigh-in of a brand-new account is also the baseline the
+          // goal-progress card measures from.
+          startWeightLb: prev.profile.startWeightLb || rounded,
+        },
         weightSeries: {
-          '7D': updateList(prev.weightSeries['7D']),
-          '14D': updateList(prev.weightSeries['14D']),
-          '30D': updateList(prev.weightSeries['30D']),
+          '7D': updateList(prev.weightSeries['7D'], 7),
+          '14D': updateList(prev.weightSeries['14D'], 14),
+          '30D': updateList(prev.weightSeries['30D'], 30),
         },
       };
     });

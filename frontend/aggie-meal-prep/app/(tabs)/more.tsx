@@ -22,6 +22,14 @@ import { Icon, IconName } from '@/components/ui/Icons';
 import { usePullToRefresh } from '@/hooks/usePullToRefresh';
 import { TagPicker } from '@/components/ui/TagPicker';
 import { ALLERGY_OPTIONS, DIETARY_OPTIONS } from '@/store/dietary';
+import {
+  heightFromInput,
+  inchesToCm,
+  inchesToFeetInches,
+  weightForDisplay,
+  weightFromInput,
+  weightUnitLabel,
+} from '@/lib/units';
 
 type ActiveModal = null | 'profile' | 'body' | 'dietary' | 'appearance' | 'password';
 
@@ -36,9 +44,22 @@ export default function MoreScreen() {
   // Draft fields
   const [draftName, setDraftName] = useState(state.profile.fullName);
   const [draftEmail, setDraftEmail] = useState(state.profile.email);
-  const [draftWeight, setDraftWeight] = useState(String(state.profile.currentWeightLb));
-  const [draftGoalWeight, setDraftGoalWeight] = useState(String(state.profile.goalWeightLb));
-  const [draftHeightIn, setDraftHeightIn] = useState(String(state.profile.heightInches));
+  const [draftWeight, setDraftWeight] = useState(
+    String(weightForDisplay(state.profile.currentWeightLb, state.profile.units))
+  );
+  const [draftGoalWeight, setDraftGoalWeight] = useState(
+    String(weightForDisplay(state.profile.goalWeightLb, state.profile.units))
+  );
+  const [draftHeightFeet, setDraftHeightFeet] = useState(
+    String(inchesToFeetInches(state.profile.heightInches).feet)
+  );
+  const [draftHeightInches, setDraftHeightInches] = useState(
+    String(inchesToFeetInches(state.profile.heightInches).inches)
+  );
+  const [draftHeightCm, setDraftHeightCm] = useState(
+    String(Math.round(inchesToCm(state.profile.heightInches)))
+  );
+  const [bodyError, setBodyError] = useState<string | null>(null);
 
   const { profile } = state;
 
@@ -56,9 +77,13 @@ export default function MoreScreen() {
   const openModal = (which: ActiveModal) => {
     setDraftName(profile.fullName);
     setDraftEmail(profile.email);
-    setDraftWeight(String(profile.currentWeightLb));
-    setDraftGoalWeight(String(profile.goalWeightLb));
-    setDraftHeightIn(String(profile.heightInches));
+    setDraftWeight(String(weightForDisplay(profile.currentWeightLb, profile.units)));
+    setDraftGoalWeight(String(weightForDisplay(profile.goalWeightLb, profile.units)));
+    const { feet, inches } = inchesToFeetInches(profile.heightInches);
+    setDraftHeightFeet(String(feet));
+    setDraftHeightInches(String(inches));
+    setDraftHeightCm(String(Math.round(inchesToCm(profile.heightInches))));
+    setBodyError(null);
     setModal(which);
   };
 
@@ -372,23 +397,60 @@ export default function MoreScreen() {
           <View style={[styles.sheet, { backgroundColor: colors.surface }]}>
             <View style={[styles.grab, { backgroundColor: colors.lineStrong }]} />
             <Text style={[styles.sheetTitle, { color: colors.ink }]}>Body stats</Text>
+            {profile.units === 'metric' ? (
+              <View style={styles.field}>
+                <Text style={[styles.fieldLbl, { color: colors.muted }]}>Height (cm)</Text>
+                <TextInput
+                  value={draftHeightCm}
+                  onChangeText={setDraftHeightCm}
+                  keyboardType="number-pad"
+                  style={[
+                    styles.input,
+                    { backgroundColor: colors.raised, borderColor: colors.lineStrong, color: colors.ink },
+                  ]}
+                />
+              </View>
+            ) : (
+              <View style={styles.field}>
+                <Text style={[styles.fieldLbl, { color: colors.muted }]}>Height</Text>
+                <View style={styles.fieldRow}>
+                  <TextInput
+                    value={draftHeightFeet}
+                    onChangeText={setDraftHeightFeet}
+                    keyboardType="number-pad"
+                    accessibilityLabel="Height, feet"
+                    style={[
+                      styles.input,
+                      styles.inputHalf,
+                      { backgroundColor: colors.raised, borderColor: colors.lineStrong, color: colors.ink },
+                    ]}
+                  />
+                  <Text style={[styles.fieldLbl, { color: colors.muted }]}>ft</Text>
+                  <TextInput
+                    value={draftHeightInches}
+                    onChangeText={setDraftHeightInches}
+                    keyboardType="number-pad"
+                    accessibilityLabel="Height, inches"
+                    style={[
+                      styles.input,
+                      styles.inputHalf,
+                      { backgroundColor: colors.raised, borderColor: colors.lineStrong, color: colors.ink },
+                    ]}
+                  />
+                  <Text style={[styles.fieldLbl, { color: colors.muted }]}>in</Text>
+                </View>
+              </View>
+            )}
             <View style={styles.field}>
-              <Text style={[styles.fieldLbl, { color: colors.muted }]}>Height (inches)</Text>
-              <TextInput
-                value={draftHeightIn}
-                onChangeText={setDraftHeightIn}
-                keyboardType="number-pad"
-                style={[
-                  styles.input,
-                  { backgroundColor: colors.raised, borderColor: colors.lineStrong, color: colors.ink },
-                ]}
-              />
-            </View>
-            <View style={styles.field}>
-              <Text style={[styles.fieldLbl, { color: colors.muted }]}>Current weight (lb)</Text>
+              <Text style={[styles.fieldLbl, { color: colors.muted }]}>
+                Current weight ({weightUnitLabel(profile.units)})
+              </Text>
               <TextInput
                 value={draftWeight}
-                onChangeText={setDraftWeight}
+                onChangeText={(t) => {
+                  setDraftWeight(t);
+                  if (bodyError) setBodyError(null);
+                }}
                 keyboardType="decimal-pad"
                 style={[
                   styles.input,
@@ -397,10 +459,15 @@ export default function MoreScreen() {
               />
             </View>
             <View style={styles.field}>
-              <Text style={[styles.fieldLbl, { color: colors.muted }]}>Goal weight (lb)</Text>
+              <Text style={[styles.fieldLbl, { color: colors.muted }]}>
+                Goal weight ({weightUnitLabel(profile.units)})
+              </Text>
               <TextInput
                 value={draftGoalWeight}
-                onChangeText={setDraftGoalWeight}
+                onChangeText={(t) => {
+                  setDraftGoalWeight(t);
+                  if (bodyError) setBodyError(null);
+                }}
                 keyboardType="decimal-pad"
                 style={[
                   styles.input,
@@ -408,13 +475,43 @@ export default function MoreScreen() {
                 ]}
               />
             </View>
+            {bodyError ? (
+              <Text style={[styles.fieldLbl, { color: colors.bad, marginBottom: 8 }]}>
+                {bodyError}
+              </Text>
+            ) : null}
             <Pressable
               onPress={() => {
-                updateProfile({
-                  heightInches: parseInt(draftHeightIn, 10) || profile.heightInches,
-                  currentWeightLb: parseFloat(draftWeight) || profile.currentWeightLb,
-                  goalWeightLb: parseFloat(draftGoalWeight) || profile.goalWeightLb,
+                // Every field is validated together: a half-saved body profile
+                // would feed the strategy maths a height from today and a
+                // weight from last month.
+                const heightInches = heightFromInput(profile.units, {
+                  cm: draftHeightCm,
+                  feet: draftHeightFeet,
+                  inches: draftHeightInches,
                 });
+                const currentWeightLb = weightFromInput(draftWeight, profile.units);
+                const goalWeightLb = weightFromInput(draftGoalWeight, profile.units);
+
+                if (heightInches === null) {
+                  setBodyError(
+                    profile.units === 'metric'
+                      ? 'Enter a height between 91 and 244 cm.'
+                      : "Enter a height between 3'0\" and 8'0\"."
+                  );
+                  return;
+                }
+                if (currentWeightLb === null || goalWeightLb === null) {
+                  setBodyError(
+                    `Enter weights in ${weightUnitLabel(profile.units)} — somewhere between ${
+                      profile.units === 'metric' ? '23 and 363 kg' : '50 and 800 lb'
+                    }.`
+                  );
+                  return;
+                }
+
+                updateProfile({ heightInches, currentWeightLb, goalWeightLb });
+                setBodyError(null);
                 setModal(null);
               }}
               style={[styles.modalSaveBtn, { backgroundColor: colors.brand }]}
@@ -698,9 +795,17 @@ const styles = StyleSheet.create({
     gap: 6,
     marginBottom: 14,
   },
+  fieldRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
   fieldLbl: {
     fontFamily: FONTS.medium,
     fontSize: 13,
+  },
+  inputHalf: {
+    flex: 1,
   },
   input: {
     minHeight: 48,

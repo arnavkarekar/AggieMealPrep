@@ -1,0 +1,27 @@
+# AWS App Runner service config. Secrets are referenced, never written here:
+# set them in Secrets Manager / Parameter Store and bind them in the console or
+# with the CLI, so this file stays safe to commit.
+version: 1.0
+runtime: docker
+build:
+  commands:
+    build:
+      - echo "Image is built from backend/Dockerfile"
+run:
+  command: >-
+    sh -c "python manage.py migrate --noinput &&
+    exec gunicorn config.wsgi:application --bind 0.0.0.0:8000 --workers 2 --threads 4 --timeout 60"
+  network:
+    port: 8000
+  env:
+    - name: DJANGO_DEBUG
+      value: "0"
+  secrets:
+    - name: DJANGO_SECRET_KEY
+      value-from: "arn:aws:secretsmanager:REGION:ACCOUNT:secret:aggiemealprep/django-secret"
+    - name: DATABASE_URL
+      value-from: "arn:aws:secretsmanager:REGION:ACCOUNT:secret:aggiemealprep/database-url"
+    - name: FIREBASE_SERVICE_ACCOUNT_JSON
+      value-from: "arn:aws:secretsmanager:REGION:ACCOUNT:secret:aggiemealprep/firebase-service-account"
+    - name: DJANGO_ALLOWED_HOSTS
+      value-from: "arn:aws:secretsmanager:REGION:ACCOUNT:secret:aggiemealprep/allowed-hosts"

@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+      - name: Install
+        working-directory: backend
+        run: pip install -r requirements.txt
+      - name: Check
+        working-directory: backend
+        run: python manage.py check
+      - name: No missing migrations
+        working-directory: backend
+        run: python manage.py makemigrations --check --dry-run
+      - name: Test
+        working-directory: backend
+        # No service account in CI, so the token verifier is unavailable by
+        # design: the suite mocks it, which is also what proves it fails closed.
+        run: python manage.py test
+
+  client:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: frontend/aggie-meal-prep/package-lock.json
+      - name: Install
+        working-directory: frontend/aggie-meal-prep
+        run: npm ci
+      - name: Typecheck
+        working-directory: frontend/aggie-meal-prep
+        # The Firebase config is read at module load, so the typecheck needs
+        # placeholder values. Nothing here reaches a network.
+        env:
+          EXPO_PUBLIC_FIREBASE_API_KEY: ci
+          EXPO_PUBLIC_FIREBASE_AUTH_DOMAIN: ci.firebaseapp.com
+          EXPO_PUBLIC_FIREBASE_PROJECT_ID: ci
+          EXPO_PUBLIC_FIREBASE_STORAGE_BUCKET: ci.appspot.com
+          EXPO_PUBLIC_FIREBASE_MESSAGING_SENDER_ID: '0'
+          EXPO_PUBLIC_FIREBASE_APP_ID: ci
+        run: npx tsc --noEmit
+      - name: Lint
+        working-directory: frontend/aggie-meal-prep
+        run: npx expo lint

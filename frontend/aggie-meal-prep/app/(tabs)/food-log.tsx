@@ -20,6 +20,7 @@ import { Icon } from '@/components/ui/Icons';
 import { PricePill } from '@/components/ui/PricePill';
 import { PriceInput } from '@/components/ui/PriceInput';
 import { usePullToRefresh } from '@/hooks/usePullToRefresh';
+import { monthLabel } from '@/store/calendar';
 
 export default function FoodLogScreen() {
   const { colors, mode } = useTheme();
@@ -99,7 +100,7 @@ export default function FoodLogScreen() {
         refreshControl={refreshControl}
         keyboardShouldPersistTaps="handled"
       >
-        <ScreenHeader eyebrow="November 2025" title="Food Log" />
+        <ScreenHeader eyebrow={monthLabel(state.logDays)} title="Food Log" />
 
         <View style={styles.body}>
           <View style={[styles.searchPlain, { borderBottomColor: colors.lineStrong }]}>

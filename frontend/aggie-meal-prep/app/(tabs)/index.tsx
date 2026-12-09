@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   KeyboardAvoidingView,
   Modal,
@@ -24,6 +24,7 @@ import { WeightChart } from '@/components/ui/WeightChart';
 import { GoalProgressCard } from '@/components/ui/GoalProgressCard';
 import { Icon } from '@/components/ui/Icons';
 import { usePullToRefresh } from '@/hooks/usePullToRefresh';
+import { weightForDisplay, weightFromInput, weightUnitLabel } from '@/lib/units';
 
 export default function DashboardScreen() {
   const { colors } = useTheme();
@@ -32,27 +33,44 @@ export default function DashboardScreen() {
   const router = useRouter();
   const [weighModalOpen, setWeighModalOpen] = useState(false);
   const [weightInput, setWeightInput] = useState('');
+  const [weightError, setWeightError] = useState<string | null>(null);
+
+  // The header used to carry a hardcoded date from the design mockup, which
+  // read as stale the moment anyone used the app on a different day.
+  const todayLabel = useMemo(
+    () =>
+      new Date().toLocaleDateString(undefined, {
+        weekday: 'long',
+        month: 'short',
+        day: 'numeric',
+      }),
+    []
+  );
 
   const todayEntryCount =
     (state.logDays.find((d) => d.today) || state.logDays[0])?.items.length ?? 0;
 
   const units = state.profile.units;
-  const unitLabel = units === 'metric' ? 'kg' : 'lb';
+  const unitLabel = weightUnitLabel(units);
 
   const openWeighModal = () => {
-    const initial =
-      units === 'metric'
-        ? (state.profile.currentWeightLb * 0.453592).toFixed(1)
-        : state.profile.currentWeightLb.toFixed(1);
-    setWeightInput(initial);
+    setWeightInput(String(weightForDisplay(state.profile.currentWeightLb, units)));
+    setWeightError(null);
     setWeighModalOpen(true);
   };
 
   const handleSaveWeight = () => {
-    const num = parseFloat(weightInput);
-    if (!Number.isFinite(num) || num <= 0) return;
-    const asLb = units === 'metric' ? num / 0.453592 : num;
+    const asLb = weightFromInput(weightInput, units);
+    if (asLb === null) {
+      // Silently doing nothing on a bad value left the user tapping Save with
+      // no idea why the sheet would not close.
+      setWeightError(
+        units === 'metric' ? 'Enter a weight in kg (23–363).' : 'Enter a weight in lb (50–800).'
+      );
+      return;
+    }
     logWeighIn(asLb);
+    setWeightError(null);
     setWeighModalOpen(false);
   };
 
@@ -63,7 +81,7 @@ export default function DashboardScreen() {
         showsVerticalScrollIndicator={false}
         refreshControl={refreshControl}
       >
-        <ScreenHeader eyebrow="Tuesday, Nov 25" title="Dashboard" />
+        <ScreenHeader eyebrow={todayLabel} title="Dashboard" />
 
         <View style={styles.body}>
           <Card>
@@ -141,7 +159,10 @@ export default function DashboardScreen() {
             <View style={styles.weightInputRow}>
               <TextInput
                 value={weightInput}
-                onChangeText={setWeightInput}
+                onChangeText={(t) => {
+                  setWeightInput(t);
+                  if (weightError) setWeightError(null);
+                }}
                 keyboardType="decimal-pad"
                 autoFocus
                 style={[
@@ -155,6 +176,9 @@ export default function DashboardScreen() {
               />
               <Text style={[styles.unitBadge, { color: colors.muted }]}>{unitLabel}</Text>
             </View>
+            {weightError ? (
+              <Text style={[styles.modalSub, { color: colors.bad }]}>{weightError}</Text>
+            ) : null}
             <Pressable
               onPress={handleSaveWeight}
               style={({ pressed }) => [
