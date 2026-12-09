@@ -1,6 +1,14 @@
 import React, { useEffect } from 'react';
 import { StatusBar } from 'expo-status-bar';
-import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
+import {
+  DarkTheme,
+  DefaultTheme,
+  Stack,
+  ThemeProvider,
+  useRootNavigationState,
+  useRouter,
+  useSegments,
+} from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { useFonts } from 'expo-font';
@@ -17,12 +25,12 @@ import { DMSans_700Bold } from '@expo-google-fonts/dm-sans/700Bold';
 import 'react-native-reanimated';
 
 import { AppThemeProvider, useTheme } from '@/theme/ThemeContext';
-import { AppStateProvider } from '@/store/AppContext';
+import { AppStateProvider, useAppState } from '@/store/AppContext';
 
 export { ErrorBoundary } from 'expo-router';
 
 export const unstable_settings = {
-  initialRouteName: '(tabs)',
+  initialRouteName: 'login',
 };
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
@@ -44,12 +52,6 @@ export default function RootLayout() {
     if (error) throw error;
   }, [error]);
 
-  useEffect(() => {
-    if (loaded) {
-      SplashScreen.hideAsync().catch(() => {});
-    }
-  }, [loaded]);
-
   if (!loaded) {
     return null;
   }
@@ -58,11 +60,59 @@ export default function RootLayout() {
     <SafeAreaProvider>
       <AppThemeProvider>
         <AppStateProvider>
+          <SplashGate />
+          <AuthGate />
           <RootNavigator />
         </AppStateProvider>
       </AppThemeProvider>
     </SafeAreaProvider>
   );
+}
+
+function SplashGate() {
+  const { hydrated, authReady } = useAppState();
+
+  useEffect(() => {
+    if (hydrated && authReady) {
+      SplashScreen.hideAsync().catch(() => {});
+    }
+  }, [hydrated, authReady]);
+
+  return null;
+}
+
+function AuthGate() {
+  const { hydrated, authReady, pendingOnboarding, state } = useAppState();
+  const segments = useSegments();
+  const router = useRouter();
+  const navigationState = useRootNavigationState();
+
+  useEffect(() => {
+    if (!navigationState?.key || !hydrated || !authReady) return;
+    const top = segments[0];
+    if (!state.isAuthenticated) {
+      if (top !== 'login') router.replace('/login');
+      return;
+    }
+    if (pendingOnboarding || !state.hasCompletedOnboarding) {
+      if (top !== 'onboarding') router.replace('/onboarding');
+      return;
+    }
+    if (top === 'login' || top === 'onboarding') {
+      router.replace('/(tabs)');
+    }
+  }, [
+    hydrated,
+    authReady,
+    pendingOnboarding,
+    state.isAuthenticated,
+    state.hasCompletedOnboarding,
+    navigationState?.key,
+    segments,
+    router,
+  ]);
+
+  return null;
 }
 
 function RootNavigator() {

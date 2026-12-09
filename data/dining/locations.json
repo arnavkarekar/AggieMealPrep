@@ -1,0 +1,4809 @@
+{
+  "fetched_at": "2026-12-09T15:44:52-06:00",
+  "date": "2026-12-09",
+  "locations": [
+    {
+      "id": "59972586ee596fe55d2eef75",
+      "name": "The Commons Dining Hall (South Campus)",
+      "slug": "the-commons-dining-hall-south-campus",
+      "type": "webtrition",
+      "area": "Dining Halls (All-You-Care-To-Eat)",
+      "listed_for_menus": true,
+      "status_label": "closed",
+      "status_message": "Closed. Opens at 5:00pm.",
+      "address": "676 Lubbock St.",
+      "city": "College Station",
+      "state": "TX",
+      "zip": "77843",
+      "lat": 30.615459649796595,
+      "lon": -96.33607513173831,
+      "cuisines": [
+        "Buffet"
+      ],
+      "pays_with_dining_dollars": true,
+      "pays_with_meal_swipe": true,
+      "hours": [
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "end": "2026-12-11T05:59:59.000+00:00",
+          "endHour": 14,
+          "endMinutes": 30,
+          "name": null,
+          "notes": null,
+          "startHour": 7,
+          "startMinutes": 0,
+          "start": "2026-08-24T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            0,
+            6
+          ],
+          "end": "2026-12-10T05:59:59.000+00:00",
+          "endHour": 14,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 9,
+          "startMinutes": 0,
+          "start": "2026-08-24T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            0,
+            6
+          ],
+          "end": "2026-12-10T05:59:59.000+00:00",
+          "endHour": 20,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 17,
+          "startMinutes": 0,
+          "start": "2026-08-24T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "end": "2026-12-11T05:59:59.000+00:00",
+          "endHour": 20,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 17,
+          "startMinutes": 0,
+          "start": "2026-08-24T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            5
+          ],
+          "end": "2026-12-10T05:59:59.000+00:00",
+          "endHour": 20,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 17,
+          "startMinutes": 0,
+          "start": "2026-08-24T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            5
+          ],
+          "end": "2026-11-28T05:59:59.000+00:00",
+          "endHour": 16,
+          "endMinutes": 0,
+          "name": "Thanksgiving Fri",
+          "notes": null,
+          "startHour": 9,
+          "startMinutes": 0,
+          "start": "2026-11-27T06:00:00.000+00:00",
+          "type": "special_hours",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            3
+          ],
+          "end": "2026-11-26T05:59:59.000+00:00",
+          "endHour": 20,
+          "endMinutes": 0,
+          "name": "Thanksgiving Wed",
+          "notes": null,
+          "startHour": 17,
+          "startMinutes": 0,
+          "start": "2026-11-25T06:00:00.000+00:00",
+          "type": "special_hours",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            3
+          ],
+          "end": "2026-11-26T05:59:59.000+00:00",
+          "endHour": 14,
+          "endMinutes": 0,
+          "name": "Thanksgiving Wed",
+          "notes": null,
+          "startHour": 9,
+          "startMinutes": 0,
+          "start": "2026-11-25T06:00:00.000+00:00",
+          "type": "special_hours",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [],
+          "end": "2026-11-27T05:59:59.000+00:00",
+          "endHour": 23,
+          "endMinutes": 59,
+          "name": "Thanksgiving",
+          "notes": null,
+          "startHour": 0,
+          "startMinutes": 0,
+          "start": "2026-11-26T06:00:00.000+00:00",
+          "type": "closed",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [],
+          "end": "2026-11-29T05:59:59.000+00:00",
+          "endHour": 23,
+          "endMinutes": 59,
+          "name": "Thanksgiving Saturday",
+          "notes": null,
+          "startHour": 0,
+          "startMinutes": 0,
+          "start": "2026-11-28T06:00:00.000+00:00",
+          "type": "closed",
+          "alwaysOpen": false,
+          "openLate": false
+        }
+      ]
+    },
+    {
+      "id": "587909deee596f31cedc179c",
+      "name": "Sbisa Dining Hall (North Campus)",
+      "slug": "sbisa-dining-hall-north-campus",
+      "type": "webtrition",
+      "area": "Dining Halls (All-You-Care-To-Eat)",
+      "listed_for_menus": true,
+      "status_label": "closed",
+      "status_message": "Closed.",
+      "address": "233 Houston St.",
+      "city": "College Station",
+      "state": "TX",
+      "zip": "77843",
+      "lat": 30.6171351,
+      "lon": -96.3437766,
+      "cuisines": [
+        "Buffet"
+      ],
+      "pays_with_dining_dollars": true,
+      "pays_with_meal_swipe": true,
+      "hours": [
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "end": "2026-12-09T05:59:59.000+00:00",
+          "endHour": 14,
+          "endMinutes": 30,
+          "name": null,
+          "notes": null,
+          "startHour": 7,
+          "startMinutes": 0,
+          "start": "2026-08-24T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "end": "2026-12-09T05:59:59.000+00:00",
+          "endHour": 20,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 17,
+          "startMinutes": 0,
+          "start": "2026-08-24T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            0,
+            6
+          ],
+          "end": "2026-12-09T05:59:59.000+00:00",
+          "endHour": 14,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 10,
+          "startMinutes": 0,
+          "start": "2026-08-24T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            3
+          ],
+          "end": "2026-11-26T05:59:59.000+00:00",
+          "endHour": 14,
+          "endMinutes": 0,
+          "name": "Thanksgiving Wed",
+          "notes": null,
+          "startHour": 9,
+          "startMinutes": 0,
+          "start": "2026-11-25T06:00:00.000+00:00",
+          "type": "special_hours",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [],
+          "end": "2026-11-29T05:59:59.000+00:00",
+          "endHour": 23,
+          "endMinutes": 59,
+          "name": "Thanksgiving",
+          "notes": null,
+          "startHour": 0,
+          "startMinutes": 0,
+          "start": "2026-11-26T06:00:00.000+00:00",
+          "type": "closed",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            3
+          ],
+          "end": "2026-12-10T05:59:59.000+00:00",
+          "endHour": 14,
+          "endMinutes": 30,
+          "name": "Closing",
+          "notes": null,
+          "startHour": 7,
+          "startMinutes": 0,
+          "start": "2026-12-09T06:00:00.000+00:00",
+          "type": "special_hours",
+          "alwaysOpen": false,
+          "openLate": false
+        }
+      ]
+    },
+    {
+      "id": "5878eb5cee596f847636f114",
+      "name": "Duncan Dining Hall (South Campus/Quad)",
+      "slug": "duncan-dining-hall-south-campus-quad",
+      "type": "webtrition",
+      "area": "Dining Halls (All-You-Care-To-Eat)",
+      "listed_for_menus": true,
+      "status_label": "closed",
+      "status_message": "Closed.",
+      "address": "777 Military Mall",
+      "city": "College Station",
+      "state": "TX",
+      "zip": "77843",
+      "lat": 30.6120718,
+      "lon": -96.3355046,
+      "cuisines": [
+        "Buffet"
+      ],
+      "pays_with_dining_dollars": true,
+      "pays_with_meal_swipe": true,
+      "hours": [
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "end": "2026-12-03T05:59:59.000+00:00",
+          "endHour": 13,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 11,
+          "startMinutes": 0,
+          "start": "2026-08-24T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            3
+          ],
+          "end": "2026-11-30T05:59:59.000+00:00",
+          "endHour": 20,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 17,
+          "startMinutes": 0,
+          "start": "2026-08-24T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [],
+          "end": "2026-11-26T05:59:59.000+00:00",
+          "endHour": 23,
+          "endMinutes": 59,
+          "name": "Thanksgiving",
+          "notes": null,
+          "startHour": 0,
+          "startMinutes": 0,
+          "start": "2026-11-25T06:00:00.000+00:00",
+          "type": "closed",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [],
+          "end": "2026-11-30T05:59:59.000+00:00",
+          "endHour": 23,
+          "endMinutes": 59,
+          "name": "Thanksgiving",
+          "notes": null,
+          "startHour": 0,
+          "startMinutes": 0,
+          "start": "2026-11-27T06:00:00.000+00:00",
+          "type": "closed",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            4
+          ],
+          "end": "2026-11-27T05:59:59.000+00:00",
+          "endHour": 18,
+          "endMinutes": 0,
+          "name": "Thanksgiving",
+          "notes": null,
+          "startHour": 14,
+          "startMinutes": 0,
+          "start": "2026-11-26T06:00:00.000+00:00",
+          "type": "special_hours",
+          "alwaysOpen": false,
+          "openLate": false
+        }
+      ]
+    },
+    {
+      "id": "5873c5f43191a200e44eba43",
+      "name": "1876 Burgers - Sbisa Complex",
+      "slug": "1876-burgers-sbisa-complex",
+      "type": "concept",
+      "area": "North Campus",
+      "listed_for_menus": true,
+      "status_label": "closed",
+      "status_message": "Closed.",
+      "address": "233 Houston St.",
+      "city": "College Station",
+      "state": "TX",
+      "zip": "77843",
+      "lat": 30.617141042891,
+      "lon": -96.34412935186765,
+      "cuisines": [],
+      "pays_with_dining_dollars": true,
+      "pays_with_meal_swipe": false,
+      "hours": [
+        {
+          "days": [
+            0
+          ],
+          "end": "2026-12-04T05:59:59.000+00:00",
+          "endHour": 20,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 14,
+          "startMinutes": 0,
+          "start": "2026-08-23T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "end": "2026-12-04T05:59:59.000+00:00",
+          "endHour": 21,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 8,
+          "startMinutes": 0,
+          "start": "2026-08-23T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            5
+          ],
+          "end": "2026-12-04T05:59:59.000+00:00",
+          "endHour": 20,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 8,
+          "startMinutes": 0,
+          "start": "2026-08-24T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            6
+          ],
+          "end": "2026-12-04T05:59:59.000+00:00",
+          "endHour": 16,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 11,
+          "startMinutes": 0,
+          "start": "2026-08-22T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        }
+      ]
+    },
+    {
+      "id": "5f467b29a38afc0df02c9b28",
+      "name": "Aggie Express - Hullabaloo",
+      "slug": "aggie-express-hullabaloo",
+      "type": "webtrition",
+      "area": "North Campus",
+      "listed_for_menus": false,
+      "status_label": "open",
+      "status_message": "Open. Closes at 8:00pm.",
+      "address": "306 University Dr,",
+      "city": "College Station",
+      "state": "Texas",
+      "zip": "77843",
+      "lat": 30.616600962559502,
+      "lon": -96.34644287064897,
+      "cuisines": [
+        "Convenience store"
+      ],
+      "pays_with_dining_dollars": true,
+      "pays_with_meal_swipe": false,
+      "hours": [
+        {
+          "days": [
+            0
+          ],
+          "end": "2026-12-08T05:59:59.000+00:00",
+          "endHour": 0,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 9,
+          "startMinutes": 0,
+          "start": "2026-08-24T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": true
+        },
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "end": "2026-12-08T05:59:59.000+00:00",
+          "endHour": 0,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 8,
+          "startMinutes": 0,
+          "start": "2026-08-24T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": true
+        },
+        {
+          "days": [
+            2
+          ],
+          "end": "2026-12-09T05:59:59.000+00:00",
+          "endHour": 22,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 8,
+          "startMinutes": 0,
+          "start": "2026-12-08T06:00:00.000+00:00",
+          "type": "special_hours",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            3
+          ],
+          "end": "2026-12-10T05:59:59.000+00:00",
+          "endHour": 20,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 8,
+          "startMinutes": 0,
+          "start": "2026-12-09T06:00:00.000+00:00",
+          "type": "special_hours",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            5
+          ],
+          "end": "2026-12-05T05:59:59.000+00:00",
+          "endHour": 18,
+          "endMinutes": 0,
+          "name": "Finals",
+          "notes": null,
+          "startHour": 8,
+          "startMinutes": 0,
+          "start": "2026-12-04T06:00:00.000+00:00",
+          "type": "special_hours",
+          "alwaysOpen": false,
+          "openLate": false
+        }
+      ]
+    },
+    {
+      "id": "586d0bf1ee596f6e75049512",
+      "name": "Chick-Fil-A - Sbisa Underground Food Court",
+      "slug": "chick-fil-a-sbisa-underground-food-court",
+      "type": "concept",
+      "area": "North Campus",
+      "listed_for_menus": true,
+      "status_label": "open",
+      "status_message": "Open. Closes at 7:00pm.",
+      "address": "233 Houston St.",
+      "city": "College Station",
+      "state": "Texas",
+      "zip": "77843",
+      "lat": 30.6171351,
+      "lon": -96.34377669999999,
+      "cuisines": [
+        "Chicken"
+      ],
+      "pays_with_dining_dollars": true,
+      "pays_with_meal_swipe": false,
+      "hours": [
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "end": "2026-12-12T05:59:59.000+00:00",
+          "endHour": 22,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 10,
+          "startMinutes": 0,
+          "start": "2026-08-24T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            5
+          ],
+          "end": "2026-12-12T05:59:59.000+00:00",
+          "endHour": 20,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 10,
+          "startMinutes": 0,
+          "start": "2026-08-24T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            3,
+            4
+          ],
+          "end": "2026-12-11T05:59:59.000+00:00",
+          "endHour": 19,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 10,
+          "startMinutes": 0,
+          "start": "2026-12-09T06:00:00.000+00:00",
+          "type": "special_hours",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            5
+          ],
+          "end": "2026-12-12T05:59:59.000+00:00",
+          "endHour": 15,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 10,
+          "startMinutes": 0,
+          "start": "2026-12-11T06:00:00.000+00:00",
+          "type": "special_hours",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            5
+          ],
+          "end": "2026-12-05T05:59:59.000+00:00",
+          "endHour": 17,
+          "endMinutes": 0,
+          "name": "Finals",
+          "notes": null,
+          "startHour": 10,
+          "startMinutes": 0,
+          "start": "2026-12-04T06:00:00.000+00:00",
+          "type": "special_hours",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            1,
+            2
+          ],
+          "end": "2026-12-09T05:59:59.000+00:00",
+          "endHour": 20,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 10,
+          "startMinutes": 0,
+          "start": "2026-12-07T06:00:00.000+00:00",
+          "type": "special_hours",
+          "alwaysOpen": false,
+          "openLate": false
+        }
+      ]
+    },
+    {
+      "id": "5c9a291319e02b0c4cd18d87",
+      "name": "Copperhead Jack's - Sbisa Complex",
+      "slug": "copperhead-jack-s-sbisa-complex",
+      "type": "concept",
+      "area": "North Campus",
+      "listed_for_menus": true,
+      "status_label": "open",
+      "status_message": "Open. Closes at 6:00pm.",
+      "address": "233 Houston Street",
+      "city": "College Station",
+      "state": "Texas",
+      "zip": "77843",
+      "lat": 30.617100093759838,
+      "lon": -96.34392473862306,
+      "cuisines": [
+        "Southwestern",
+        "Tacos",
+        "Burritos",
+        "Bowls"
+      ],
+      "pays_with_dining_dollars": true,
+      "pays_with_meal_swipe": false,
+      "hours": [
+        {
+          "days": [
+            0
+          ],
+          "end": "2026-12-10T05:59:59.000+00:00",
+          "endHour": 20,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 14,
+          "startMinutes": 0,
+          "start": "2026-08-23T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "end": "2026-12-10T05:59:59.000+00:00",
+          "endHour": 21,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 8,
+          "startMinutes": 0,
+          "start": "2026-08-23T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            5
+          ],
+          "end": "2026-12-10T05:59:59.000+00:00",
+          "endHour": 20,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 8,
+          "startMinutes": 0,
+          "start": "2026-08-23T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            6
+          ],
+          "end": "2026-12-10T05:59:59.000+00:00",
+          "endHour": 16,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 11,
+          "startMinutes": 0,
+          "start": "2026-08-22T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            2,
+            3
+          ],
+          "end": "2026-12-10T05:59:59.000+00:00",
+          "endHour": 18,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 8,
+          "startMinutes": 0,
+          "start": "2026-12-08T06:00:00.000+00:00",
+          "type": "special_hours",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [],
+          "end": "2026-12-05T05:59:59.000+00:00",
+          "endHour": 23,
+          "endMinutes": 59,
+          "name": "Finals",
+          "notes": null,
+          "startHour": 0,
+          "startMinutes": 0,
+          "start": "2026-12-04T06:00:00.000+00:00",
+          "type": "closed",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            4
+          ],
+          "end": "2026-12-11T05:59:59.000+00:00",
+          "endHour": 16,
+          "endMinutes": 0,
+          "name": "Finals",
+          "notes": null,
+          "startHour": 8,
+          "startMinutes": 0,
+          "start": "2026-12-10T06:00:00.000+00:00",
+          "type": "special_hours",
+          "alwaysOpen": false,
+          "openLate": false
+        }
+      ]
+    },
+    {
+      "id": "586e7f19ee596f4034e1f5d0",
+      "name": "Einstein Bros. Bagels - Sbisa Complex",
+      "slug": "einstein-bros-bagels-sbisa-complex",
+      "type": "concept",
+      "area": "North Campus",
+      "listed_for_menus": true,
+      "status_label": "closed",
+      "status_message": "Closed.",
+      "address": "233 Houston St.",
+      "city": "College Station",
+      "state": "TX",
+      "zip": "77843",
+      "lat": 30.617168450954566,
+      "lon": -96.34422788227846,
+      "cuisines": [
+        "Breakfast",
+        "Coffee & tea"
+      ],
+      "pays_with_dining_dollars": true,
+      "pays_with_meal_swipe": false,
+      "hours": [
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "end": "2026-12-09T05:59:59.000+00:00",
+          "endHour": 14,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 7,
+          "startMinutes": 0,
+          "start": "2026-08-24T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [],
+          "end": "2026-12-07T05:59:59.000+00:00",
+          "endHour": 23,
+          "endMinutes": 59,
+          "name": "Finals",
+          "notes": null,
+          "startHour": 0,
+          "startMinutes": 0,
+          "start": "2026-12-04T06:00:00.000+00:00",
+          "type": "closed",
+          "alwaysOpen": false,
+          "openLate": false
+        }
+      ]
+    },
+    {
+      "id": "586e7f19ee596f4034e1f5ce",
+      "name": "Houston Street Subs - Underground Food Court",
+      "slug": "houston-street-subs-underground-food-court",
+      "type": "concept",
+      "area": "North Campus",
+      "listed_for_menus": true,
+      "status_label": "closed",
+      "status_message": "Closed.",
+      "address": "233 Houston St.",
+      "city": "College Station",
+      "state": "TX",
+      "zip": "77843",
+      "lat": 30.6171351,
+      "lon": -96.3437766,
+      "cuisines": [
+        "Sandwiches",
+        "Deli"
+      ],
+      "pays_with_dining_dollars": true,
+      "pays_with_meal_swipe": false,
+      "hours": [
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "end": "2026-12-04T05:59:59.000+00:00",
+          "endHour": 15,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 10,
+          "startMinutes": 30,
+          "start": "2026-08-24T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        }
+      ]
+    },
+    {
+      "id": "5c9a291319e02b0c4cd18d86",
+      "name": "Bagel Block",
+      "slug": "bagel-block",
+      "type": "concept",
+      "area": "North Campus",
+      "listed_for_menus": true,
+      "status_label": "open",
+      "status_message": "Open, but closes in 15 minutes.",
+      "address": "155 Ireland St",
+      "city": "College Station",
+      "state": "Texas",
+      "zip": "77840",
+      "lat": 30.6194797,
+      "lon": -96.3421333,
+      "cuisines": [],
+      "pays_with_dining_dollars": true,
+      "pays_with_meal_swipe": false,
+      "hours": [
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "end": "2026-12-10T05:59:59.000+00:00",
+          "endHour": 16,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 8,
+          "startMinutes": 0,
+          "start": "2026-08-24T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            5
+          ],
+          "end": "2026-12-10T05:59:59.000+00:00",
+          "endHour": 15,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 8,
+          "startMinutes": 0,
+          "start": "2026-08-24T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [],
+          "end": "2026-12-07T05:59:59.000+00:00",
+          "endHour": 23,
+          "endMinutes": 59,
+          "name": "Finals",
+          "notes": null,
+          "startHour": 0,
+          "startMinutes": 0,
+          "start": "2026-12-04T06:00:00.000+00:00",
+          "type": "closed",
+          "alwaysOpen": false,
+          "openLate": false
+        }
+      ]
+    },
+    {
+      "id": "5873c5f33191a200e44eba3c",
+      "name": "Pizza @ Underground",
+      "slug": "pizza-underground",
+      "type": "concept",
+      "area": "North Campus",
+      "listed_for_menus": true,
+      "status_label": "closed",
+      "status_message": "Closed.",
+      "address": "233 Houston St.",
+      "city": "College Station",
+      "state": "TX",
+      "zip": "77843",
+      "lat": 30.6171351,
+      "lon": -96.3437766,
+      "cuisines": [
+        "Pasta"
+      ],
+      "pays_with_dining_dollars": true,
+      "pays_with_meal_swipe": false,
+      "hours": [
+        {
+          "days": [
+            0
+          ],
+          "end": "2026-12-09T05:59:59.000+00:00",
+          "endHour": 20,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 14,
+          "startMinutes": 0,
+          "start": "2026-08-23T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "end": "2026-12-09T05:59:59.000+00:00",
+          "endHour": 20,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 11,
+          "startMinutes": 0,
+          "start": "2026-08-23T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [],
+          "end": "2026-12-06T05:59:59.000+00:00",
+          "endHour": 23,
+          "endMinutes": 59,
+          "name": "Finals",
+          "notes": null,
+          "startHour": 0,
+          "startMinutes": 0,
+          "start": "2026-12-04T06:00:00.000+00:00",
+          "type": "closed",
+          "alwaysOpen": false,
+          "openLate": false
+        }
+      ]
+    },
+    {
+      "id": "5c9a291319e02b0c4cd18d85",
+      "name": "Starbucks Coffee - Hullabaloo",
+      "slug": "starbucks-coffee-hullabaloo",
+      "type": "concept",
+      "area": "North Campus",
+      "listed_for_menus": false,
+      "status_label": "open",
+      "status_message": "Open, but closes in 15 minutes.",
+      "address": "306 University Dr",
+      "city": "College Station",
+      "state": "Texas",
+      "zip": "77843",
+      "lat": 30.616271798835434,
+      "lon": -96.34604574882661,
+      "cuisines": [],
+      "pays_with_dining_dollars": true,
+      "pays_with_meal_swipe": false,
+      "hours": [
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "end": "2026-12-08T05:59:59.000+00:00",
+          "endHour": 20,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 7,
+          "startMinutes": 0,
+          "start": "2026-08-24T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            5
+          ],
+          "end": "2026-12-08T05:59:59.000+00:00",
+          "endHour": 18,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 7,
+          "startMinutes": 0,
+          "start": "2026-08-24T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            6
+          ],
+          "end": "2026-12-08T05:59:59.000+00:00",
+          "endHour": 12,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 8,
+          "startMinutes": 0,
+          "start": "2026-08-24T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            2,
+            3
+          ],
+          "end": "2026-12-10T05:59:59.000+00:00",
+          "endHour": 16,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 7,
+          "startMinutes": 0,
+          "start": "2026-12-08T06:00:00.000+00:00",
+          "type": "special_hours",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [],
+          "end": "2026-12-07T05:59:59.000+00:00",
+          "endHour": 23,
+          "endMinutes": 59,
+          "name": "Finals",
+          "notes": null,
+          "startHour": 0,
+          "startMinutes": 0,
+          "start": "2026-12-04T06:00:00.000+00:00",
+          "type": "closed",
+          "alwaysOpen": false,
+          "openLate": false
+        }
+      ]
+    },
+    {
+      "id": "5873c5f43191a200e44eba47",
+      "name": "Smoothie King - Sbisa Underground Food Court",
+      "slug": "smoothie-king-sbisa-underground-food-court",
+      "type": "concept",
+      "area": "North Campus",
+      "listed_for_menus": true,
+      "status_label": "closed",
+      "status_message": "Closed.",
+      "address": "233 Houston St.",
+      "city": "College Station",
+      "state": "TX",
+      "zip": "77843",
+      "lat": 30.6171351,
+      "lon": -96.3437766,
+      "cuisines": [
+        "Smoothies"
+      ],
+      "pays_with_dining_dollars": true,
+      "pays_with_meal_swipe": false,
+      "hours": [
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "end": "2026-12-04T05:59:59.000+00:00",
+          "endHour": 20,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 10,
+          "startMinutes": 0,
+          "start": "2026-08-24T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        }
+      ]
+    },
+    {
+      "id": "5f1700190101560a2e15d9f3",
+      "name": "Abu Omar Halal - MSC",
+      "slug": "abu-omar-halal-msc",
+      "type": "concept",
+      "area": "Central Campus",
+      "listed_for_menus": true,
+      "status_label": "closed",
+      "status_message": "Closed.",
+      "address": "275 Joe Routt Blvd",
+      "city": "College Station",
+      "state": "Texas",
+      "zip": "77840",
+      "lat": null,
+      "lon": null,
+      "cuisines": [
+        "Halal"
+      ],
+      "pays_with_dining_dollars": true,
+      "pays_with_meal_swipe": false,
+      "hours": [
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "end": "2026-12-08T05:59:59.000+00:00",
+          "endHour": 21,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 10,
+          "startMinutes": 0,
+          "start": "2026-08-22T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            0,
+            6
+          ],
+          "end": "2026-12-08T05:59:59.000+00:00",
+          "endHour": 20,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 11,
+          "startMinutes": 0,
+          "start": "2026-08-22T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        }
+      ]
+    },
+    {
+      "id": "5f467b29a38afc0df02c9b29",
+      "name": "Aggie Express - Pavilion",
+      "slug": "aggie-express-pavilion",
+      "type": "webtrition",
+      "area": "Central Campus",
+      "listed_for_menus": false,
+      "status_label": "closed",
+      "status_message": "Closed.",
+      "address": "408 Spence St",
+      "city": "College Station",
+      "state": "Texas",
+      "zip": "77843",
+      "lat": 30.61656630940704,
+      "lon": -96.33824527604096,
+      "cuisines": [
+        "Convenience store"
+      ],
+      "pays_with_dining_dollars": true,
+      "pays_with_meal_swipe": false,
+      "hours": [
+        {
+          "days": [
+            0
+          ],
+          "end": "2026-12-09T05:59:59.000+00:00",
+          "endHour": 22,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 14,
+          "startMinutes": 0,
+          "start": "2026-08-23T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "end": "2026-12-09T05:59:59.000+00:00",
+          "endHour": 22,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 7,
+          "startMinutes": 30,
+          "start": "2026-08-23T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            5
+          ],
+          "end": "2026-12-09T05:59:59.000+00:00",
+          "endHour": 17,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 7,
+          "startMinutes": 30,
+          "start": "2026-08-23T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            6
+          ],
+          "end": "2026-12-09T05:59:59.000+00:00",
+          "endHour": 18,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 12,
+          "startMinutes": 0,
+          "start": "2026-08-23T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [],
+          "end": "2026-11-30T05:59:59.000+00:00",
+          "endHour": 23,
+          "endMinutes": 59,
+          "name": "Thanksgiving",
+          "notes": null,
+          "startHour": 0,
+          "startMinutes": 0,
+          "start": "2026-11-25T06:00:00.000+00:00",
+          "type": "closed",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            2
+          ],
+          "end": "2026-11-25T05:59:59.000+00:00",
+          "endHour": 19,
+          "endMinutes": 0,
+          "name": "Thanksgiving Tues",
+          "notes": null,
+          "startHour": 7,
+          "startMinutes": 30,
+          "start": "2026-11-24T06:00:00.000+00:00",
+          "type": "special_hours",
+          "alwaysOpen": false,
+          "openLate": false
+        }
+      ]
+    },
+    {
+      "id": "5873c5f33191a200e44eba41",
+      "name": "Cabo Grill - MSC",
+      "slug": "cabo-grill-msc",
+      "type": "concept",
+      "area": "Central Campus",
+      "listed_for_menus": true,
+      "status_label": "closed",
+      "status_message": "Closed.",
+      "address": "275 Joe Routt Blvd.",
+      "city": "College Station",
+      "state": "TX",
+      "zip": "77843",
+      "lat": 30.612240925980263,
+      "lon": -96.3413476589302,
+      "cuisines": [
+        "Tex-mex"
+      ],
+      "pays_with_dining_dollars": true,
+      "pays_with_meal_swipe": false,
+      "hours": [
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "end": "2026-12-04T05:59:59.000+00:00",
+          "endHour": 15,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 10,
+          "startMinutes": 0,
+          "start": "2026-08-24T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        }
+      ]
+    },
+    {
+      "id": "5f04e0800101560bba2e7ee1",
+      "name": "Chick-Fil-A - MSC Food Court",
+      "slug": "chick-fil-a-msc-food-court",
+      "type": "concept",
+      "area": "Central Campus",
+      "listed_for_menus": true,
+      "status_label": "open",
+      "status_message": "Open. Closes at 8:00pm.",
+      "address": "275 Joe Routt Blvd",
+      "city": "College Station",
+      "state": "TX",
+      "zip": "77840",
+      "lat": null,
+      "lon": null,
+      "cuisines": [
+        "Chicken"
+      ],
+      "pays_with_dining_dollars": true,
+      "pays_with_meal_swipe": false,
+      "hours": [
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "end": "2026-12-12T05:59:59.000+00:00",
+          "endHour": 22,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 10,
+          "startMinutes": 0,
+          "start": "2026-08-24T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            5
+          ],
+          "end": "2026-12-12T05:59:59.000+00:00",
+          "endHour": 20,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 10,
+          "startMinutes": 0,
+          "start": "2026-08-24T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "end": "2026-12-11T05:59:59.000+00:00",
+          "endHour": 20,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 10,
+          "startMinutes": 0,
+          "start": "2026-12-07T06:00:00.000+00:00",
+          "type": "special_hours",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            5
+          ],
+          "end": "2026-12-12T05:59:59.000+00:00",
+          "endHour": 14,
+          "endMinutes": 0,
+          "name": "Finals",
+          "notes": null,
+          "startHour": 10,
+          "startMinutes": 0,
+          "start": "2026-12-11T06:00:00.000+00:00",
+          "type": "special_hours",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [],
+          "end": "2026-12-07T05:59:59.000+00:00",
+          "endHour": 23,
+          "endMinutes": 59,
+          "name": "Finals",
+          "notes": null,
+          "startHour": 0,
+          "startMinutes": 0,
+          "start": "2026-12-04T06:00:00.000+00:00",
+          "type": "closed",
+          "alwaysOpen": false,
+          "openLate": false
+        }
+      ]
+    },
+    {
+      "id": "5f04e0800101560bba2e7ee0",
+      "name": "Houston Street Subs - MSC",
+      "slug": "houston-street-subs-msc",
+      "type": "concept",
+      "area": "Central Campus",
+      "listed_for_menus": true,
+      "status_label": "closed",
+      "status_message": "Closed.",
+      "address": "275 Joe Routt Blvd",
+      "city": "College Station",
+      "state": "Texas",
+      "zip": "77843",
+      "lat": null,
+      "lon": null,
+      "cuisines": [
+        "Sandwiches",
+        "Deli"
+      ],
+      "pays_with_dining_dollars": true,
+      "pays_with_meal_swipe": false,
+      "hours": [
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "end": "2026-12-04T05:59:59.000+00:00",
+          "endHour": 14,
+          "endMinutes": 30,
+          "name": null,
+          "notes": null,
+          "startHour": 10,
+          "startMinutes": 0,
+          "start": "2026-08-24T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        }
+      ]
+    },
+    {
+      "id": "64f0f349351d530701884ace",
+      "name": "ILCB Food Truck",
+      "slug": "ilcb-food-truck",
+      "type": "menubuilder",
+      "area": "Central Campus",
+      "listed_for_menus": true,
+      "status_label": "closed",
+      "status_message": "Closed.",
+      "address": "Lamar St",
+      "city": "College Station",
+      "state": "Texas",
+      "zip": "77843",
+      "lat": 30.612417050682364,
+      "lon": -96.34307565518645,
+      "cuisines": [
+        "Rotating food truck"
+      ],
+      "pays_with_dining_dollars": true,
+      "pays_with_meal_swipe": false,
+      "hours": [
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "end": "2025-12-16T06:00:00.000+00:00",
+          "endHour": 15,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 11,
+          "startMinutes": 0,
+          "start": "2025-08-24T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [],
+          "end": "2026-12-07T05:59:59.000+00:00",
+          "endHour": 23,
+          "endMinutes": 59,
+          "name": "Finals",
+          "notes": null,
+          "startHour": 0,
+          "startMinutes": 0,
+          "start": "2026-12-04T06:00:00.000+00:00",
+          "type": "closed",
+          "alwaysOpen": false,
+          "openLate": false
+        }
+      ]
+    },
+    {
+      "id": "5f22e7950101560acf6ccd69",
+      "name": "Market at Lamar St.",
+      "slug": "market-at-lamar-st",
+      "type": "concept",
+      "area": "Central Campus",
+      "listed_for_menus": true,
+      "status_label": "closed",
+      "status_message": "Closed.",
+      "address": "212 Lamar St.",
+      "city": "College Station",
+      "state": "TX",
+      "zip": "77843",
+      "lat": 30.612301445303856,
+      "lon": -96.3440814614296,
+      "cuisines": [
+        "Coffee",
+        "Convenience store"
+      ],
+      "pays_with_dining_dollars": true,
+      "pays_with_meal_swipe": false,
+      "hours": [
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "end": "2026-12-09T05:59:59.000+00:00",
+          "endHour": 18,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 8,
+          "startMinutes": 0,
+          "start": "2026-08-24T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            5
+          ],
+          "end": "2026-12-09T05:59:59.000+00:00",
+          "endHour": 15,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 8,
+          "startMinutes": 0,
+          "start": "2026-08-24T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            3
+          ],
+          "end": "2026-12-10T05:59:59.000+00:00",
+          "endHour": 14,
+          "endMinutes": 30,
+          "name": null,
+          "notes": null,
+          "startHour": 8,
+          "startMinutes": 0,
+          "start": "2026-12-09T06:00:00.000+00:00",
+          "type": "special_hours",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [],
+          "end": "2026-12-07T05:59:59.000+00:00",
+          "endHour": 23,
+          "endMinutes": 59,
+          "name": "Finals",
+          "notes": null,
+          "startHour": 0,
+          "startMinutes": 0,
+          "start": "2026-12-04T06:00:00.000+00:00",
+          "type": "closed",
+          "alwaysOpen": false,
+          "openLate": false
+        }
+      ]
+    },
+    {
+      "id": "630e553ce45d4373b0bdd879",
+      "name": "Moore Family Creamery",
+      "slug": "moore-family-creamery",
+      "type": "menubuilder",
+      "area": "Central Campus",
+      "listed_for_menus": false,
+      "status_label": "open",
+      "status_message": "Open. Closes at 8:00pm.",
+      "address": "Throckmorton Street",
+      "city": "College Station",
+      "state": "Texas",
+      "zip": "77840",
+      "lat": 30.610509608758935,
+      "lon": -96.3373294816147,
+      "cuisines": [
+        "Dessert",
+        "Ice cream"
+      ],
+      "pays_with_dining_dollars": true,
+      "pays_with_meal_swipe": false,
+      "hours": [
+        {
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "end": "2026-12-12T05:59:59.000+00:00",
+          "endHour": 20,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 14,
+          "startMinutes": 0,
+          "start": "2026-08-23T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            5
+          ],
+          "end": "2026-11-28T05:59:59.000+00:00",
+          "endHour": 18,
+          "endMinutes": 30,
+          "name": "Thanksgiving",
+          "notes": null,
+          "startHour": 14,
+          "startMinutes": 30,
+          "start": "2026-11-27T06:00:00.000+00:00",
+          "type": "special_hours",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [],
+          "end": "2026-12-07T05:59:59.000+00:00",
+          "endHour": 23,
+          "endMinutes": 59,
+          "name": "Finals",
+          "notes": null,
+          "startHour": 0,
+          "startMinutes": 0,
+          "start": "2026-12-04T06:00:00.000+00:00",
+          "type": "closed",
+          "alwaysOpen": false,
+          "openLate": false
+        }
+      ]
+    },
+    {
+      "id": "586d0bf1ee596f6e75049513",
+      "name": "Panda Express - MSC",
+      "slug": "panda-express-msc",
+      "type": "concept",
+      "area": "Central Campus",
+      "listed_for_menus": true,
+      "status_label": "open",
+      "status_message": "Open. Closes at 8:00pm.",
+      "address": "275 Joe Routt Blvd.",
+      "city": "College Station",
+      "state": "TX",
+      "zip": "77843",
+      "lat": 30.6122063,
+      "lon": -96.3411304,
+      "cuisines": [
+        "Asian"
+      ],
+      "pays_with_dining_dollars": true,
+      "pays_with_meal_swipe": false,
+      "hours": [
+        {
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "end": "2026-12-12T05:59:59.000+00:00",
+          "endHour": 22,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 11,
+          "startMinutes": 0,
+          "start": "2026-08-20T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            6
+          ],
+          "end": "2026-12-06T05:59:59.000+00:00",
+          "endHour": 20,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 11,
+          "startMinutes": 0,
+          "start": "2026-11-09T06:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            3,
+            4
+          ],
+          "end": "2026-12-11T05:59:59.000+00:00",
+          "endHour": 20,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 11,
+          "startMinutes": 0,
+          "start": "2026-12-09T06:00:00.000+00:00",
+          "type": "special_hours",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            5
+          ],
+          "end": "2026-12-12T05:59:59.000+00:00",
+          "endHour": 15,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 11,
+          "startMinutes": 0,
+          "start": "2026-12-11T06:00:00.000+00:00",
+          "type": "special_hours",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [],
+          "end": "2026-12-07T05:59:59.000+00:00",
+          "endHour": 23,
+          "endMinutes": 59,
+          "name": "Finals",
+          "notes": null,
+          "startHour": 0,
+          "startMinutes": 0,
+          "start": "2026-12-04T06:00:00.000+00:00",
+          "type": "closed",
+          "alwaysOpen": false,
+          "openLate": false
+        }
+      ]
+    },
+    {
+      "id": "5873c5f43191a200e44eba45",
+      "name": "Rev's American Grill - MSC",
+      "slug": "rev-s-american-grill-msc",
+      "type": "concept",
+      "area": "Central Campus",
+      "listed_for_menus": true,
+      "status_label": "open",
+      "status_message": "Open. Closes at 9:00pm.",
+      "address": "275 Joe Routt Blvd.",
+      "city": "College Station",
+      "state": "TX",
+      "zip": "77843",
+      "lat": 30.6122063,
+      "lon": -96.3411304,
+      "cuisines": [],
+      "pays_with_dining_dollars": true,
+      "pays_with_meal_swipe": false,
+      "hours": [
+        {
+          "days": [
+            0
+          ],
+          "end": "2026-12-12T05:59:59.000+00:00",
+          "endHour": 18,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 12,
+          "startMinutes": 0,
+          "start": "2026-08-24T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "end": "2026-12-12T05:59:59.000+00:00",
+          "endHour": 21,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 10,
+          "startMinutes": 0,
+          "start": "2026-08-24T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            5
+          ],
+          "end": "2026-12-12T05:59:59.000+00:00",
+          "endHour": 20,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 10,
+          "startMinutes": 0,
+          "start": "2026-08-24T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            6
+          ],
+          "end": "2026-12-12T05:59:59.000+00:00",
+          "endHour": 16,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 11,
+          "startMinutes": 0,
+          "start": "2026-08-24T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            4
+          ],
+          "end": "2026-12-11T05:59:59.000+00:00",
+          "endHour": 18,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 10,
+          "startMinutes": 0,
+          "start": "2026-12-10T06:00:00.000+00:00",
+          "type": "special_hours",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            5
+          ],
+          "end": "2026-12-12T05:59:59.000+00:00",
+          "endHour": 15,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 10,
+          "startMinutes": 0,
+          "start": "2026-12-11T06:00:00.000+00:00",
+          "type": "special_hours",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [],
+          "end": "2026-12-05T05:59:59.000+00:00",
+          "endHour": 23,
+          "endMinutes": 59,
+          "name": "Finals",
+          "notes": null,
+          "startHour": 0,
+          "startMinutes": 0,
+          "start": "2026-12-04T06:00:00.000+00:00",
+          "type": "closed",
+          "alwaysOpen": false,
+          "openLate": false
+        }
+      ]
+    },
+    {
+      "id": "5873c5f43191a200e44eba44",
+      "name": "Starbucks Coffee - Evans Library",
+      "slug": "starbucks-coffee-evans-library",
+      "type": "concept",
+      "area": "Central Campus",
+      "listed_for_menus": true,
+      "status_label": "closed",
+      "status_message": "Closed.",
+      "address": "400 Spence St.",
+      "city": "College Station",
+      "state": "TX",
+      "zip": "77843",
+      "lat": 30.617244548607335,
+      "lon": -96.33907016745911,
+      "cuisines": [
+        "Coffee & tea"
+      ],
+      "pays_with_dining_dollars": true,
+      "pays_with_meal_swipe": false,
+      "hours": [
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "end": "2026-12-08T05:59:59.000+00:00",
+          "endHour": 22,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 7,
+          "startMinutes": 30,
+          "start": "2026-08-24T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            5
+          ],
+          "end": "2026-12-08T05:59:59.000+00:00",
+          "endHour": 17,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 7,
+          "startMinutes": 30,
+          "start": "2026-08-24T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            2
+          ],
+          "end": "2026-12-09T05:59:59.000+00:00",
+          "endHour": 15,
+          "endMinutes": 30,
+          "name": null,
+          "notes": null,
+          "startHour": 7,
+          "startMinutes": 30,
+          "start": "2026-12-08T06:00:00.000+00:00",
+          "type": "special_hours",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [],
+          "end": "2026-12-07T05:59:59.000+00:00",
+          "endHour": 23,
+          "endMinutes": 59,
+          "name": "Finals",
+          "notes": null,
+          "startHour": 0,
+          "startMinutes": 0,
+          "start": "2026-12-04T06:00:00.000+00:00",
+          "type": "closed",
+          "alwaysOpen": false,
+          "openLate": false
+        }
+      ]
+    },
+    {
+      "id": "5873c5f33191a200e44eba42",
+      "name": "Shake Smart - MSC",
+      "slug": "shake-smart-msc",
+      "type": "concept",
+      "area": "Central Campus",
+      "listed_for_menus": true,
+      "status_label": "closed",
+      "status_message": "Closed.",
+      "address": "275 Joe Routt Blvd.",
+      "city": "College Station",
+      "state": "TX",
+      "zip": "77843",
+      "lat": 30.6122063,
+      "lon": -96.3411304,
+      "cuisines": [
+        "Smoothies",
+        "Protein shakes",
+        "Acai bowls"
+      ],
+      "pays_with_dining_dollars": true,
+      "pays_with_meal_swipe": false,
+      "hours": [
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "end": "2026-12-04T05:59:59.000+00:00",
+          "endHour": 21,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 9,
+          "startMinutes": 0,
+          "start": "2026-08-20T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            0,
+            6
+          ],
+          "end": "2026-12-04T05:59:59.000+00:00",
+          "endHour": 20,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 11,
+          "startMinutes": 0,
+          "start": "2026-08-20T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        }
+      ]
+    },
+    {
+      "id": "5f173025bf31720a562fbde4",
+      "name": "Spin 'N Stone Pizza - MSC",
+      "slug": "spin-n-stone-pizza-msc",
+      "type": "concept",
+      "area": "Central Campus",
+      "listed_for_menus": true,
+      "status_label": "closed",
+      "status_message": "Closed.",
+      "address": "275 Joe Routt Blvd",
+      "city": "College Station",
+      "state": "TX",
+      "zip": "77840",
+      "lat": null,
+      "lon": null,
+      "cuisines": [],
+      "pays_with_dining_dollars": true,
+      "pays_with_meal_swipe": false,
+      "hours": [
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "end": "2026-12-04T05:59:59.000+00:00",
+          "endHour": 14,
+          "endMinutes": 30,
+          "name": null,
+          "notes": null,
+          "startHour": 10,
+          "startMinutes": 0,
+          "start": "2026-08-24T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        }
+      ]
+    },
+    {
+      "id": "5873c5f43191a200e44eba48",
+      "name": "The University Club",
+      "slug": "the-university-club",
+      "type": "webtrition",
+      "area": "Central Campus",
+      "listed_for_menus": false,
+      "status_label": "closed",
+      "status_message": "Closed.",
+      "address": "125 Spence St.",
+      "city": "College Station",
+      "state": "TX",
+      "zip": "77843",
+      "lat": 30.613053972133272,
+      "lon": -96.33991421901857,
+      "cuisines": [
+        "Buffet"
+      ],
+      "pays_with_dining_dollars": true,
+      "pays_with_meal_swipe": false,
+      "hours": [
+        {
+          "days": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "end": "2026-12-04T05:59:59.000+00:00",
+          "endHour": 13,
+          "endMinutes": 30,
+          "name": null,
+          "notes": null,
+          "startHour": 11,
+          "startMinutes": 0,
+          "start": "2026-08-24T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        }
+      ]
+    },
+    {
+      "id": "596f8aecee596f3d85c8afe3",
+      "name": "Whoop Coop",
+      "slug": "whoop-coop",
+      "type": "concept",
+      "area": "Central Campus",
+      "listed_for_menus": true,
+      "status_label": "open",
+      "status_message": "Open. Closes at 8:00pm.",
+      "address": "233 Houston St.",
+      "city": "College Station",
+      "state": "TX",
+      "zip": "77843",
+      "lat": 30.616803603845362,
+      "lon": -96.33811800331875,
+      "cuisines": [
+        "Chicken tenders"
+      ],
+      "pays_with_dining_dollars": true,
+      "pays_with_meal_swipe": false,
+      "hours": [
+        {
+          "days": [
+            0
+          ],
+          "end": "2026-12-12T05:59:59.000+00:00",
+          "endHour": 21,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 14,
+          "startMinutes": 0,
+          "start": "2026-08-23T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "end": "2026-12-12T05:59:59.000+00:00",
+          "endHour": 20,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 11,
+          "startMinutes": 0,
+          "start": "2026-08-23T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            5
+          ],
+          "end": "2026-12-12T05:59:59.000+00:00",
+          "endHour": 15,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 11,
+          "startMinutes": 0,
+          "start": "2026-12-11T06:00:00.000+00:00",
+          "type": "special_hours",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [],
+          "end": "2026-12-06T05:59:59.000+00:00",
+          "endHour": 23,
+          "endMinutes": 59,
+          "name": "Finals",
+          "notes": null,
+          "startHour": 0,
+          "startMinutes": 0,
+          "start": "2026-12-04T06:00:00.000+00:00",
+          "type": "closed",
+          "alwaysOpen": false,
+          "openLate": false
+        }
+      ]
+    },
+    {
+      "id": "5f467b29a38afc0df02c9b2a",
+      "name": "Aggie Express - Commons",
+      "slug": "aggie-express-commons",
+      "type": "webtrition",
+      "area": "South Campus",
+      "listed_for_menus": false,
+      "status_label": "open",
+      "status_message": "Open. Closes at 8:00pm.",
+      "address": "676 Lubbock St,",
+      "city": "college station",
+      "state": "texas",
+      "zip": "77843",
+      "lat": 30.615206039794952,
+      "lon": -96.33585525461392,
+      "cuisines": [
+        "Convenience store"
+      ],
+      "pays_with_dining_dollars": true,
+      "pays_with_meal_swipe": false,
+      "hours": [
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "end": "2026-12-12T05:59:59.000+00:00",
+          "endHour": 0,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 7,
+          "startMinutes": 0,
+          "start": "2026-08-24T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": true
+        },
+        {
+          "days": [
+            0
+          ],
+          "end": "2026-12-12T05:59:59.000+00:00",
+          "endHour": 22,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 9,
+          "startMinutes": 0,
+          "start": "2026-08-24T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            5
+          ],
+          "end": "2026-12-12T05:59:59.000+00:00",
+          "endHour": 23,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 7,
+          "startMinutes": 0,
+          "start": "2026-08-24T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            6
+          ],
+          "end": "2026-12-12T05:59:59.000+00:00",
+          "endHour": 23,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 9,
+          "startMinutes": 0,
+          "start": "2026-08-24T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            2
+          ],
+          "end": "2026-12-09T05:59:59.000+00:00",
+          "endHour": 22,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 7,
+          "startMinutes": 0,
+          "start": "2026-12-08T06:00:00.000+00:00",
+          "type": "special_hours",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            3
+          ],
+          "end": "2026-12-10T05:59:59.000+00:00",
+          "endHour": 20,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 7,
+          "startMinutes": 0,
+          "start": "2026-12-09T06:00:00.000+00:00",
+          "type": "special_hours",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            4
+          ],
+          "end": "2026-12-11T05:59:59.000+00:00",
+          "endHour": 20,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 9,
+          "startMinutes": 0,
+          "start": "2026-12-10T06:00:00.000+00:00",
+          "type": "special_hours",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            5
+          ],
+          "end": "2026-12-12T05:59:59.000+00:00",
+          "endHour": 18,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 9,
+          "startMinutes": 0,
+          "start": "2026-12-11T06:00:00.000+00:00",
+          "type": "special_hours",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            5
+          ],
+          "end": "2026-12-05T05:59:59.000+00:00",
+          "endHour": 18,
+          "endMinutes": 0,
+          "name": "Finals",
+          "notes": null,
+          "startHour": 8,
+          "startMinutes": 0,
+          "start": "2026-12-04T06:00:00.000+00:00",
+          "type": "special_hours",
+          "alwaysOpen": false,
+          "openLate": false
+        }
+      ]
+    },
+    {
+      "id": "5873c5f43191a200e44eba4b",
+      "name": "Starbucks Coffee - The Quad",
+      "slug": "starbucks-coffee-the-quad",
+      "type": "concept",
+      "area": "South Campus",
+      "listed_for_menus": true,
+      "status_label": "closed",
+      "status_message": "Closed.",
+      "address": "622 Military Mall",
+      "city": "College Station",
+      "state": "TX",
+      "zip": "77843",
+      "lat": 30.61357104762382,
+      "lon": -96.33747887323301,
+      "cuisines": [
+        "Coffee & tea",
+        "Breakfast"
+      ],
+      "pays_with_dining_dollars": true,
+      "pays_with_meal_swipe": false,
+      "hours": [
+        {
+          "days": [
+            0
+          ],
+          "end": "2026-12-08T05:59:59.000+00:00",
+          "endHour": 16,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 10,
+          "startMinutes": 0,
+          "start": "2026-08-23T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "end": "2026-12-08T05:59:59.000+00:00",
+          "endHour": 20,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 7,
+          "startMinutes": 0,
+          "start": "2026-08-23T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            5
+          ],
+          "end": "2026-12-08T05:59:59.000+00:00",
+          "endHour": 18,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 7,
+          "startMinutes": 0,
+          "start": "2026-08-23T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            6
+          ],
+          "end": "2026-12-08T05:59:59.000+00:00",
+          "endHour": 12,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 8,
+          "startMinutes": 0,
+          "start": "2026-08-23T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            2
+          ],
+          "end": "2026-12-09T05:59:59.000+00:00",
+          "endHour": 16,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 7,
+          "startMinutes": 0,
+          "start": "2026-12-08T06:00:00.000+00:00",
+          "type": "special_hours",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [],
+          "end": "2026-12-06T05:59:59.000+00:00",
+          "endHour": 23,
+          "endMinutes": 59,
+          "name": "Finals",
+          "notes": null,
+          "startHour": 0,
+          "startMinutes": 0,
+          "start": "2026-12-04T06:00:00.000+00:00",
+          "type": "closed",
+          "alwaysOpen": false,
+          "openLate": false
+        }
+      ]
+    },
+    {
+      "id": "5a81e92c74cebf0aba555f09",
+      "name": "Houston Street Subs - Southside",
+      "slug": "houston-street-subs-southside",
+      "type": "concept",
+      "area": "South Campus",
+      "listed_for_menus": true,
+      "status_label": "open",
+      "status_message": "Open. Closes at 7:00pm.",
+      "address": "676 Lubbock St.",
+      "city": "College Station",
+      "state": "TX",
+      "zip": "77843",
+      "lat": 30.61501645104702,
+      "lon": -96.33589810594333,
+      "cuisines": [
+        "Deli",
+        "Sandwich"
+      ],
+      "pays_with_dining_dollars": true,
+      "pays_with_meal_swipe": false,
+      "hours": [
+        {
+          "days": [
+            0
+          ],
+          "end": "2026-12-09T05:59:59.000+00:00",
+          "endHour": 20,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 14,
+          "startMinutes": 0,
+          "start": "2026-08-23T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "end": "2026-12-09T05:59:59.000+00:00",
+          "endHour": 20,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 10,
+          "startMinutes": 0,
+          "start": "2026-08-23T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            6
+          ],
+          "end": "2026-12-09T05:59:59.000+00:00",
+          "endHour": 20,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 12,
+          "startMinutes": 0,
+          "start": "2026-08-23T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            3,
+            4
+          ],
+          "end": "2026-12-11T05:59:59.000+00:00",
+          "endHour": 19,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 10,
+          "startMinutes": 0,
+          "start": "2026-12-09T06:00:00.000+00:00",
+          "type": "special_hours",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [],
+          "end": "2026-12-06T05:59:59.000+00:00",
+          "endHour": 23,
+          "endMinutes": 59,
+          "name": "Finals",
+          "notes": null,
+          "startHour": 0,
+          "startMinutes": 0,
+          "start": "2026-12-04T06:00:00.000+00:00",
+          "type": "closed",
+          "alwaysOpen": false,
+          "openLate": false
+        }
+      ]
+    },
+    {
+      "id": "586e7f6fee596f402be1f66f",
+      "name": "Azimuth Cafe - Langford",
+      "slug": "azimuth-cafe-langford",
+      "type": "concept",
+      "area": "East Campus",
+      "listed_for_menus": true,
+      "status_label": "closed",
+      "status_message": "Closed.",
+      "address": "798 Ross St.",
+      "city": "College Station",
+      "state": "TX",
+      "zip": "77843",
+      "lat": 30.619008682797052,
+      "lon": -96.3375613036007,
+      "cuisines": [],
+      "pays_with_dining_dollars": true,
+      "pays_with_meal_swipe": false,
+      "hours": [
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "end": "2026-12-09T05:59:59.000+00:00",
+          "endHour": 15,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 7,
+          "startMinutes": 30,
+          "start": "2026-08-24T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [],
+          "end": "2026-12-07T05:59:59.000+00:00",
+          "endHour": 23,
+          "endMinutes": 59,
+          "name": "Finals",
+          "notes": null,
+          "startHour": 0,
+          "startMinutes": 0,
+          "start": "2026-12-04T06:00:00.000+00:00",
+          "type": "closed",
+          "alwaysOpen": false,
+          "openLate": false
+        }
+      ]
+    },
+    {
+      "id": "64f0f0f6351d53072c5f9396",
+      "name": "Food Truck Row",
+      "slug": "food-truck-row",
+      "type": "menubuilder",
+      "area": "East Campus",
+      "listed_for_menus": false,
+      "status_label": "closed",
+      "status_message": "Closed.",
+      "address": "Spence St",
+      "city": "College Station",
+      "state": "",
+      "zip": "77843",
+      "lat": 30.620555592170106,
+      "lon": -96.34031567713775,
+      "cuisines": [
+        "Rotating food trucks"
+      ],
+      "pays_with_dining_dollars": true,
+      "pays_with_meal_swipe": false,
+      "hours": [
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "end": "2026-12-04T05:59:59.000+00:00",
+          "endHour": 14,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 10,
+          "startMinutes": 30,
+          "start": "2026-08-24T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "end": "2026-12-04T05:59:59.000+00:00",
+          "endHour": 19,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 17,
+          "startMinutes": 0,
+          "start": "2026-08-24T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        }
+      ]
+    },
+    {
+      "id": "5ff345be5e42ad12fd7ec506",
+      "name": "Houston Street Subs - Polo Garage",
+      "slug": "houston-street-subs-polo-garage",
+      "type": "concept",
+      "area": "East Campus",
+      "listed_for_menus": true,
+      "status_label": "closed",
+      "status_message": "Closed.",
+      "address": "300 Polo Dr",
+      "city": "COLLEGE STATION",
+      "state": "TX",
+      "zip": "77843",
+      "lat": 30.622540712255752,
+      "lon": -96.33797872130967,
+      "cuisines": [],
+      "pays_with_dining_dollars": true,
+      "pays_with_meal_swipe": false,
+      "hours": [
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "end": "2026-12-09T05:59:59.000+00:00",
+          "endHour": 15,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 8,
+          "startMinutes": 0,
+          "start": "2026-08-24T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [],
+          "end": "2026-12-07T05:59:59.000+00:00",
+          "endHour": 23,
+          "endMinutes": 59,
+          "name": "Finals",
+          "notes": null,
+          "startHour": 0,
+          "startMinutes": 0,
+          "start": "2026-12-04T06:00:00.000+00:00",
+          "type": "closed",
+          "alwaysOpen": false,
+          "openLate": false
+        }
+      ]
+    },
+    {
+      "id": "5fc665f231d1ee1d1f7db796",
+      "name": "Market at Polo Garage",
+      "slug": "market-at-polo-garage",
+      "type": "webtrition",
+      "area": "East Campus",
+      "listed_for_menus": false,
+      "status_label": "closed",
+      "status_message": "Closed.",
+      "address": "Polo Road Garage",
+      "city": "College Station",
+      "state": "TX",
+      "zip": "77843",
+      "lat": 30.62328306958482,
+      "lon": -96.33777837315522,
+      "cuisines": [],
+      "pays_with_dining_dollars": true,
+      "pays_with_meal_swipe": false,
+      "hours": [
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "end": "2026-12-09T05:59:59.000+00:00",
+          "endHour": 20,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 8,
+          "startMinutes": 0,
+          "start": "2026-08-24T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [],
+          "end": "2026-12-07T05:59:59.000+00:00",
+          "endHour": 23,
+          "endMinutes": 59,
+          "name": "Finals",
+          "notes": null,
+          "startHour": 0,
+          "startMinutes": 0,
+          "start": "2026-12-04T06:00:00.000+00:00",
+          "type": "closed",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            5
+          ],
+          "end": "2026-12-05T05:59:59.000+00:00",
+          "endHour": 18,
+          "endMinutes": 0,
+          "name": "Finals",
+          "notes": null,
+          "startHour": 8,
+          "startMinutes": 0,
+          "start": "2026-12-04T06:00:00.000+00:00",
+          "type": "special_hours",
+          "alwaysOpen": false,
+          "openLate": false
+        }
+      ]
+    },
+    {
+      "id": "5ff34e653a585b113c081c17",
+      "name": "Panda Express - Polo Garage",
+      "slug": "panda-express-polo-garage",
+      "type": "concept",
+      "area": "East Campus",
+      "listed_for_menus": true,
+      "status_label": "open",
+      "status_message": "Open. Closes at 9:00pm.",
+      "address": "300 Polo Dr",
+      "city": "COLLEGE STATION",
+      "state": "TX",
+      "zip": "77843",
+      "lat": 30.622351443549153,
+      "lon": -96.33780705993271,
+      "cuisines": [],
+      "pays_with_dining_dollars": true,
+      "pays_with_meal_swipe": false,
+      "hours": [
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "end": "2026-12-12T05:59:59.000+00:00",
+          "endHour": 21,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 10,
+          "startMinutes": 0,
+          "start": "2026-08-24T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            5
+          ],
+          "end": "2026-12-12T05:59:59.000+00:00",
+          "endHour": 15,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 10,
+          "startMinutes": 0,
+          "start": "2026-12-11T06:00:00.000+00:00",
+          "type": "special_hours",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [],
+          "end": "2026-12-07T05:59:59.000+00:00",
+          "endHour": 23,
+          "endMinutes": 59,
+          "name": "Finals",
+          "notes": null,
+          "startHour": 0,
+          "startMinutes": 0,
+          "start": "2026-12-04T06:00:00.000+00:00",
+          "type": "closed",
+          "alwaysOpen": false,
+          "openLate": false
+        }
+      ]
+    },
+    {
+      "id": "5ff34f9a3a585b1145e16abd",
+      "name": "Salata",
+      "slug": "salata",
+      "type": "concept",
+      "area": "East Campus",
+      "listed_for_menus": true,
+      "status_label": "closed",
+      "status_message": "Closed.",
+      "address": "300 Polo Rd",
+      "city": "College Station",
+      "state": "texas",
+      "zip": "77840",
+      "lat": 30.62318151159157,
+      "lon": -96.3375959829422,
+      "cuisines": [],
+      "pays_with_dining_dollars": true,
+      "pays_with_meal_swipe": false,
+      "hours": [
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "end": "2026-12-09T05:59:59.000+00:00",
+          "endHour": 20,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 11,
+          "startMinutes": 0,
+          "start": "2026-08-24T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [],
+          "end": "2026-12-07T05:59:59.000+00:00",
+          "endHour": 23,
+          "endMinutes": 59,
+          "name": "Finals",
+          "notes": null,
+          "startHour": 0,
+          "startMinutes": 0,
+          "start": "2026-12-04T06:00:00.000+00:00",
+          "type": "closed",
+          "alwaysOpen": false,
+          "openLate": false
+        }
+      ]
+    },
+    {
+      "id": "5fce607131d1ee1d1f856db1",
+      "name": "Shake Smart - Polo Garage",
+      "slug": "shake-smart-polo-garage",
+      "type": "concept",
+      "area": "East Campus",
+      "listed_for_menus": true,
+      "status_label": "closed",
+      "status_message": "Closed.",
+      "address": "300 Polo Dr",
+      "city": "College Station",
+      "state": "Texas",
+      "zip": "77840",
+      "lat": 30.62271613170209,
+      "lon": -96.33819061582184,
+      "cuisines": [
+        "Acai bowls",
+        "Protein shakes",
+        "Smoothies"
+      ],
+      "pays_with_dining_dollars": true,
+      "pays_with_meal_swipe": false,
+      "hours": [
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "end": "2026-12-09T05:59:59.000+00:00",
+          "endHour": 21,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 8,
+          "startMinutes": 0,
+          "start": "2026-08-24T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [],
+          "end": "2026-12-07T05:59:59.000+00:00",
+          "endHour": 23,
+          "endMinutes": 59,
+          "name": "Finals",
+          "notes": null,
+          "startHour": 0,
+          "startMinutes": 0,
+          "start": "2026-12-04T06:00:00.000+00:00",
+          "type": "closed",
+          "alwaysOpen": false,
+          "openLate": false
+        }
+      ]
+    },
+    {
+      "id": "5b520de41178e90996681ef0",
+      "name": "Starbucks Coffee - Zachry",
+      "slug": "starbucks-coffee-zachry",
+      "type": "concept",
+      "area": "East Campus",
+      "listed_for_menus": true,
+      "status_label": "closed",
+      "status_message": "Closed.",
+      "address": "125 Spence St.",
+      "city": "College Station",
+      "state": "TX",
+      "zip": "77843",
+      "lat": 30.62095612759077,
+      "lon": -96.34056417794034,
+      "cuisines": [],
+      "pays_with_dining_dollars": true,
+      "pays_with_meal_swipe": false,
+      "hours": [
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "end": "2026-12-10T05:59:59.000+00:00",
+          "endHour": 19,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 7,
+          "startMinutes": 30,
+          "start": "2026-08-24T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            5
+          ],
+          "end": "2026-12-10T05:59:59.000+00:00",
+          "endHour": 17,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 7,
+          "startMinutes": 30,
+          "start": "2026-08-24T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            3
+          ],
+          "end": "2026-12-10T05:59:59.000+00:00",
+          "endHour": 14,
+          "endMinutes": 30,
+          "name": null,
+          "notes": null,
+          "startHour": 7,
+          "startMinutes": 30,
+          "start": "2026-12-09T06:00:00.000+00:00",
+          "type": "special_hours",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [],
+          "end": "2026-12-07T05:59:59.000+00:00",
+          "endHour": 23,
+          "endMinutes": 59,
+          "name": "Finals",
+          "notes": null,
+          "startHour": 0,
+          "startMinutes": 0,
+          "start": "2026-12-04T06:00:00.000+00:00",
+          "type": "closed",
+          "alwaysOpen": false,
+          "openLate": false
+        }
+      ]
+    },
+    {
+      "id": "677c318cc625af0726676202",
+      "name": "Reynolds and Reynolds Cafe",
+      "slug": "reynolds-and-reynolds-cafe",
+      "type": "concept",
+      "area": "West Campus",
+      "listed_for_menus": true,
+      "status_label": "closed",
+      "status_message": "Closed.",
+      "address": "256 Olsen Boulevard",
+      "city": "College Station",
+      "state": "Texas",
+      "zip": "77843",
+      "lat": 30.61133239209848,
+      "lon": -96.34974758902435,
+      "cuisines": [],
+      "pays_with_dining_dollars": true,
+      "pays_with_meal_swipe": false,
+      "hours": [
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "end": "2026-12-09T05:59:59.000+00:00",
+          "endHour": 15,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 7,
+          "startMinutes": 30,
+          "start": "2026-08-24T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [],
+          "end": "2026-12-07T05:59:59.000+00:00",
+          "endHour": 23,
+          "endMinutes": 59,
+          "name": "Finals",
+          "notes": null,
+          "startHour": 0,
+          "startMinutes": 0,
+          "start": "2026-12-04T06:00:00.000+00:00",
+          "type": "closed",
+          "alwaysOpen": false,
+          "openLate": false
+        }
+      ]
+    },
+    {
+      "id": "586d0bf1ee596f6e75049511",
+      "name": "Chick-fil-A - West Campus Food Hall",
+      "slug": "chick-fil-a-west-campus-food-hall",
+      "type": "concept",
+      "area": "West Campus",
+      "listed_for_menus": true,
+      "status_label": "open",
+      "status_message": "Open, but closes in 15 minutes.",
+      "address": "336  Olsen Blvd",
+      "city": "College Station",
+      "state": "TX",
+      "zip": "77843",
+      "lat": 30.61020392212249,
+      "lon": -96.3486354173355,
+      "cuisines": [
+        "Chicken"
+      ],
+      "pays_with_dining_dollars": true,
+      "pays_with_meal_swipe": false,
+      "hours": [
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "end": "2026-12-08T05:59:59.000+00:00",
+          "endHour": 18,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 10,
+          "startMinutes": 0,
+          "start": "2026-08-24T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            5
+          ],
+          "end": "2026-12-08T05:59:59.000+00:00",
+          "endHour": 15,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 10,
+          "startMinutes": 0,
+          "start": "2026-08-24T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            2,
+            3,
+            4
+          ],
+          "end": "2026-12-11T05:59:59.000+00:00",
+          "endHour": 16,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 10,
+          "startMinutes": 0,
+          "start": "2026-12-08T06:00:00.000+00:00",
+          "type": "special_hours",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [],
+          "end": "2026-12-07T05:59:59.000+00:00",
+          "endHour": 23,
+          "endMinutes": 59,
+          "name": "Finals",
+          "notes": null,
+          "startHour": 0,
+          "startMinutes": 0,
+          "start": "2026-12-04T06:00:00.000+00:00",
+          "type": "closed",
+          "alwaysOpen": false,
+          "openLate": false
+        }
+      ]
+    },
+    {
+      "id": "61df33dbb63f1e11e3db4c97",
+      "name": "Copperhead Jack's - West Campus Food Hall",
+      "slug": "copperhead-jack-s-west-campus-food-hall",
+      "type": "concept",
+      "area": "West Campus",
+      "listed_for_menus": true,
+      "status_label": "closed",
+      "status_message": "Closed.",
+      "address": "336 Olsen Blvd",
+      "city": "COLLEGE STATION",
+      "state": "TX",
+      "zip": "77843",
+      "lat": 30.610165000472044,
+      "lon": -96.34852856397629,
+      "cuisines": [
+        "Southwestern",
+        "Burritos",
+        "Bowls",
+        "Tacos"
+      ],
+      "pays_with_dining_dollars": true,
+      "pays_with_meal_swipe": false,
+      "hours": [
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "end": "2026-12-09T05:59:59.000+00:00",
+          "endHour": 15,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 8,
+          "startMinutes": 0,
+          "start": "2026-08-24T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            5
+          ],
+          "end": "2026-12-09T05:59:59.000+00:00",
+          "endHour": 15,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 10,
+          "startMinutes": 30,
+          "start": "2026-08-24T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [],
+          "end": "2026-12-07T05:59:59.000+00:00",
+          "endHour": 23,
+          "endMinutes": 59,
+          "name": "Finals",
+          "notes": null,
+          "startHour": 0,
+          "startMinutes": 0,
+          "start": "2026-12-04T06:00:00.000+00:00",
+          "type": "closed",
+          "alwaysOpen": false,
+          "openLate": false
+        }
+      ]
+    },
+    {
+      "id": "5ced5f23c4b7ff0a6ecbb66e",
+      "name": "Creekside Market",
+      "slug": "creekside-market",
+      "type": "webtrition",
+      "area": "West Campus",
+      "listed_for_menus": false,
+      "status_label": "open",
+      "status_message": "Open. Closes at 8:00pm.",
+      "address": "667 West Campus Blvd.",
+      "city": "College Station",
+      "state": "Texas",
+      "zip": "77843",
+      "lat": 30.60776619970698,
+      "lon": -96.35378539496764,
+      "cuisines": [
+        "Convenience store",
+        "Groceries"
+      ],
+      "pays_with_dining_dollars": true,
+      "pays_with_meal_swipe": false,
+      "hours": [
+        {
+          "days": [
+            0,
+            6
+          ],
+          "end": "2026-12-09T05:59:59.000+00:00",
+          "endHour": 22,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 10,
+          "startMinutes": 0,
+          "start": "2026-08-22T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "end": "2026-12-09T05:59:59.000+00:00",
+          "endHour": 22,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 7,
+          "startMinutes": 0,
+          "start": "2026-08-22T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            3,
+            4
+          ],
+          "end": "2026-12-11T05:59:59.000+00:00",
+          "endHour": 20,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 7,
+          "startMinutes": 0,
+          "start": "2026-12-09T06:00:00.000+00:00",
+          "type": "special_hours",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            5
+          ],
+          "end": "2026-12-12T05:59:59.000+00:00",
+          "endHour": 16,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 7,
+          "startMinutes": 0,
+          "start": "2026-12-11T06:00:00.000+00:00",
+          "type": "special_hours",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            5
+          ],
+          "end": "2026-12-05T05:59:59.000+00:00",
+          "endHour": 18,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 10,
+          "startMinutes": 0,
+          "start": "2026-12-04T06:00:00.000+00:00",
+          "type": "special_hours",
+          "alwaysOpen": false,
+          "openLate": false
+        }
+      ]
+    },
+    {
+      "id": "5b7599981178e90b7162b5e5",
+      "name": "The Kitchen - Creekside Market",
+      "slug": "the-kitchen-creekside-market",
+      "type": "concept",
+      "area": "West Campus",
+      "listed_for_menus": false,
+      "status_label": "closed",
+      "status_message": "Closed. Opens at 5:00pm.",
+      "address": "667 West Campus Blvd.",
+      "city": "College Station",
+      "state": "TX",
+      "zip": "77843",
+      "lat": 30.607770816716766,
+      "lon": -96.35377466613159,
+      "cuisines": [],
+      "pays_with_dining_dollars": true,
+      "pays_with_meal_swipe": false,
+      "hours": [
+        {
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "end": "2026-12-11T05:59:59.000+00:00",
+          "endHour": 20,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 17,
+          "startMinutes": 0,
+          "start": "2026-08-23T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        }
+      ]
+    },
+    {
+      "id": "69763b88841457a6d573612d",
+      "name": "Spin n' Stone Pizza - Creekside Market",
+      "slug": "spin-n-stone-pizza-creekside-market",
+      "type": "menubuilder",
+      "area": "West Campus",
+      "listed_for_menus": true,
+      "status_label": "open",
+      "status_message": "Open. Closes at 8:00pm.",
+      "address": "667 West Campus Blvd.",
+      "city": "College Station",
+      "state": "TX",
+      "zip": "77843",
+      "lat": 30.6075634,
+      "lon": -96.35387399999999,
+      "cuisines": [],
+      "pays_with_dining_dollars": false,
+      "pays_with_meal_swipe": false,
+      "hours": [
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "end": "2026-12-12T05:59:59.000+00:00",
+          "endHour": 22,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 11,
+          "startMinutes": 0,
+          "start": "2026-08-23T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            0
+          ],
+          "end": "2026-12-12T05:59:59.000+00:00",
+          "endHour": 22,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 12,
+          "startMinutes": 0,
+          "start": "2026-08-23T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            5
+          ],
+          "end": "2026-12-12T05:59:59.000+00:00",
+          "endHour": 16,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 11,
+          "startMinutes": 0,
+          "start": "2026-12-11T06:00:00.000+00:00",
+          "type": "special_hours",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [],
+          "end": "2026-12-06T05:59:59.000+00:00",
+          "endHour": 23,
+          "endMinutes": 59,
+          "name": "Finals",
+          "notes": null,
+          "startHour": 0,
+          "startMinutes": 0,
+          "start": "2026-12-04T06:00:00.000+00:00",
+          "type": "closed",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            3,
+            4
+          ],
+          "end": "2026-12-11T05:59:59.000+00:00",
+          "endHour": 20,
+          "endMinutes": 0,
+          "name": "Finals",
+          "notes": null,
+          "startHour": 11,
+          "startMinutes": 0,
+          "start": "2026-12-09T06:00:00.000+00:00",
+          "type": "special_hours",
+          "alwaysOpen": false,
+          "openLate": false
+        }
+      ]
+    },
+    {
+      "id": "5b6b164e1178e90a72c2890e",
+      "name": "Spin 'n Stone Pasta - Creekside Market",
+      "slug": "spin-n-stone-pasta-creekside-market",
+      "type": "webtrition",
+      "area": "West Campus",
+      "listed_for_menus": false,
+      "status_label": "open",
+      "status_message": "Open. Closes at 8:00pm.",
+      "address": "667 West Campus Blvd.",
+      "city": "College Station",
+      "state": "TX",
+      "zip": "77843",
+      "lat": 30.6077892847536,
+      "lon": -96.35377466613159,
+      "cuisines": [
+        "Pasta"
+      ],
+      "pays_with_dining_dollars": true,
+      "pays_with_meal_swipe": false,
+      "hours": [
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "end": "2026-12-12T05:59:59.000+00:00",
+          "endHour": 22,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 11,
+          "startMinutes": 0,
+          "start": "2026-08-24T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            5
+          ],
+          "end": "2026-12-12T05:59:59.000+00:00",
+          "endHour": 16,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 11,
+          "startMinutes": 0,
+          "start": "2026-12-11T06:00:00.000+00:00",
+          "type": "special_hours",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [],
+          "end": "2026-12-07T05:59:59.000+00:00",
+          "endHour": 23,
+          "endMinutes": 59,
+          "name": "Finals",
+          "notes": null,
+          "startHour": 0,
+          "startMinutes": 0,
+          "start": "2026-12-04T06:00:00.000+00:00",
+          "type": "closed",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            3,
+            4
+          ],
+          "end": "2026-12-11T05:59:59.000+00:00",
+          "endHour": 20,
+          "endMinutes": 0,
+          "name": "Finals",
+          "notes": null,
+          "startHour": 11,
+          "startMinutes": 0,
+          "start": "2026-12-09T06:00:00.000+00:00",
+          "type": "special_hours",
+          "alwaysOpen": false,
+          "openLate": false
+        }
+      ]
+    },
+    {
+      "id": "62fd0c1fc625af082f64291e",
+      "name": "Houston Street Deli - RELLIS",
+      "slug": "houston-street-deli-rellis",
+      "type": "concept",
+      "area": "West Campus",
+      "listed_for_menus": true,
+      "status_label": "closed",
+      "status_message": "Closed.",
+      "address": "1425 Bryan Rd",
+      "city": "Bryan",
+      "state": "texas",
+      "zip": "77807",
+      "lat": 30.641282490718428,
+      "lon": -96.46684917483407,
+      "cuisines": [
+        "Breakfast",
+        "Coffee",
+        "Deli"
+      ],
+      "pays_with_dining_dollars": true,
+      "pays_with_meal_swipe": false,
+      "hours": [
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "end": "2026-12-10T05:59:59.000+00:00",
+          "endHour": 15,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 7,
+          "startMinutes": 30,
+          "start": "2026-08-24T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            5
+          ],
+          "end": "2026-12-10T05:59:59.000+00:00",
+          "endHour": 13,
+          "endMinutes": 30,
+          "name": null,
+          "notes": null,
+          "startHour": 7,
+          "startMinutes": 30,
+          "start": "2026-08-24T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [],
+          "end": "2026-12-07T05:59:59.000+00:00",
+          "endHour": 23,
+          "endMinutes": 59,
+          "name": "Finals",
+          "notes": null,
+          "startHour": 0,
+          "startMinutes": 0,
+          "start": "2026-12-04T06:00:00.000+00:00",
+          "type": "closed",
+          "alwaysOpen": false,
+          "openLate": false
+        }
+      ]
+    },
+    {
+      "id": "5b575bfff3eeb6098ed319eb",
+      "name": "Wild Blue Sushi - Creekside Market",
+      "slug": "wild-blue-sushi-creekside-market",
+      "type": "webtrition",
+      "area": "West Campus",
+      "listed_for_menus": false,
+      "status_label": "closed",
+      "status_message": "Closed.",
+      "address": "667 West Campus Blvd.",
+      "city": "College Station",
+      "state": "TX",
+      "zip": "77843",
+      "lat": 30.607793901762243,
+      "lon": -96.35378539496764,
+      "cuisines": [
+        "Deli",
+        "Sandwiches"
+      ],
+      "pays_with_dining_dollars": true,
+      "pays_with_meal_swipe": false,
+      "hours": [
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "end": "2026-12-04T05:59:59.000+00:00",
+          "endHour": 14,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 11,
+          "startMinutes": 0,
+          "start": "2026-08-24T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        }
+      ]
+    },
+    {
+      "id": "5a296153f56b7af7401398be",
+      "name": "Houston Street Subs - West Campus Food Hall",
+      "slug": "houston-street-subs-west-campus-food-hall",
+      "type": "concept",
+      "area": "West Campus",
+      "listed_for_menus": true,
+      "status_label": "closed",
+      "status_message": "Closed.",
+      "address": "336 Olsen Blvd.",
+      "city": "College Station",
+      "state": "TX",
+      "zip": "77843",
+      "lat": 30.610172472604752,
+      "lon": -96.34859725728609,
+      "cuisines": [],
+      "pays_with_dining_dollars": true,
+      "pays_with_meal_swipe": false,
+      "hours": [
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "end": "2026-12-04T05:59:59.000+00:00",
+          "endHour": 14,
+          "endMinutes": 30,
+          "name": null,
+          "notes": null,
+          "startHour": 10,
+          "startMinutes": 0,
+          "start": "2026-08-24T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        }
+      ]
+    },
+    {
+      "id": "62f15a42e45d4305e503cc0a",
+      "name": "Market - Ag Cafe",
+      "slug": "market-ag-cafe",
+      "type": "menubuilder",
+      "area": "West Campus",
+      "listed_for_menus": false,
+      "status_label": "closed",
+      "status_message": "Closed.",
+      "address": "300 Olsen Blvd.",
+      "city": "College Station",
+      "state": "TX",
+      "zip": "77843",
+      "lat": 30.6108468,
+      "lon": -96.3490257,
+      "cuisines": [
+        "Convenience store"
+      ],
+      "pays_with_dining_dollars": true,
+      "pays_with_meal_swipe": false,
+      "hours": [
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "end": "2026-12-08T05:59:59.000+00:00",
+          "endHour": 19,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 7,
+          "startMinutes": 30,
+          "start": "2026-08-24T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            5
+          ],
+          "end": "2026-12-08T05:59:59.000+00:00",
+          "endHour": 17,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 7,
+          "startMinutes": 30,
+          "start": "2026-08-24T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            2
+          ],
+          "end": "2026-12-09T05:59:59.000+00:00",
+          "endHour": 15,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 7,
+          "startMinutes": 30,
+          "start": "2026-12-08T06:00:00.000+00:00",
+          "type": "special_hours",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [],
+          "end": "2026-12-07T05:59:59.000+00:00",
+          "endHour": 23,
+          "endMinutes": 59,
+          "name": "Finals",
+          "notes": null,
+          "startHour": 0,
+          "startMinutes": 0,
+          "start": "2026-12-04T06:00:00.000+00:00",
+          "type": "closed",
+          "alwaysOpen": false,
+          "openLate": false
+        }
+      ]
+    },
+    {
+      "id": "62fa97e0e45d4306af0dbbc7",
+      "name": "Shake Smart - West Campus Food Hall",
+      "slug": "shake-smart-west-campus-food-hall",
+      "type": "concept",
+      "area": "West Campus",
+      "listed_for_menus": false,
+      "status_label": "open",
+      "status_message": "Open. Closes at 5:00pm.",
+      "address": "300 Olsen Blvd.",
+      "city": "College Station",
+      "state": "TX",
+      "zip": "77843",
+      "lat": 30.61019120323365,
+      "lon": -96.34866091957396,
+      "cuisines": [
+        "Protein shakes",
+        "Acai bowls",
+        "Smoothies"
+      ],
+      "pays_with_dining_dollars": true,
+      "pays_with_meal_swipe": false,
+      "hours": [
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "end": "2026-12-11T05:59:59.000+00:00",
+          "endHour": 17,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 8,
+          "startMinutes": 0,
+          "start": "2026-08-24T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            5
+          ],
+          "end": "2026-12-11T05:59:59.000+00:00",
+          "endHour": 15,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 8,
+          "startMinutes": 0,
+          "start": "2026-08-24T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [],
+          "end": "2026-12-07T05:59:59.000+00:00",
+          "endHour": 23,
+          "endMinutes": 59,
+          "name": "Finals",
+          "notes": null,
+          "startHour": 0,
+          "startMinutes": 0,
+          "start": "2026-12-04T06:00:00.000+00:00",
+          "type": "closed",
+          "alwaysOpen": false,
+          "openLate": false
+        }
+      ]
+    },
+    {
+      "id": "62f15945e45d4305a40536ee",
+      "name": "Starbucks - Ag Cafe",
+      "slug": "starbucks-ag-cafe",
+      "type": "menubuilder",
+      "area": "West Campus",
+      "listed_for_menus": false,
+      "status_label": "closed",
+      "status_message": "Closed.",
+      "address": "300 Olsen BLVD",
+      "city": "College Station",
+      "state": "Texas",
+      "zip": "77843",
+      "lat": 30.6108468,
+      "lon": -96.3490257,
+      "cuisines": [
+        "Coffee & tea",
+        "Breakfast"
+      ],
+      "pays_with_dining_dollars": true,
+      "pays_with_meal_swipe": false,
+      "hours": [
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "end": "2026-12-08T05:59:59.000+00:00",
+          "endHour": 19,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 7,
+          "startMinutes": 30,
+          "start": "2026-08-24T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            5
+          ],
+          "end": "2026-12-08T05:59:59.000+00:00",
+          "endHour": 17,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 7,
+          "startMinutes": 30,
+          "start": "2026-08-24T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            2
+          ],
+          "end": "2026-12-09T05:59:59.000+00:00",
+          "endHour": 15,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 7,
+          "startMinutes": 30,
+          "start": "2026-12-08T06:00:00.000+00:00",
+          "type": "special_hours",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [],
+          "end": "2026-12-07T05:59:59.000+00:00",
+          "endHour": 23,
+          "endMinutes": 59,
+          "name": "Finals",
+          "notes": null,
+          "startHour": 0,
+          "startMinutes": 0,
+          "start": "2026-12-04T06:00:00.000+00:00",
+          "type": "closed",
+          "alwaysOpen": false,
+          "openLate": false
+        }
+      ]
+    },
+    {
+      "id": "5873c5f43191a200e44eba46",
+      "name": "Shake Smart- Rec Center",
+      "slug": "shake-smart-rec-center",
+      "type": "concept",
+      "area": "West Campus",
+      "listed_for_menus": true,
+      "status_label": "open",
+      "status_message": "Open. Closes at 10:00pm.",
+      "address": "797 Olsen Blvd.",
+      "city": "College Station",
+      "state": "TX",
+      "zip": "77843",
+      "lat": 30.6070466,
+      "lon": -96.3428697,
+      "cuisines": [],
+      "pays_with_dining_dollars": true,
+      "pays_with_meal_swipe": false,
+      "hours": [
+        {
+          "days": [
+            0,
+            6
+          ],
+          "end": "2026-12-10T05:59:59.000+00:00",
+          "endHour": 20,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 10,
+          "startMinutes": 0,
+          "start": "2026-08-22T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "end": "2026-12-10T05:59:59.000+00:00",
+          "endHour": 22,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 7,
+          "startMinutes": 0,
+          "start": "2026-08-22T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            5
+          ],
+          "end": "2026-12-10T05:59:59.000+00:00",
+          "endHour": 21,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 7,
+          "startMinutes": 0,
+          "start": "2026-08-22T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            4
+          ],
+          "end": "2026-12-11T05:59:59.000+00:00",
+          "endHour": 16,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 7,
+          "startMinutes": 0,
+          "start": "2026-12-10T06:00:00.000+00:00",
+          "type": "special_hours",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [],
+          "end": "2026-12-05T05:59:59.000+00:00",
+          "endHour": 23,
+          "endMinutes": 59,
+          "name": "Finals",
+          "notes": null,
+          "startHour": 0,
+          "startMinutes": 0,
+          "start": "2026-12-04T06:00:00.000+00:00",
+          "type": "closed",
+          "alwaysOpen": false,
+          "openLate": false
+        }
+      ]
+    },
+    {
+      "id": "58653dc82cc8da820e58aca9",
+      "name": "The 41st Club - Bush Library",
+      "slug": "the-41st-club-bush-library",
+      "type": "concept",
+      "area": "West Campus",
+      "listed_for_menus": true,
+      "status_label": "closed",
+      "status_message": "Closed.",
+      "address": "125 Spence St.",
+      "city": "College Station",
+      "state": "TX",
+      "zip": "77843",
+      "lat": 30.597620652577213,
+      "lon": -96.3524461700884,
+      "cuisines": [],
+      "pays_with_dining_dollars": true,
+      "pays_with_meal_swipe": false,
+      "hours": [
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "end": "2026-12-09T05:59:59.000+00:00",
+          "endHour": 14,
+          "endMinutes": 0,
+          "name": "NSC Round 12",
+          "notes": null,
+          "startHour": 7,
+          "startMinutes": 30,
+          "start": "2026-08-24T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [],
+          "end": "2026-12-07T05:59:59.000+00:00",
+          "endHour": 23,
+          "endMinutes": 59,
+          "name": "Finals",
+          "notes": null,
+          "startHour": 0,
+          "startMinutes": 0,
+          "start": "2026-12-04T06:00:00.000+00:00",
+          "type": "closed",
+          "alwaysOpen": false,
+          "openLate": false
+        }
+      ]
+    },
+    {
+      "id": "591c65b8ee596f0ff3feea1f",
+      "name": "Vet Med Cafe",
+      "slug": "vet-med-cafe",
+      "type": "concept",
+      "area": "West Campus",
+      "listed_for_menus": true,
+      "status_label": "closed",
+      "status_message": "Closed. Opens tomorrow at 7:30am.",
+      "address": "660 Raymond Stotzer Pkwy",
+      "city": "College Station",
+      "state": "TX",
+      "zip": "77843",
+      "lat": 30.611745504805995,
+      "lon": -96.35731401079788,
+      "cuisines": [
+        "Sandwiches",
+        "Breakfast"
+      ],
+      "pays_with_dining_dollars": true,
+      "pays_with_meal_swipe": false,
+      "hours": [
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "end": "2026-12-12T05:59:59.000+00:00",
+          "endHour": 14,
+          "endMinutes": 30,
+          "name": null,
+          "notes": null,
+          "startHour": 7,
+          "startMinutes": 30,
+          "start": "2026-08-24T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            5
+          ],
+          "end": "2026-12-12T05:59:59.000+00:00",
+          "endHour": 14,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 7,
+          "startMinutes": 30,
+          "start": "2026-08-24T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [],
+          "end": "2026-12-07T05:59:59.000+00:00",
+          "endHour": 23,
+          "endMinutes": 59,
+          "name": "Finals",
+          "notes": null,
+          "startHour": 0,
+          "startMinutes": 0,
+          "start": "2026-12-04T06:00:00.000+00:00",
+          "type": "closed",
+          "alwaysOpen": false,
+          "openLate": false
+        }
+      ]
+    },
+    {
+      "id": "5d714fc01ca48e12cf55ab27",
+      "name": "Market Express - Business Library (BLCC)",
+      "slug": "market-express-business-library-blcc",
+      "type": "webtrition",
+      "area": "West Campus",
+      "listed_for_menus": false,
+      "status_label": "open",
+      "status_message": "Open. Closes at 5:00pm.",
+      "address": "214 Olsen Blvd, College Station, TX 77843",
+      "city": "College Station",
+      "state": "Texas",
+      "zip": "77843",
+      "lat": 30.611372931697144,
+      "lon": -96.3501471483101,
+      "cuisines": [],
+      "pays_with_dining_dollars": true,
+      "pays_with_meal_swipe": false,
+      "hours": [
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "end": "2026-12-10T05:59:59.000+00:00",
+          "endHour": 17,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 8,
+          "startMinutes": 0,
+          "start": "2026-08-24T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            0
+          ],
+          "end": "2026-12-10T05:59:59.000+00:00",
+          "endHour": 17,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 13,
+          "startMinutes": 0,
+          "start": "2026-08-23T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [],
+          "end": "2026-12-06T05:59:59.000+00:00",
+          "endHour": 23,
+          "endMinutes": 59,
+          "name": "Finals",
+          "notes": null,
+          "startHour": 0,
+          "startMinutes": 0,
+          "start": "2026-12-04T06:00:00.000+00:00",
+          "type": "closed",
+          "alwaysOpen": false,
+          "openLate": false
+        }
+      ]
+    },
+    {
+      "id": "6a63ca0cfe536a86d4c7d1eb",
+      "name": "Crave (Park West Towers)",
+      "slug": "crave-park-west-towers",
+      "type": "menubuilder",
+      "area": "West Campus",
+      "listed_for_menus": true,
+      "status_label": "closed",
+      "status_message": "Closed. Opens tomorrow at 8:00am.",
+      "address": "503 George Bush Drive W",
+      "city": "College Station",
+      "state": "TX",
+      "zip": "77840",
+      "lat": 30.5986978,
+      "lon": -96.3405544,
+      "cuisines": [],
+      "pays_with_dining_dollars": true,
+      "pays_with_meal_swipe": true,
+      "hours": [
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "end": "2026-12-09T05:59:59.000+00:00",
+          "endHour": 14,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 7,
+          "startMinutes": 30,
+          "start": "2026-08-24T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "end": "2026-12-09T05:59:59.000+00:00",
+          "endHour": 21,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 16,
+          "startMinutes": 0,
+          "start": "2026-08-24T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            3,
+            4
+          ],
+          "end": "2026-12-11T05:59:59.000+00:00",
+          "endHour": 14,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 8,
+          "startMinutes": 0,
+          "start": "2026-12-09T06:00:00.000+00:00",
+          "type": "special_hours",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [],
+          "end": "2026-12-07T05:59:59.000+00:00",
+          "endHour": 23,
+          "endMinutes": 59,
+          "name": "Finals",
+          "notes": null,
+          "startHour": 0,
+          "startMinutes": 0,
+          "start": "2026-12-04T06:00:00.000+00:00",
+          "type": "closed",
+          "alwaysOpen": false,
+          "openLate": false
+        }
+      ]
+    },
+    {
+      "id": "6a63ca522464a4861dc7f1d0",
+      "name": "Aggie Express at Park West",
+      "slug": "aggie-express-at-park-west",
+      "type": "menubuilder",
+      "area": "West Campus",
+      "listed_for_menus": true,
+      "status_label": "closed",
+      "status_message": "Closed. Opens tomorrow at 8:00am.",
+      "address": "503 George Bush Drive W",
+      "city": "College Station",
+      "state": "TX",
+      "zip": "77840",
+      "lat": 30.5986978,
+      "lon": -96.3405544,
+      "cuisines": [],
+      "pays_with_dining_dollars": true,
+      "pays_with_meal_swipe": true,
+      "hours": [
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "end": "2026-12-09T05:59:59.000+00:00",
+          "endHour": 22,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 7,
+          "startMinutes": 30,
+          "start": "2026-08-24T05:00:00.000+00:00",
+          "type": "location",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [
+            3,
+            4
+          ],
+          "end": "2026-12-11T05:59:59.000+00:00",
+          "endHour": 14,
+          "endMinutes": 0,
+          "name": null,
+          "notes": null,
+          "startHour": 8,
+          "startMinutes": 0,
+          "start": "2026-12-09T06:00:00.000+00:00",
+          "type": "special_hours",
+          "alwaysOpen": false,
+          "openLate": false
+        },
+        {
+          "days": [],
+          "end": "2026-12-07T05:59:59.000+00:00",
+          "endHour": 23,
+          "endMinutes": 59,
+          "name": "Finals",
+          "notes": null,
+          "startHour": 0,
+          "startMinutes": 0,
+          "start": "2026-12-04T06:00:00.000+00:00",
+          "type": "closed",
+          "alwaysOpen": false,
+          "openLate": false
+        }
+      ]
+    },
+    {
+      "id": "64f0f207351d530715797523",
+      "name": "Vet School Food Truck",
+      "slug": null,
+      "type": null,
+      "area": null,
+      "listed_for_menus": false,
+      "status_label": null,
+      "status_message": null,
+      "address": "Agronomy Rd",
+      "city": "College Station",
+      "state": "Texas",
+      "zip": "77843",
+      "lat": null,
+      "lon": null,
+      "cuisines": [],
+      "pays_with_dining_dollars": null,
+      "pays_with_meal_swipe": null,
+      "hours": [],
+      "source": "hours_only"
+    }
+  ]
+}

@@ -56,7 +56,7 @@ const ALLERGY_OPTIONS = ['Peanuts', 'Tree Nuts', 'Dairy', 'Shellfish', 'Soy', 'E
 
 export default function OnboardingScreen() {
   const { colors, toggleTheme } = useTheme();
-  const { state, completeOnboarding } = useAppState();
+  const { state, completeOnboarding, signOut } = useAppState();
   const router = useRouter();
 
   // Start on Step 4 ("What's your goal?") or Step 1 — starting at Step 1 makes full onboarding work,
@@ -94,11 +94,9 @@ export default function OnboardingScreen() {
   const handleBack = () => {
     if (step > 1) {
       setStep(step - 1);
-    } else if (router.canGoBack()) {
-      router.back();
-    } else {
-      router.replace('/login');
+      return;
     }
+    signOut().finally(() => router.replace('/login'));
   };
 
   const toggleTag = (list: string[], setList: (v: string[]) => void, tag: string) => {

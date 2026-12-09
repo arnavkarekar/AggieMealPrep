@@ -16,7 +16,8 @@ import { useRouter } from 'expo-router';
 import { useTheme } from '@/theme/ThemeContext';
 import { FONTS, RADII } from '@/theme/tokens';
 import { useAppState } from '@/store/AppContext';
-import { BrandLockup, Icon } from '@/components/ui/Icons';
+import { authErrorMessage } from '@/lib/firebase';
+import { BrandLockup, Icon, type IconName } from '@/components/ui/Icons';
 import { hapticMedium, hapticSelect, hapticTap } from '@/utils/haptics';
 
 /**
@@ -34,95 +35,108 @@ const GOOGLE_BTN_ASPECT = 188 / 44;
 const GOOGLE_BTN_HEIGHT = 48;
 
 export default function LoginScreen() {
-  const { colors, mode, toggleTheme } = useTheme();
-  const { signIn, state } = useAppState();
+  const { colors, mode: themeMode, toggleTheme } = useTheme();
+  const { signIn, signUp, resetPassword, state } = useAppState();
   const router = useRouter();
 
-  // RN 0.88 types the instance as _TextInputInstance, not the component class.
   const passwordRef = useRef<React.ComponentRef<typeof TextInput>>(null);
 
-  const [username, setUsername] = useState(state.profile.username || '');
+  const [mode, setMode] = useState<'login' | 'signup'>('login');
+  const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
-  const [errors, setErrors] = useState<{ username?: string; password?: string }>({});
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
 
-  const clearError = (field: 'username' | 'password') => {
-    setErrors((prev) => (prev[field] ? { ...prev, [field]: undefined } : prev));
-  };
-
-  const handleLogin = () => {
-    const name = username.trim();
-    const next: typeof errors = {};
-    if (!name) next.username = 'Enter your username.';
-    if (!password) next.password = 'Enter your password.';
-
-    if (next.username || next.password) {
-      setErrors(next);
+  const handleSubmit = async () => {
+    const trimmed = email.trim();
+    if (!trimmed || !trimmed.includes('@')) {
+      setError('Enter a valid email address.');
       hapticTap();
       return;
     }
-
-    setErrors({});
+    if (!password) {
+      setError('Enter your password.');
+      hapticTap();
+      return;
+    }
+    if (mode === 'signup' && password !== confirmPassword) {
+      setError('Passwords do not match.');
+      hapticTap();
+      return;
+    }
+    setError(null);
+    setBusy(true);
     hapticMedium();
-    signIn(name);
-    router.replace('/(tabs)');
+    try {
+      if (mode === 'signup') {
+        await signUp(trimmed, password);
+        router.replace('/onboarding');
+        return;
+      }
+      await signIn(trimmed, password);
+      router.replace(state.hasCompletedOnboarding ? '/(tabs)' : '/onboarding');
+    } catch (err) {
+      setError(authErrorMessage(err));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const handleForgotPassword = async () => {
+    const trimmed = email.trim();
+    if (!trimmed || !trimmed.includes('@')) {
+      setError('Enter your email address first.');
+      hapticTap();
+      return;
+    }
+    setError(null);
+    setBusy(true);
+    try {
+      await resetPassword(trimmed);
+      Alert.alert('Check your email', `A password reset link was sent to ${trimmed}.`);
+    } catch (err) {
+      setError(authErrorMessage(err));
+    } finally {
+      setBusy(false);
+    }
   };
 
   const handleGoogle = () => {
     hapticMedium();
-    // TODO: real OAuth. Needs expo-auth-session plus iOS/Android/web client IDs
-    // from a Google Cloud project; until then this signs in locally like the
-    // password path so the rest of the app stays reachable.
-    signIn(state.profile.email || undefined);
-    router.replace('/(tabs)');
+    Alert.alert(
+      'Google sign-in',
+      'Google sign-in is not connected yet. Use your email and password.'
+    );
   };
 
   const renderField = (
-    field: 'username' | 'password',
-    props: React.ComponentProps<typeof TextInput>
-  ) => {
-    const invalid = Boolean(errors[field]);
-    return (
-      <View style={styles.field}>
-        <View
-          style={[
-            styles.inputWrap,
-            {
-              backgroundColor: colors.surface,
-              borderColor: invalid ? colors.bad : colors.lineStrong,
-            },
-          ]}
-        >
-          <Icon
-            name={field === 'username' ? 'user' : 'lock'}
-            size={18}
-            color={invalid ? colors.bad : colors.muted}
-          />
-          <TextInput
-            placeholderTextColor={colors.muted}
-            style={[styles.input, { color: colors.ink }]}
-            {...props}
-          />
-          {field === 'password' ? (
-            <Pressable
-              onPress={() => {
-                hapticSelect();
-                setShowPassword((v) => !v);
-              }}
-              hitSlop={10}
-              accessibilityRole="button"
-              accessibilityLabel={showPassword ? 'Hide password' : 'Show password'}
-            >
-              <Icon name={showPassword ? 'eyeOff' : 'eye'} size={18} color={colors.muted} />
-            </Pressable>
-          ) : null}
-        </View>
-        {errors[field] ? (
-          <Text style={[styles.err, { color: colors.bad }]}>{errors[field]}</Text>
-        ) : null}
+    icon: IconName,
+    props: React.ComponentProps<typeof TextInput>,
+    trailing?: React.ReactNode
+  ) => (
+    <View style={styles.field}>
+      <View
+        style={[
+          styles.inputWrap,
+          {
+            backgroundColor: colors.surface,
+            borderColor: error ? colors.bad : colors.lineStrong,
+          },
+        ]}
+      >
+        <Icon name={icon} size={18} color={error ? colors.bad : colors.muted} />
+        <TextInput
+          placeholderTextColor={colors.muted}
+          style={[styles.input, { color: colors.ink }]}
+          editable={!busy}
+          {...props}
+        />
+        {trailing}
       </View>
-    );
-  };
+    </View>
+  );
 
   return (
     <SafeAreaView style={[styles.safe, { backgroundColor: colors.bg }]}>
@@ -161,100 +175,167 @@ export default function LoginScreen() {
               <BrandLockup />
             </View>
 
-            <Text style={[styles.heading, { color: colors.ink }]}>Welcome back</Text>
+            <Text style={[styles.heading, { color: colors.ink }]}>
+              {mode === 'login' ? 'Welcome back' : 'Create your account'}
+            </Text>
             <Text style={[styles.sub, { color: colors.muted }]}>
-              Log in to see today&apos;s targets.
+              {mode === 'login'
+                ? "Log in to see today's targets."
+                : 'Use your email and a password to get started.'}
             </Text>
 
-            {renderField('username', {
-              value: username,
+            {renderField('user', {
+              value: email,
               onChangeText: (t) => {
-                setUsername(t);
-                clearError('username');
+                setEmail(t);
+                if (error) setError(null);
               },
-              placeholder: 'Username',
+              placeholder: 'you@email.com',
+              keyboardType: 'email-address',
               autoCapitalize: 'none',
               autoCorrect: false,
-              autoComplete: 'username',
-              textContentType: 'username',
+              autoComplete: 'email',
+              textContentType: 'emailAddress',
               returnKeyType: 'next',
               onSubmitEditing: () => passwordRef.current?.focus(),
               submitBehavior: 'submit',
-              accessibilityLabel: 'Username',
+              accessibilityLabel: 'Email',
             })}
 
-            {renderField('password', {
-              ref: passwordRef,
-              value: password,
-              onChangeText: (t) => {
-                setPassword(t);
-                clearError('password');
+            {error ? <Text style={[styles.err, { color: colors.bad }]}>{error}</Text> : null}
+
+            {renderField(
+              'lock',
+              {
+                ref: passwordRef,
+                value: password,
+                onChangeText: (t) => {
+                  setPassword(t);
+                  if (error) setError(null);
+                },
+                placeholder: 'Password',
+                secureTextEntry: !showPassword,
+                autoCapitalize: 'none',
+                autoCorrect: false,
+                autoComplete: mode === 'login' ? 'current-password' : 'new-password',
+                textContentType: mode === 'login' ? 'password' : 'newPassword',
+                returnKeyType: mode === 'signup' ? 'next' : 'go',
+                onSubmitEditing: mode === 'login' ? handleSubmit : undefined,
+                accessibilityLabel: 'Password',
               },
-              placeholder: 'Password',
-              secureTextEntry: !showPassword,
-              autoCapitalize: 'none',
-              autoCorrect: false,
-              autoComplete: 'current-password',
-              textContentType: 'password',
-              returnKeyType: 'go',
-              onSubmitEditing: handleLogin,
-              accessibilityLabel: 'Password',
-            })}
+              <Pressable
+                onPress={() => {
+                  hapticSelect();
+                  setShowPassword((v) => !v);
+                }}
+                hitSlop={10}
+                accessibilityRole="button"
+                accessibilityLabel={showPassword ? 'Hide password' : 'Show password'}
+              >
+                <Icon name={showPassword ? 'eyeOff' : 'eye'} size={18} color={colors.muted} />
+              </Pressable>
+            )}
+
+            {mode === 'signup'
+              ? renderField('lock', {
+                  value: confirmPassword,
+                  onChangeText: (t) => {
+                    setConfirmPassword(t);
+                    if (error) setError(null);
+                  },
+                  placeholder: 'Confirm password',
+                  secureTextEntry: !showPassword,
+                  autoCapitalize: 'none',
+                  autoCorrect: false,
+                  autoComplete: 'new-password',
+                  textContentType: 'newPassword',
+                  returnKeyType: 'go',
+                  onSubmitEditing: handleSubmit,
+                  accessibilityLabel: 'Confirm password',
+                })
+              : null}
+
+            {mode === 'login' ? (
+              <Pressable onPress={handleForgotPassword} disabled={busy} style={styles.forgotWrap}>
+                <Text style={[styles.link, { color: colors.brandText }]}>Forgot password?</Text>
+              </Pressable>
+            ) : (
+              <View style={styles.forgotSpacer} />
+            )}
 
             <Pressable
-              onPress={() =>
-                Alert.alert(
-                  'Reset password',
-                  `A password reset link would be sent to the email on ${
-                    username.trim() || 'your account'
-                  }.`
-                )
-              }
-              style={styles.forgotWrap}
-            >
-              <Text style={[styles.link, { color: colors.brandText }]}>Forgot password?</Text>
-            </Pressable>
-
-            <Pressable
-              onPress={handleLogin}
+              onPress={handleSubmit}
+              disabled={busy}
               accessibilityRole="button"
               style={({ pressed }) => [
                 styles.solidBtn,
                 {
                   backgroundColor: colors.brand,
-                  opacity: pressed ? 0.88 : 1,
-                  transform: [{ scale: pressed ? 0.985 : 1 }],
+                  opacity: busy ? 0.7 : pressed ? 0.88 : 1,
+                  transform: [{ scale: pressed && !busy ? 0.985 : 1 }],
                 },
               ]}
             >
-              <Text style={[styles.solidBtnText, { color: colors.brandInk }]}>Log in</Text>
+              <Text style={[styles.solidBtnText, { color: colors.brandInk }]}>
+                {busy ? 'Please wait…' : mode === 'login' ? 'Log in' : 'Create account'}
+              </Text>
             </Pressable>
 
-            <View style={styles.orRow}>
-              <View style={[styles.orLine, { backgroundColor: colors.lineStrong }]} />
-              <Text style={[styles.orText, { color: colors.muted }]}>or</Text>
-              <View style={[styles.orLine, { backgroundColor: colors.lineStrong }]} />
-            </View>
+            {mode === 'login' ? (
+              <>
+                <View style={styles.orRow}>
+                  <View style={[styles.orLine, { backgroundColor: colors.lineStrong }]} />
+                  <Text style={[styles.orText, { color: colors.muted }]}>or</Text>
+                  <View style={[styles.orLine, { backgroundColor: colors.lineStrong }]} />
+                </View>
 
-            <Pressable
-              onPress={handleGoogle}
-              accessibilityRole="button"
-              accessibilityLabel="Sign in with Google"
-              style={({ pressed }) => [styles.googleBtn, { opacity: pressed ? 0.85 : 1 }]}
-            >
-              <Image
-                source={mode === 'dark' ? GOOGLE_BTN.dark : GOOGLE_BTN.light}
-                style={styles.googleImg}
-                resizeMode="contain"
-                accessible={false}
-              />
-            </Pressable>
+                <Pressable
+                  onPress={handleGoogle}
+                  accessibilityRole="button"
+                  accessibilityLabel="Sign in with Google"
+                  style={({ pressed }) => [styles.googleBtn, { opacity: pressed ? 0.85 : 1 }]}
+                >
+                  <Image
+                    source={themeMode === 'dark' ? GOOGLE_BTN.dark : GOOGLE_BTN.light}
+                    style={styles.googleImg}
+                    resizeMode="contain"
+                    accessible={false}
+                  />
+                </Pressable>
+              </>
+            ) : null}
 
             <View style={styles.footRow}>
-              <Text style={[styles.footText, { color: colors.muted }]}>New here? </Text>
-              <Pressable onPress={() => router.push('/onboarding')}>
-                <Text style={[styles.link, { color: colors.brandText }]}>Create an account</Text>
-              </Pressable>
+              {mode === 'login' ? (
+                <>
+                  <Text style={[styles.footText, { color: colors.muted }]}>New here? </Text>
+                  <Pressable
+                    onPress={() => {
+                      hapticTap();
+                      setMode('signup');
+                      setError(null);
+                    }}
+                  >
+                    <Text style={[styles.link, { color: colors.brandText }]}>Create an account</Text>
+                  </Pressable>
+                </>
+              ) : (
+                <>
+                  <Text style={[styles.footText, { color: colors.muted }]}>
+                    Already have an account?{' '}
+                  </Text>
+                  <Pressable
+                    onPress={() => {
+                      hapticTap();
+                      setMode('login');
+                      setConfirmPassword('');
+                      setError(null);
+                    }}
+                  >
+                    <Text style={[styles.link, { color: colors.brandText }]}>Log in</Text>
+                  </Pressable>
+                </>
+              )}
             </View>
           </View>
         </ScrollView>
@@ -333,11 +414,16 @@ const styles = StyleSheet.create({
   err: {
     fontFamily: FONTS.medium,
     fontSize: 12,
+    marginTop: -8,
+    marginBottom: 10,
   },
   forgotWrap: {
     alignSelf: 'flex-end',
     paddingVertical: 2,
     marginBottom: 16,
+  },
+  forgotSpacer: {
+    height: 8,
   },
   solidBtn: {
     minHeight: 50,
