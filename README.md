@@ -5,8 +5,8 @@ A macro-tracking iPhone app for Texas A&M students. Logs food from campus dining
 ## Tech stack
 
 - **Client:** React Native (Expo) — lets the whole app be built, run on a physical iPhone (via Expo Go), and shipped to the App Store (via EAS Build) without needing a Mac
-- **Backend:** Node.js (Express)
-- **Database:** PostgreSQL
+- **Backend:** Django (`backend/`). Campus menus are loaded with `python manage.py scrape_dining`
+- **Database:** SQLite locally (`backend/db.sqlite3`). PostgreSQL when deployed
 
 ## Hosting
 

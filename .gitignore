@@ -30,3 +30,9 @@ serviceAccount*.json
 
 # Local toolchain archive
 swiftly-x86_64.tar.gz
+
+# Python / Django
+__pycache__/
+*.py[cod]
+backend/.venv/
+backend/db.sqlite3
