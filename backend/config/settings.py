@@ -1,8 +1,30 @@
+import json
 import os
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 REPO_ROOT = BASE_DIR.parent
+
+# Admin SDK key only. The web config (apiKey, appId, …) is not a service account
+# and is read by the Expo app instead.
+FIREBASE_CREDENTIALS_PATH = BASE_DIR / "config" / "serviceAccountKey.json"
+
+
+def _init_firebase() -> None:
+    if not FIREBASE_CREDENTIALS_PATH.is_file():
+        return
+    with FIREBASE_CREDENTIALS_PATH.open() as handle:
+        info = json.load(handle)
+    if info.get("type") != "service_account" or "private_key" not in info:
+        return
+    import firebase_admin
+    from firebase_admin import credentials
+
+    if not firebase_admin._apps:
+        firebase_admin.initialize_app(credentials.Certificate(info))
+
+
+_init_firebase()
 
 SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "dev-only-not-for-production")
 DEBUG = os.environ.get("DJANGO_DEBUG", "1") == "1"

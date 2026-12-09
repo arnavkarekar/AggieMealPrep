@@ -15,32 +15,68 @@ import { useRouter } from 'expo-router';
 import { useTheme } from '@/theme/ThemeContext';
 import { FONTS, RADII } from '@/theme/tokens';
 import { useAppState } from '@/store/AppContext';
+import { authErrorMessage } from '@/lib/firebase';
 import { BrandLockup, Icon } from '@/components/ui/Icons';
 
 export default function LoginScreen() {
   const { colors, toggleTheme } = useTheme();
-  const { signIn, state } = useAppState();
+  const { signIn, signUp, resetPassword, state } = useAppState();
   const router = useRouter();
 
-  const [email, setEmail] = useState(state.profile.email || 'jramirez@tamu.edu');
+  const [mode, setMode] = useState<'login' | 'signup'>('login');
+  const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
 
-  const handleLogin = () => {
+  const handleSubmit = async () => {
     const trimmed = email.trim();
     if (!trimmed || !trimmed.includes('@')) {
-      setError('Enter a valid TAMU email address.');
+      setError('Enter a valid email address.');
+      return;
+    }
+    if (!password) {
+      setError('Enter your password.');
+      return;
+    }
+    if (mode === 'signup' && password !== confirmPassword) {
+      setError('Passwords do not match.');
       return;
     }
     setError(null);
-    signIn(trimmed);
-    router.replace('/(tabs)');
+    setBusy(true);
+    try {
+      if (mode === 'signup') {
+        await signUp(trimmed, password);
+        router.replace('/onboarding');
+        return;
+      }
+      await signIn(trimmed, password);
+      router.replace(state.hasCompletedOnboarding ? '/(tabs)' : '/onboarding');
+    } catch (err) {
+      setError(authErrorMessage(err));
+    } finally {
+      setBusy(false);
+    }
   };
 
-  const handleNetId = () => {
+  const handleForgotPassword = async () => {
+    const trimmed = email.trim();
+    if (!trimmed || !trimmed.includes('@')) {
+      setError('Enter your email address first.');
+      return;
+    }
     setError(null);
-    signIn(email.trim() || 'jramirez@tamu.edu');
-    router.replace('/(tabs)');
+    setBusy(true);
+    try {
+      await resetPassword(trimmed);
+      Alert.alert('Check your email', `A password reset link was sent to ${trimmed}.`);
+    } catch (err) {
+      setError(authErrorMessage(err));
+    } finally {
+      setBusy(false);
+    }
   };
 
   return (
@@ -75,24 +111,30 @@ export default function LoginScreen() {
               <BrandLockup />
             </View>
 
-            <Text style={[styles.heading, { color: colors.ink }]}>Welcome back</Text>
+            <Text style={[styles.heading, { color: colors.ink }]}>
+              {mode === 'login' ? 'Welcome back' : 'Create your account'}
+            </Text>
             <Text style={[styles.sub, { color: colors.muted }]}>
-              Log in to see today&apos;s targets.
+              {mode === 'login'
+                ? "Log in to see today's targets."
+                : 'Use your email and a password to get started.'}
             </Text>
 
             <View style={styles.field}>
-              <Text style={[styles.label, { color: colors.muted }]}>TAMU email</Text>
+              <Text style={[styles.label, { color: colors.muted }]}>Email</Text>
               <TextInput
                 value={email}
                 onChangeText={(t) => {
                   setEmail(t);
                   if (error) setError(null);
                 }}
-                placeholder="netid@tamu.edu"
+                placeholder="you@email.com"
                 placeholderTextColor={colors.muted}
                 keyboardType="email-address"
                 autoCapitalize="none"
                 autoCorrect={false}
+                autoComplete="email"
+                editable={!busy}
                 style={[
                   styles.input,
                   {
@@ -109,10 +151,15 @@ export default function LoginScreen() {
               <Text style={[styles.label, { color: colors.muted }]}>Password</Text>
               <TextInput
                 value={password}
-                onChangeText={setPassword}
+                onChangeText={(t) => {
+                  setPassword(t);
+                  if (error) setError(null);
+                }}
                 placeholder="••••••••"
                 placeholderTextColor={colors.muted}
                 secureTextEntry
+                autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
+                editable={!busy}
                 style={[
                   styles.input,
                   {
@@ -124,57 +171,82 @@ export default function LoginScreen() {
               />
             </View>
 
+            {mode === 'signup' ? (
+              <View style={styles.field}>
+                <Text style={[styles.label, { color: colors.muted }]}>Confirm password</Text>
+                <TextInput
+                  value={confirmPassword}
+                  onChangeText={(t) => {
+                    setConfirmPassword(t);
+                    if (error) setError(null);
+                  }}
+                  placeholder="••••••••"
+                  placeholderTextColor={colors.muted}
+                  secureTextEntry
+                  autoComplete="new-password"
+                  editable={!busy}
+                  style={[
+                    styles.input,
+                    {
+                      backgroundColor: colors.surface,
+                      borderColor: colors.lineStrong,
+                      color: colors.ink,
+                    },
+                  ]}
+                />
+              </View>
+            ) : null}
+
             <Pressable
-              onPress={handleLogin}
+              onPress={handleSubmit}
+              disabled={busy}
               style={({ pressed }) => [
                 styles.solidBtn,
                 {
                   backgroundColor: colors.brand,
-                  opacity: pressed ? 0.88 : 1,
-                  transform: [{ scale: pressed ? 0.985 : 1 }],
+                  opacity: busy ? 0.7 : pressed ? 0.88 : 1,
+                  transform: [{ scale: pressed && !busy ? 0.985 : 1 }],
                 },
               ]}
             >
-              <Text style={[styles.solidBtnText, { color: colors.brandInk }]}>Log in</Text>
-            </Pressable>
-
-            <View style={styles.orRow}>
-              <View style={[styles.orLine, { backgroundColor: colors.lineStrong }]} />
-              <Text style={[styles.orText, { color: colors.muted }]}>or</Text>
-              <View style={[styles.orLine, { backgroundColor: colors.lineStrong }]} />
-            </View>
-
-            <Pressable
-              onPress={handleNetId}
-              style={({ pressed }) => [
-                styles.lineBtn,
-                {
-                  borderColor: colors.lineStrong,
-                  backgroundColor: pressed ? colors.raised : 'transparent',
-                },
-              ]}
-            >
-              <Text style={[styles.lineBtnText, { color: colors.ink }]}>
-                Continue with TAMU NetID
+              <Text style={[styles.solidBtnText, { color: colors.brandInk }]}>
+                {busy ? 'Please wait…' : mode === 'login' ? 'Log in' : 'Create account'}
               </Text>
             </Pressable>
 
             <View style={styles.footRow}>
-              <Text style={[styles.footText, { color: colors.muted }]}>New here? </Text>
-              <Pressable onPress={() => router.push('/onboarding')}>
-                <Text style={[styles.link, { color: colors.brandText }]}>Create an account</Text>
-              </Pressable>
-              <Text style={[styles.footText, { color: colors.muted }]}> · </Text>
-              <Pressable
-                onPress={() =>
-                  Alert.alert(
-                    'Reset password',
-                    `A password reset link would be sent to ${email || 'your TAMU email'}.`
-                  )
-                }
-              >
-                <Text style={[styles.link, { color: colors.brandText }]}>Forgot password?</Text>
-              </Pressable>
+              {mode === 'login' ? (
+                <>
+                  <Text style={[styles.footText, { color: colors.muted }]}>New here? </Text>
+                  <Pressable
+                    onPress={() => {
+                      setMode('signup');
+                      setError(null);
+                    }}
+                  >
+                    <Text style={[styles.link, { color: colors.brandText }]}>Create an account</Text>
+                  </Pressable>
+                  <Text style={[styles.footText, { color: colors.muted }]}> · </Text>
+                  <Pressable onPress={handleForgotPassword} disabled={busy}>
+                    <Text style={[styles.link, { color: colors.brandText }]}>Forgot password?</Text>
+                  </Pressable>
+                </>
+              ) : (
+                <>
+                  <Text style={[styles.footText, { color: colors.muted }]}>
+                    Already have an account?{' '}
+                  </Text>
+                  <Pressable
+                    onPress={() => {
+                      setMode('login');
+                      setConfirmPassword('');
+                      setError(null);
+                    }}
+                  >
+                    <Text style={[styles.link, { color: colors.brandText }]}>Log in</Text>
+                  </Pressable>
+                </>
+              )}
             </View>
           </View>
         </ScrollView>
@@ -260,31 +332,6 @@ const styles = StyleSheet.create({
     marginTop: 6,
   },
   solidBtnText: {
-    fontFamily: FONTS.semiBold,
-    fontSize: 15,
-  },
-  orRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12,
-    marginVertical: 16,
-  },
-  orLine: {
-    flex: 1,
-    height: 1,
-  },
-  orText: {
-    fontFamily: FONTS.regular,
-    fontSize: 12,
-  },
-  lineBtn: {
-    minHeight: 48,
-    borderRadius: RADII.pill,
-    borderWidth: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  lineBtnText: {
     fontFamily: FONTS.semiBold,
     fontSize: 15,
   },

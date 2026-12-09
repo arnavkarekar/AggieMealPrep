@@ -1,5 +1,13 @@
-import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
+import React, { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import {
+  createUserWithEmailAndPassword,
+  onAuthStateChanged,
+  sendPasswordResetEmail,
+  signInWithEmailAndPassword,
+  signOut as firebaseSignOut,
+} from 'firebase/auth';
+import { auth } from '@/lib/firebase';
 import {
   FoodItem,
   FoodLogEntry,
@@ -26,12 +34,16 @@ interface TodayTotals {
 
 interface AppContextValue {
   hydrated: boolean;
+  authReady: boolean;
+  pendingOnboarding: boolean;
   state: PersistedAppState;
   plan: StrategyPlan;
   allFoods: FoodItem[];
   todayTotals: TodayTotals;
-  signIn: (email?: string) => void;
-  signOut: () => void;
+  signIn: (email: string, password: string) => Promise<void>;
+  signUp: (email: string, password: string) => Promise<void>;
+  resetPassword: (email: string) => Promise<void>;
+  signOut: () => Promise<void>;
   completeOnboarding: (updates: {
     profile?: Partial<UserProfile>;
     strategy?: Partial<StrategyConfig>;
@@ -49,10 +61,17 @@ interface AppContextValue {
 const AppContext = createContext<AppContextValue | null>(null);
 
 export function AppStateProvider({ children }: { children: React.ReactNode }) {
-  const [state, setState] = useState<PersistedAppState>(INITIAL_STATE);
+  const [state, setState] = useState<PersistedAppState>({
+    ...INITIAL_STATE,
+    isAuthenticated: false,
+  });
   const [hydrated, setHydrated] = useState(false);
+  const [authReady, setAuthReady] = useState(false);
+  const [pendingOnboarding, setPendingOnboarding] = useState(false);
+  const localWrites = useRef(0);
 
   useEffect(() => {
+    const writesAtStart = localWrites.current;
     AsyncStorage.getItem(STORAGE_KEY)
       .then((raw) => {
         if (raw) {
@@ -72,21 +91,46 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
             price:
               typeof food.price === 'number' && Number.isFinite(food.price) ? food.price : 0,
           }));
-          setState((prev) => ({
-            ...prev,
-            ...parsed,
-            profile: { ...prev.profile, ...(parsed.profile || {}) },
-            strategy: { ...prev.strategy, ...(parsed.strategy || {}) },
-            ...(normalizedLogDays ? { logDays: normalizedLogDays } : {}),
-            ...(normalizedCustomFoods ? { customFoods: normalizedCustomFoods } : {}),
-          }));
+          setState((prev) => {
+            const keepSession = localWrites.current !== writesAtStart;
+            return {
+              ...prev,
+              ...parsed,
+              isAuthenticated: prev.isAuthenticated,
+              hasCompletedOnboarding: keepSession
+                ? prev.hasCompletedOnboarding
+                : (parsed.hasCompletedOnboarding ?? prev.hasCompletedOnboarding),
+              profile: {
+                ...prev.profile,
+                ...(parsed.profile || {}),
+                ...(prev.isAuthenticated && prev.profile.email
+                  ? { email: prev.profile.email }
+                  : {}),
+              },
+              strategy: { ...prev.strategy, ...(parsed.strategy || {}) },
+              ...(normalizedLogDays ? { logDays: normalizedLogDays } : {}),
+              ...(normalizedCustomFoods ? { customFoods: normalizedCustomFoods } : {}),
+            };
+          });
         }
       })
       .catch(() => {})
       .finally(() => setHydrated(true));
   }, []);
 
+  useEffect(() => {
+    return onAuthStateChanged(auth, (user) => {
+      setState((prev) => ({
+        ...prev,
+        isAuthenticated: !!user,
+        profile: user?.email ? { ...prev.profile, email: user.email } : prev.profile,
+      }));
+      setAuthReady(true);
+    });
+  }, []);
+
   const persist = (updater: (prev: PersistedAppState) => PersistedAppState) => {
+    localWrites.current += 1;
     setState((prev) => {
       const next = updater(prev);
       AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(next)).catch(() => {});
@@ -117,17 +161,35 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
     return { ...totals, spend: Math.round(totals.spend * 100) / 100 };
   }, [state.logDays]);
 
-  const signIn = (email?: string) => {
-    persist((prev) => ({
-      ...prev,
-      isAuthenticated: true,
-      profile: email?.trim()
-        ? { ...prev.profile, email: email.trim() }
-        : prev.profile,
-    }));
+  const signIn = async (email: string, password: string) => {
+    await signInWithEmailAndPassword(auth, email.trim(), password);
   };
 
-  const signOut = () => {
+  const signUp = async (email: string, password: string) => {
+    setPendingOnboarding(true);
+    try {
+      const credential = await createUserWithEmailAndPassword(auth, email.trim(), password);
+      persist((prev) => ({
+        ...prev,
+        isAuthenticated: true,
+        hasCompletedOnboarding: false,
+        profile: {
+          ...prev.profile,
+          email: credential.user.email || email.trim(),
+        },
+      }));
+    } catch (error) {
+      setPendingOnboarding(false);
+      throw error;
+    }
+  };
+
+  const resetPassword = async (email: string) => {
+    await sendPasswordResetEmail(auth, email.trim());
+  };
+
+  const signOut = async () => {
+    await firebaseSignOut(auth);
     persist((prev) => ({
       ...prev,
       isAuthenticated: false,
@@ -138,6 +200,7 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
     profile?: Partial<UserProfile>;
     strategy?: Partial<StrategyConfig>;
   }) => {
+    setPendingOnboarding(false);
     persist((prev) => ({
       ...prev,
       isAuthenticated: true,
@@ -242,17 +305,22 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
     };
     setState(resetState);
     AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(resetState)).catch(() => {});
+    firebaseSignOut(auth).catch(() => {});
   };
 
   return (
     <AppContext.Provider
       value={{
         hydrated,
+        authReady,
+        pendingOnboarding,
         state,
         plan,
         allFoods,
         todayTotals,
         signIn,
+        signUp,
+        resetPassword,
         signOut,
         completeOnboarding,
         updateProfile,
