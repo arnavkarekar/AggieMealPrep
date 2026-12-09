@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useMemo } from 'react';
 import { Animated, Easing, StyleSheet, Text, View } from 'react-native';
 import { useTheme } from '@/theme/ThemeContext';
 import { FONTS } from '@/theme/tokens';
@@ -42,7 +42,7 @@ export function GoalProgressCard({
   const remStr =
     units === 'metric' ? (remainingLb * 0.453592).toFixed(1) : remainingLb.toFixed(1);
 
-  const animPct = useRef(new Animated.Value(0)).current;
+  const animPct = useMemo(() => new Animated.Value(0), []);
 
   useEffect(() => {
     Animated.timing(animPct, {

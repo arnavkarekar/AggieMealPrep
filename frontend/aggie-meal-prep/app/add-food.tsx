@@ -26,9 +26,9 @@ import { QuantityStepper } from '@/components/ui/QuantityStepper';
 import { SegmentedControl } from '@/components/ui/SegmentedControl';
 import { AnimatedPlusButton } from '@/components/ui/AnimatedPlusButton';
 
-type FilterChip = 'All' | 'Dining halls' | 'Restaurants' | 'My Foods' | 'Quick add';
+type FoodFilter = 'All' | 'Dining halls' | 'Restaurants' | 'My Foods' | 'Quick add';
 
-const FILTER_CHIPS: FilterChip[] = [
+const FILTER_CHIPS: FoodFilter[] = [
   'All',
   'Dining halls',
   'Restaurants',
@@ -42,7 +42,7 @@ export default function AddFoodScreen() {
   const router = useRouter();
 
   const [query, setQuery] = useState('');
-  const [activeFilter, setActiveFilter] = useState<FilterChip>('All');
+  const [activeFilter, setActiveFilter] = useState<FoodFilter>('All');
   const [selectedFood, setSelectedFood] = useState<FoodItem | null>(allFoods[0] || null);
   const [qty, setQty] = useState(1);
   const [unitIdx, setUnitIdx] = useState<0 | 1>(0);

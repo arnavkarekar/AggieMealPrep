@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   Animated,
   Easing,
@@ -65,7 +65,7 @@ const ALL_ICONS: IconName[] = [
 
 function AnimatedHorizontalBar({ pct, color }: { pct: number; color: string }) {
   const { colors } = useTheme();
-  const anim = useRef(new Animated.Value(0)).current;
+  const anim = useMemo(() => new Animated.Value(0), []);
 
   useEffect(() => {
     Animated.timing(anim, {

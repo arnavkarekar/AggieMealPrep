@@ -6,6 +6,7 @@ import {
   getAuth,
   initializeAuth,
 } from 'firebase/auth';
+import { getFirestore } from 'firebase/firestore';
 import { Platform } from 'react-native';
 
 function requiredEnv(name: string): string {
@@ -48,6 +49,19 @@ function createAuth(firebaseApp: FirebaseApp): Auth {
 }
 
 export const auth = createAuth(app);
+
+/**
+ * Firestore handle for per-user data.
+ *
+ * No extra credentials: the app is identified by the same EXPO_PUBLIC_FIREBASE_*
+ * config above, the signed-in user is identified by their Auth token, and what
+ * that user may touch is decided by the security rules in firestore.rules.
+ *
+ * Plain getFirestore, not initializeFirestore with a persistent cache: the
+ * persistent cache needs IndexedDB, which React Native does not have. Offline
+ * support comes from the AsyncStorage copy in store/AppContext.tsx instead.
+ */
+export const db = getFirestore(app);
 
 export function authErrorMessage(error: unknown): string {
   const code =

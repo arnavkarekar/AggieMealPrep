@@ -8,7 +8,6 @@ import {
   View,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import Svg, { Path } from 'react-native-svg';
 import { useTheme } from '@/theme/ThemeContext';
 import { FONTS, RADII } from '@/theme/tokens';
 import { useAppState } from '@/store/AppContext';
@@ -21,8 +20,6 @@ import { StrategyVisuals } from '@/components/ui/StrategyVisuals';
 import { SegmentedControl } from '@/components/ui/SegmentedControl';
 import { FilterChip } from '@/components/ui/FilterChips';
 import { usePullToRefresh } from '@/hooks/usePullToRefresh';
-
-const DAYS = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
 
 export default function StrategyScreen() {
   const { colors } = useTheme();

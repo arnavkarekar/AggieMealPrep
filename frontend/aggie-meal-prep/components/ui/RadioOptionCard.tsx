@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Animated, Easing, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useTheme } from '@/theme/ThemeContext';
 import { FONTS, RADII } from '@/theme/tokens';
@@ -21,8 +21,8 @@ export function RadioOptionCard({
   onPress,
 }: RadioOptionCardProps) {
   const { colors, mode } = useTheme();
-  const progress = useRef(new Animated.Value(selected ? 1 : 0)).current;
-  const pressScale = useRef(new Animated.Value(1)).current;
+  const [progress] = useState(() => new Animated.Value(selected ? 1 : 0));
+  const pressScale = useMemo(() => new Animated.Value(1), []);
 
   useEffect(() => {
     Animated.timing(progress, {

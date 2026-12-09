@@ -1,0 +1,33 @@
+// Firestore security rules for AggieMealPrep.
+//
+// This file is the source of truth. Paste it into the Firebase Console
+// (Firestore -> Rules -> Publish), or deploy it with:
+//   npx firebase deploy --only firestore:rules
+// Deploying overwrites whatever is currently in the Console, so edit here.
+
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Everything a user owns lives under users/{uid}: their profile and
+    // strategy on the document itself, then days/, customFoods/ and weighIns/
+    // beneath it. The {document=**} wildcard is what extends this rule to
+    // those subcollections — without it only the top document is protected
+    // and every food log would be world-readable. It is also why this file
+    // needs rules_version 2.
+    match /users/{userId}/{document=**} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // Anything not matched above is denied. Scraped dining menus are shared
+    // rather than per-user, so when they move into Firestore they need their
+    // own rule here: public read, and writes only from the Django scraper via
+    // the Admin SDK, which bypasses these rules entirely.
+    //
+    // match /menus/{date} {
+    //   allow read: if request.auth != null;
+    //   allow write: if false;
+    // }
+  }
+}

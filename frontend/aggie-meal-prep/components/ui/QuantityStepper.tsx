@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useMemo, useRef } from 'react';
 import { Animated, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useTheme } from '@/theme/ThemeContext';
 import { FONTS, RADII } from '@/theme/tokens';
@@ -25,9 +25,9 @@ export function QuantityStepper({
   showPresets = false,
 }: QuantityStepperProps) {
   const { colors } = useTheme();
-  const numScale = useRef(new Animated.Value(1)).current;
-  const minusScale = useRef(new Animated.Value(1)).current;
-  const plusScale = useRef(new Animated.Value(1)).current;
+  const numScale = useMemo(() => new Animated.Value(1), []);
+  const minusScale = useMemo(() => new Animated.Value(1), []);
+  const plusScale = useMemo(() => new Animated.Value(1), []);
   const prevVal = useRef(value);
 
   useEffect(() => {

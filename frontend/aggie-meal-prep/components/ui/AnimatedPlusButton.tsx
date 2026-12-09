@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import { Animated, Pressable, StyleSheet } from 'react-native';
 import { useTheme } from '@/theme/ThemeContext';
 import { Icon } from './Icons';
@@ -11,8 +11,8 @@ interface AnimatedPlusButtonProps {
 export function AnimatedPlusButton({ onPress }: AnimatedPlusButtonProps) {
   const { colors } = useTheme();
   const [added, setAdded] = useState(false);
-  const scale = useRef(new Animated.Value(1)).current;
-  const spin = useRef(new Animated.Value(0)).current;
+  const scale = useMemo(() => new Animated.Value(1), []);
+  const spin = useMemo(() => new Animated.Value(0), []);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const handlePress = () => {

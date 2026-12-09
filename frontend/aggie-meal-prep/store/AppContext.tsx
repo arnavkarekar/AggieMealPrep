@@ -26,7 +26,40 @@ import {
 } from './types';
 import { computeStrategyPlan, FOOD_CATALOG, INITIAL_LOG_DAYS, INITIAL_STATE } from './seedData';
 
-const STORAGE_KEY = '@aggiemealprep/state_v1';
+const STORAGE_PREFIX = '@aggiemealprep/state_v1';
+
+/**
+ * The cache key from before data was namespaced per account. Whoever signs in
+ * first on this device adopts it, after which it is deleted.
+ */
+const LEGACY_STORAGE_KEY = STORAGE_PREFIX;
+
+/**
+ * Each account caches to its own key. Two people sharing a phone therefore
+ * cannot read each other's profile, food log, or weigh-ins: signing in as a
+ * different uid reads a different key, with no clearing step to forget.
+ */
+function storageKeyFor(uid: string): string {
+  return `${STORAGE_PREFIX}/${uid}`;
+}
+
+/** Baseline with no account attached. */
+const SIGNED_OUT_STATE: PersistedAppState = {
+  ...INITIAL_STATE,
+  isAuthenticated: false,
+  hasCompletedOnboarding: false,
+};
+
+/**
+ * Baseline for an account with nothing cached on this device — a new sign-up,
+ * or an existing account on a second phone. Onboarding runs, because until the
+ * Firestore sync lands there is nowhere else for their profile to come from.
+ */
+const FRESH_ACCOUNT_STATE: PersistedAppState = {
+  ...INITIAL_STATE,
+  isAuthenticated: true,
+  hasCompletedOnboarding: false,
+};
 
 const SEED_ENTRY_PRICES: Record<string, number> = Object.fromEntries(
   INITIAL_LOG_DAYS.flatMap((day) => day.items.map((item) => [item.id, item.price]))
@@ -79,14 +112,28 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
   const [authReady, setAuthReady] = useState(false);
   const [pendingOnboarding, setPendingOnboarding] = useState(false);
   const localWrites = useRef(0);
+  /** uid whose cache the in-memory state belongs to; null when signed out. */
+  const ownerUid = useRef<string | null>(null);
 
   /**
    * Read persisted state back out of AsyncStorage and merge it over the
    * current state. Used both for first-mount hydration and for pull-to-refresh.
    */
-  const hydrateFromStorage = useCallback(async () => {
+  const hydrateFromStorage = useCallback(async (uid: string) => {
     const writesAtStart = localWrites.current;
-    const raw = await AsyncStorage.getItem(STORAGE_KEY);
+    let raw = await AsyncStorage.getItem(storageKeyFor(uid));
+
+    if (!raw) {
+      // First run after the per-account split: adopt the old shared cache for
+      // whoever signs in first, then remove it so nobody else inherits it.
+      const legacy = await AsyncStorage.getItem(LEGACY_STORAGE_KEY);
+      if (legacy) {
+        await AsyncStorage.setItem(storageKeyFor(uid), legacy);
+        await AsyncStorage.removeItem(LEGACY_STORAGE_KEY);
+        raw = legacy;
+      }
+    }
+
     if (!raw) return;
 
     const parsed = JSON.parse(raw) as Partial<PersistedAppState>;
@@ -125,33 +172,71 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
     });
   }, []);
 
-  useEffect(() => {
-    hydrateFromStorage()
-      .catch(() => {})
-      .finally(() => setHydrated(true));
-  }, [hydrateFromStorage]);
+  // No mount-time hydrate: which cache to read is not known until Firebase
+  // reports who is signed in, so hydration happens in the auth effect below.
 
   /** Re-read persisted state. Rejects on failure so callers can surface it. */
   const refresh = useCallback(async () => {
-    await hydrateFromStorage();
+    const uid = ownerUid.current;
+    if (!uid) return;
+    await hydrateFromStorage(uid);
   }, [hydrateFromStorage]);
 
   useEffect(() => {
     return onAuthStateChanged(auth, (user) => {
-      setState((prev) => ({
-        ...prev,
-        isAuthenticated: !!user,
-        profile: user?.email ? { ...prev.profile, email: user.email } : prev.profile,
-      }));
-      setAuthReady(true);
+      const previousUid = ownerUid.current;
+      ownerUid.current = user?.uid ?? null;
+
+      if (!user) {
+        // Signing out drops the account from memory entirely. The cache stays
+        // on disk under that uid's own key, so returning restores their data
+        // while no other account can read it.
+        setState(SIGNED_OUT_STATE);
+        setHydrated(true);
+        setAuthReady(true);
+        return;
+      }
+
+      const uid = user.uid;
+
+      if (previousUid === uid) {
+        // Same account, e.g. a token refresh. Nothing to reload.
+        setState((prev) => ({
+          ...prev,
+          isAuthenticated: true,
+          profile: user.email ? { ...prev.profile, email: user.email } : prev.profile,
+        }));
+        setAuthReady(true);
+        return;
+      }
+
+      // A different account than the state in memory belongs to. Reset before
+      // reading its cache, so nothing from the previous user survives even
+      // briefly — this is what stopped the next person on a shared phone from
+      // seeing the last person's food log.
+      setState({
+        ...FRESH_ACCOUNT_STATE,
+        profile: { ...FRESH_ACCOUNT_STATE.profile, email: user.email ?? '' },
+      });
+      setHydrated(false);
+      hydrateFromStorage(uid)
+        .catch(() => {})
+        .finally(() => {
+          setHydrated(true);
+          setAuthReady(true);
+        });
     });
-  }, []);
+  }, [hydrateFromStorage]);
 
   const persist = (updater: (prev: PersistedAppState) => PersistedAppState) => {
     localWrites.current += 1;
     setState((prev) => {
       const next = updater(prev);
-      AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(next)).catch(() => {});
+      const uid = ownerUid.current;
+      // Signed out there is no owner to file this under, so it is not written.
+      if (uid) {
+        AsyncStorage.setItem(storageKeyFor(uid), JSON.stringify(next)).catch(() => {});
+      }
       return next;
     });
   };
@@ -187,6 +272,9 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
     setPendingOnboarding(true);
     try {
       const credential = await createUserWithEmailAndPassword(auth, email.trim(), password);
+      // Claim ownership before persisting: onAuthStateChanged may not have run
+      // yet, and without this the write would be dropped for want of a key.
+      ownerUid.current = credential.user.uid;
       persist((prev) => ({
         ...prev,
         isAuthenticated: true,
@@ -208,10 +296,9 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
 
   const signOut = async () => {
     await firebaseSignOut(auth);
-    persist((prev) => ({
-      ...prev,
-      isAuthenticated: false,
-    }));
+    // No local clean-up here: onAuthStateChanged fires with a null user and
+    // resets the in-memory state. Doing it here as well would write the
+    // cleared state over the signed-out user's own cache.
   };
 
   const completeOnboarding = (updates: {
@@ -316,13 +403,14 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
   };
 
   const resetAllData = () => {
-    const resetState: PersistedAppState = {
-      ...INITIAL_STATE,
-      isAuthenticated: false,
-      hasCompletedOnboarding: false,
-    };
-    setState(resetState);
-    AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(resetState)).catch(() => {});
+    // Unlike signing out, this is meant to destroy the data: delete the
+    // account's cache outright rather than overwriting it with a blank state,
+    // so signing back in does not resurrect it.
+    const uid = ownerUid.current;
+    if (uid) {
+      AsyncStorage.removeItem(storageKeyFor(uid)).catch(() => {});
+    }
+    setState(SIGNED_OUT_STATE);
     firebaseSignOut(auth).catch(() => {});
   };
 

@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useMemo } from 'react';
 import { Animated, Easing, StyleSheet, Text, View } from 'react-native';
 import { useTheme } from '@/theme/ThemeContext';
 import { FONTS } from '@/theme/tokens';
@@ -14,7 +14,7 @@ interface MacroBarsProps {
 
 function AnimatedProgressTrack({ pct, color }: { pct: number; color: string }) {
   const { colors } = useTheme();
-  const anim = useRef(new Animated.Value(0)).current;
+  const anim = useMemo(() => new Animated.Value(0), []);
 
   useEffect(() => {
     Animated.timing(anim, {

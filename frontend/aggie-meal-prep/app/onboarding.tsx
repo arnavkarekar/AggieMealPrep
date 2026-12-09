@@ -14,6 +14,8 @@ import { useRouter } from 'expo-router';
 import { useTheme } from '@/theme/ThemeContext';
 import { FONTS, RADII } from '@/theme/tokens';
 import { useAppState } from '@/store/AppContext';
+import { TagPicker } from '@/components/ui/TagPicker';
+import { ALLERGY_OPTIONS, DIETARY_OPTIONS } from '@/store/dietary';
 import { GoalMode } from '@/store/types';
 import { Icon, IconName } from '@/components/ui/Icons';
 import { RadioOptionCard } from '@/components/ui/RadioOptionCard';
@@ -50,9 +52,6 @@ const GOAL_OPTIONS: {
     defaultRate: 0.5,
   },
 ];
-
-const DIETARY_OPTIONS = ['None', 'Vegetarian', 'Vegan', 'Halal', 'High Protein', 'Gluten-Free'];
-const ALLERGY_OPTIONS = ['Peanuts', 'Tree Nuts', 'Dairy', 'Shellfish', 'Soy', 'Eggs'];
 
 export default function OnboardingScreen() {
   const { colors, toggleTheme } = useTheme();
@@ -97,14 +96,6 @@ export default function OnboardingScreen() {
       return;
     }
     signOut().finally(() => router.replace('/login'));
-  };
-
-  const toggleTag = (list: string[], setList: (v: string[]) => void, tag: string) => {
-    if (tag === 'None') {
-      setList([]);
-      return;
-    }
-    setList(list.includes(tag) ? list.filter((t) => t !== tag) : [...list, tag]);
   };
 
   const handleNext = () => {
@@ -334,33 +325,15 @@ export default function OnboardingScreen() {
                 <Text style={[styles.eyebrow, { color: colors.brandText, marginBottom: 10 }]}>
                   Dietary preferences
                 </Text>
-                <View style={styles.chips}>
-                  {DIETARY_OPTIONS.map((tag) => {
-                    const on = tag === 'None' ? dietary.length === 0 : dietary.includes(tag);
-                    return (
-                      <Pressable
-                        key={tag}
-                        onPress={() => toggleTag(dietary, setDietary, tag)}
-                        style={[
-                          styles.chip,
-                          {
-                            backgroundColor: on ? colors.brand : colors.surface,
-                            borderColor: on ? colors.brand : colors.lineStrong,
-                          },
-                        ]}
-                      >
-                        <Text
-                          style={[
-                            styles.chipText,
-                            { color: on ? colors.brandInk : colors.ink },
-                          ]}
-                        >
-                          {tag}
-                        </Text>
-                      </Pressable>
-                    );
-                  })}
-                </View>
+                <TagPicker
+                  options={DIETARY_OPTIONS}
+                  selected={dietary}
+                  onChange={setDietary}
+                  chipBackground={colors.surface}
+                  includeNone
+                  customPlaceholder="Halal-certified only, no cilantro…"
+                  showNotes
+                />
 
                 <Text
                   style={[
@@ -370,33 +343,13 @@ export default function OnboardingScreen() {
                 >
                   Allergies
                 </Text>
-                <View style={styles.chips}>
-                  {ALLERGY_OPTIONS.map((tag) => {
-                    const on = allergies.includes(tag);
-                    return (
-                      <Pressable
-                        key={tag}
-                        onPress={() => toggleTag(allergies, setAllergies, tag)}
-                        style={[
-                          styles.chip,
-                          {
-                            backgroundColor: on ? colors.brand : colors.surface,
-                            borderColor: on ? colors.brand : colors.lineStrong,
-                          },
-                        ]}
-                      >
-                        <Text
-                          style={[
-                            styles.chipText,
-                            { color: on ? colors.brandInk : colors.ink },
-                          ]}
-                        >
-                          {tag}
-                        </Text>
-                      </Pressable>
-                    );
-                  })}
-                </View>
+                <TagPicker
+                  options={ALLERGY_OPTIONS}
+                  selected={allergies}
+                  onChange={setAllergies}
+                  chipBackground={colors.surface}
+                  customPlaceholder="Cinnamon, food dye…"
+                />
               </>
             )}
 
@@ -597,18 +550,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
     gap: 8,
-  },
-  chip: {
-    minHeight: 38,
-    paddingHorizontal: 14,
-    paddingVertical: 8,
-    borderRadius: RADII.pill,
-    borderWidth: 1,
-    justifyContent: 'center',
-  },
-  chipText: {
-    fontFamily: FONTS.medium,
-    fontSize: 13.5,
   },
   ctaWrap: {
     paddingHorizontal: 20,

@@ -49,9 +49,11 @@ export function WeightChart({ seriesByRange, units, onPressLogWeight }: WeightCh
   useEffect(() => {
     const startTime = Date.now();
     const duration = 760;
-    setRise(0);
 
     if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
+
+    // No setRise(0) here: the first frame below computes t ≈ 0 anyway, so
+    // resetting synchronously only bought an extra render pass.
 
     const tick = () => {
       const t = Math.min(1, (Date.now() - startTime) / duration);

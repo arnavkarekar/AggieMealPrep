@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Animated,
   Easing,
@@ -43,8 +43,8 @@ export function SegmentedControl<T extends string | number>({
     options.findIndex((o) => o.value === value)
   );
 
-  const translateX = useRef(new Animated.Value(0)).current;
-  const pillWidth = useRef(new Animated.Value(0)).current;
+  const translateX = useMemo(() => new Animated.Value(0), []);
+  const pillWidth = useMemo(() => new Animated.Value(0), []);
   const initialized = useRef(false);
 
   useEffect(() => {

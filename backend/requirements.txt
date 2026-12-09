@@ -1,2 +1,18 @@
+# Web framework and API
 Django>=5.2,<6
+djangorestframework>=3.16
+django-cors-headers>=4.6
+django-filter>=25.1
+
+# Identity: Firebase ID tokens are verified server-side with the Admin SDK
+firebase-admin>=6.6
+
+# Scraping Dine On Campus (TLS fingerprint that their WAF accepts)
 curl_cffi>=0.13
+
+# Deployment: Postgres on RDS, gunicorn on App Runner, static files
+dj-database-url>=2.3
+psycopg[binary]>=3.2
+gunicorn>=23.0
+whitenoise>=6.8
+python-dotenv>=1.0

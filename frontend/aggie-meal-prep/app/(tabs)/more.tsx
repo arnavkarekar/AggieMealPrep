@@ -20,11 +20,10 @@ import { ScreenHeader } from '@/components/ui/ScreenHeader';
 import { Card } from '@/components/ui/Card';
 import { Icon, IconName } from '@/components/ui/Icons';
 import { usePullToRefresh } from '@/hooks/usePullToRefresh';
+import { TagPicker } from '@/components/ui/TagPicker';
+import { ALLERGY_OPTIONS, DIETARY_OPTIONS } from '@/store/dietary';
 
 type ActiveModal = null | 'profile' | 'body' | 'dietary' | 'appearance' | 'password';
-
-const DIETARY_OPTIONS = ['Vegetarian', 'Vegan', 'Halal', 'High Protein', 'Gluten-Free'];
-const ALLERGY_OPTIONS = ['Peanuts', 'Tree Nuts', 'Dairy', 'Shellfish', 'Soy', 'Eggs'];
 
 export default function MoreScreen() {
   const { colors, mode, preference, setPreference } = useTheme();
@@ -441,66 +440,25 @@ export default function MoreScreen() {
             <Text style={[styles.fieldLbl, { color: colors.muted, marginBottom: 8 }]}>
               Dietary preferences
             </Text>
-            <View style={styles.chips}>
-              {DIETARY_OPTIONS.map((tag) => {
-                const on = profile.dietaryTags.includes(tag);
-                return (
-                  <Pressable
-                    key={tag}
-                    onPress={() =>
-                      updateProfile({
-                        dietaryTags: on
-                          ? profile.dietaryTags.filter((t) => t !== tag)
-                          : [...profile.dietaryTags, tag],
-                      })
-                    }
-                    style={[
-                      styles.chip,
-                      {
-                        backgroundColor: on ? colors.brand : colors.raised,
-                        borderColor: on ? colors.brand : colors.lineStrong,
-                      },
-                    ]}
-                  >
-                    <Text style={[styles.chipText, { color: on ? colors.brandInk : colors.ink }]}>
-                      {tag}
-                    </Text>
-                  </Pressable>
-                );
-              })}
-            </View>
+            <TagPicker
+              options={DIETARY_OPTIONS}
+              selected={profile.dietaryTags}
+              onChange={(dietaryTags) => updateProfile({ dietaryTags })}
+              chipBackground={colors.raised}
+              customPlaceholder="Halal-certified only, no cilantro…"
+              showNotes
+            />
 
             <Text style={[styles.fieldLbl, { color: colors.muted, marginTop: 16, marginBottom: 8 }]}>
               Allergies
             </Text>
-            <View style={styles.chips}>
-              {ALLERGY_OPTIONS.map((tag) => {
-                const on = profile.allergies.includes(tag);
-                return (
-                  <Pressable
-                    key={tag}
-                    onPress={() =>
-                      updateProfile({
-                        allergies: on
-                          ? profile.allergies.filter((t) => t !== tag)
-                          : [...profile.allergies, tag],
-                      })
-                    }
-                    style={[
-                      styles.chip,
-                      {
-                        backgroundColor: on ? colors.brand : colors.raised,
-                        borderColor: on ? colors.brand : colors.lineStrong,
-                      },
-                    ]}
-                  >
-                    <Text style={[styles.chipText, { color: on ? colors.brandInk : colors.ink }]}>
-                      {tag}
-                    </Text>
-                  </Pressable>
-                );
-              })}
-            </View>
+            <TagPicker
+              options={ALLERGY_OPTIONS}
+              selected={profile.allergies}
+              onChange={(allergies) => updateProfile({ allergies })}
+              chipBackground={colors.raised}
+              customPlaceholder="Cinnamon, food dye…"
+            />
 
             <Pressable
               onPress={() => setModal(null)}
@@ -758,22 +716,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     marginTop: 6,
-  },
-  chips: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 8,
-  },
-  chip: {
-    minHeight: 36,
-    paddingHorizontal: 14,
-    borderRadius: RADII.pill,
-    borderWidth: 1,
-    justifyContent: 'center',
-  },
-  chipText: {
-    fontFamily: FONTS.medium,
-    fontSize: 13.5,
   },
   themeOpt: {
     flexDirection: 'row',

@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Animated, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useTheme } from '@/theme/ThemeContext';
 import { FONTS, RADII } from '@/theme/tokens';
@@ -12,8 +12,8 @@ interface FilterChipProps {
 
 export function FilterChip({ label, selected, onPress }: FilterChipProps) {
   const { colors } = useTheme();
-  const scale = useRef(new Animated.Value(1)).current;
-  const activeAnim = useRef(new Animated.Value(selected ? 1 : 0)).current;
+  const scale = useMemo(() => new Animated.Value(1), []);
+  const [activeAnim] = useState(() => new Animated.Value(selected ? 1 : 0));
 
   useEffect(() => {
     Animated.timing(activeAnim, {

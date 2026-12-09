@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Animated,
   Easing,
@@ -58,10 +58,10 @@ export function AnimatedTabBarShell({
 }) {
   const { colors } = useTheme();
   const [layouts, setLayouts] = useState<Record<string, { x: number; width: number }>>({});
-  const pillX = useRef(new Animated.Value(0)).current;
-  const pillW = useRef(new Animated.Value(0)).current;
+  const pillX = useMemo(() => new Animated.Value(0), []);
+  const pillW = useMemo(() => new Animated.Value(0), []);
   const initialized = useRef(false);
-  const fabScale = useRef(new Animated.Value(1)).current;
+  const fabScale = useMemo(() => new Animated.Value(1), []);
 
   useEffect(() => {
     const target = layouts[activeTabName];

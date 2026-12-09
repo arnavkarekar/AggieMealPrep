@@ -1,8 +1,8 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Animated, Easing, Pressable, StyleSheet, Text, View } from 'react-native';
 import Svg, { Circle, Defs, LinearGradient, Path, Stop } from 'react-native-svg';
 import { useTheme } from '@/theme/ThemeContext';
-import { FONTS, RADII } from '@/theme/tokens';
+import { FONTS } from '@/theme/tokens';
 import { StrategyPlan } from '@/store/types';
 import { hapticSelect } from '@/utils/haptics';
 
@@ -79,7 +79,7 @@ export function StrategyVisuals({
   }, []);
 
   // Staggered bar rise animation
-  const barAnims = useRef(DAY_SHORT.map(() => new Animated.Value(0))).current;
+  const barAnims = useMemo(() => DAY_SHORT.map(() => new Animated.Value(0)), []);
   useEffect(() => {
     barAnims.forEach((a) => a.setValue(0));
     Animated.stagger(
