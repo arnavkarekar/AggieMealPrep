@@ -62,9 +62,18 @@ credentials → OAuth client ID**, in the *same project* as the Firebase app
 
 - **Web application** — Firebase already made one called
   "Web client (auto created by Google Service)". Reuse it.
-- **iOS** — bundle ID `edu.tamu.aggiemealprep` (matches
+> **The application id is a placeholder.** `app.aggiemealprep` is a neutral
+> identifier chosen so the OAuth and Apple sign-in flows have something to bind
+> to. Replace it with one on a domain you actually control before any build you
+> intend to ship — Apple and Google both verify ownership, and a `edu.tamu.*`
+> id would be claiming the university's namespace for a project that is not
+> theirs. It appears in three places: `expo.ios.bundleIdentifier`,
+> `expo.android.package` and the second entry of `expo.scheme`, and it must
+> match whatever the Google OAuth clients are registered against.
+
+- **iOS** — bundle ID `app.aggiemealprep` (matches
   `expo.ios.bundleIdentifier` in `app.json`).
-- **Android** — package name `edu.tamu.aggiemealprep` plus the signing
+- **Android** — package name `app.aggiemealprep` plus the signing
   certificate's SHA-1 fingerprint. For a development build, that is the debug
   keystore's; for a release build, EAS holds the keystore and
   `eas credentials` prints the fingerprint.
@@ -80,7 +89,7 @@ rendered. Nothing crashes and email/password still works.
 This is where Google sign-in on a device usually goes wrong.
 
 Left alone, `expo-auth-session`'s Google provider builds the redirect from the
-app's own application id: **`edu.tamu.aggiemealprep:/oauthredirect`** (one
+app's own application id: **`app.aggiemealprep:/oauthredirect`** (one
 slash — that is not a typo). That is deliberate, and `lib/oauth.ts` does *not*
 override it: Google's iOS and Android OAuth client types validate the
 redirect's scheme against the bundle id or the reversed client id, and they
@@ -89,11 +98,11 @@ reject `aggiemealprep://oauthredirect` with `redirect_uri_mismatch`.
 That is also why `app.json` declares two schemes:
 
 ```json
-"scheme": ["aggiemealprep", "edu.tamu.aggiemealprep"]
+"scheme": ["aggiemealprep", "app.aggiemealprep"]
 ```
 
 `aggiemealprep` stays first and remains the app's own deep-link scheme for
-expo-router; `edu.tamu.aggiemealprep` exists so the OAuth redirect can get back
+expo-router; `app.aggiemealprep` exists so the OAuth redirect can get back
 into the app. Both are registered by Continuous Native Generation — do not hand-
 edit `ios/` or `android/`.
 

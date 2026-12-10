@@ -75,7 +75,7 @@ const GOOGLE_REDIRECT_URI_OVERRIDE =
 /**
  * Where Google sends the user back to — usually nothing we should decide.
  *
- * Left `undefined`, the provider builds `edu.tamu.aggiemealprep:/oauthredirect`
+ * Left `undefined`, the provider builds `app.aggiemealprep:/oauthredirect`
  * on a device from the app's own application id, and that is the *only* shape
  * Google's iOS and Android OAuth client types will accept: they validate the
  * redirect's scheme against the bundle id (or the reversed client id). Handing
@@ -89,7 +89,7 @@ export const googleRedirectUri = GOOGLE_REDIRECT_URI_OVERRIDE;
 
 /** What the provider will use on a device when nothing is overridden. */
 export const expectedNativeRedirectUri = AuthSession.makeRedirectUri({
-  native: 'edu.tamu.aggiemealprep:/oauthredirect',
+  native: 'app.aggiemealprep:/oauthredirect',
 });
 
 /** The client ID this platform needs. iOS and Android fall back to the web one. */
