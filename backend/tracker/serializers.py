@@ -289,7 +289,9 @@ class LogDaySerializer(serializers.ModelSerializer):
         return obj.date.isoformat()
 
     def get_dayNum(self, obj: LogDay) -> str:  # noqa: N802 - client key
-        return f"{obj.date.day:02d}"
+        # Unpadded, to match `describeDay` in `store/calendar.ts`: the client
+        # derives this same field offline and the two must render identically.
+        return str(obj.date.day)
 
     def get_dow(self, obj: LogDay) -> str:
         return obj.date.strftime("%a")

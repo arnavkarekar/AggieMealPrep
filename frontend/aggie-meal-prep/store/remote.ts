@@ -20,6 +20,7 @@
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { ApiError, api, Page } from '@/lib/api';
+import { todayId } from './calendar';
 import {
   FoodItem,
   FoodLogEntry,
@@ -547,19 +548,15 @@ export async function fetchSnapshot(): Promise<RemoteSnapshot> {
   };
 }
 
-function isoDate(value: Date): string {
-  // Local calendar date, not `toISOString()`: at 9pm in College Station the
-  // UTC date is already tomorrow, and asking the server for tomorrow's log
-  // would quietly drop today's.
-  const year = value.getFullYear();
-  const month = `${value.getMonth() + 1}`.padStart(2, '0');
-  const day = `${value.getDate()}`.padStart(2, '0');
-  return `${year}-${month}-${day}`;
-}
-
-export function todayIso(): string {
-  return isoDate(new Date());
-}
+/**
+ * A `Date` as a `YYYY-MM-DD` local calendar date.
+ *
+ * `todayId` from `store/calendar.ts`, which takes the date to describe, rather
+ * than a second implementation here: at 9pm in College Station the *UTC* date
+ * is already tomorrow, and the client and the server have to agree about which
+ * day a meal belongs to or the log grows a phantom day.
+ */
+const isoDate = todayId;
 
 function isoDaysAgo(days: number): string {
   const when = new Date();

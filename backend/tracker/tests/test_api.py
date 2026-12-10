@@ -230,7 +230,7 @@ class FoodLogTests(TrackerApiTestCase):
         response = self.client.get(f"/api/me/days/{iso}/")
 
         self.assertEqual(response.data["id"], iso)
-        self.assertEqual(response.data["dayNum"], f"{self.today.day:02d}")
+        self.assertEqual(response.data["dayNum"], str(self.today.day))
         self.assertEqual(response.data["dow"], self.today.strftime("%a"))
         self.assertTrue(response.data["today"])
 
