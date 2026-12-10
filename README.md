@@ -48,6 +48,33 @@ the API cannot verify tokens and rejects every authenticated request. For
 local work without one, set `DEV_FAKE_UID=devuser` in `backend/.env` — it is
 ignored unless `DJANGO_DEBUG` is on, so it cannot leak into a deployment.
 
+## A warning about where this checkout lives
+
+This repo sits inside a Nextcloud-synced folder. The desktop client watches
+every file, including `.git/`, and when it syncs a file that a build or an
+editor is writing at the same moment it does not merge — it writes a second
+file beside it named `something (conflicted copy <date>).ext` and may leave the
+older copy in place as the live one. That has already happened here once: an
+edit to `app/(tabs)/strategy.tsx` was silently reverted, and a conflicted copy
+of `.git/logs/HEAD` appeared, which `git fsck` reported as a bad ref.
+
+Two consequences worth knowing:
+
+- A conflicted copy inside `frontend/aggie-meal-prep/app/` becomes a **route**,
+  because every file under `app/` is one in Expo Router.
+- A conflicted copy inside `.git/` can corrupt repository state.
+
+Before working in this checkout, exclude it from Nextcloud sync — or at minimum
+exclude `.git/`, `node_modules/`, `backend/.venv/`, `backend/db.sqlite3` and
+`frontend/aggie-meal-prep/.expo/` in the client's ignore list. If you want the
+work backed up, let git be the thing that syncs it: push to a remote.
+
+To find strays later:
+
+```bash
+find . -path ./node_modules -prune -o -name "*conflicted copy*" -print
+```
+
 ## Tests
 
 ```bash
