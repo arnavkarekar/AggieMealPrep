@@ -104,6 +104,29 @@ export default function DashboardScreen() {
             />
           </Card>
 
+          {/* The question a student actually has at 11:40 is "what is Sbisa
+              serving?", which search cannot answer unless you already know. */}
+          <Pressable
+            onPress={() => router.push('/menus')}
+            style={({ pressed }) => [
+              styles.menusBtn,
+              {
+                backgroundColor: pressed ? colors.brandSoft : colors.surface,
+                borderColor: colors.lineStrong,
+              },
+            ]}
+          >
+            <View style={styles.menusBtnText}>
+              <Text style={[styles.menusTitle, { color: colors.ink }]}>
+                What&apos;s on the menu today
+              </Text>
+              <Text style={[styles.menusSub, { color: colors.muted }]}>
+                Browse the halls by meal and station
+              </Text>
+            </View>
+            <Icon name="chevronRight" size={18} color={colors.muted} />
+          </Pressable>
+
           <Card>
             <WeightChart
               seriesByRange={state.weightSeries}
@@ -204,6 +227,25 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14,
     paddingTop: 8,
     gap: 18,
+  },
+  menusBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    borderWidth: 1,
+    borderRadius: 16,
+    paddingHorizontal: 14,
+    paddingVertical: 14,
+  },
+  menusBtnText: { flex: 1, gap: 2 },
+  menusTitle: {
+    fontFamily: FONTS.displayBold,
+    fontSize: 15,
+    letterSpacing: -0.2,
+  },
+  menusSub: {
+    fontFamily: FONTS.regular,
+    fontSize: 12,
   },
   secHead: {
     flexDirection: 'row',

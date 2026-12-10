@@ -1,5 +1,6 @@
-import React, { useMemo, useState } from 'react';
+import React, { useState } from 'react';
 import {
+  ActivityIndicator,
   KeyboardAvoidingView,
   Platform,
   Pressable,
@@ -22,11 +23,13 @@ import { Icon } from '@/components/ui/Icons';
 import { PricePill } from '@/components/ui/PricePill';
 import { PriceInput } from '@/components/ui/PriceInput';
 import { FilterChip } from '@/components/ui/FilterChips';
+import { useFoodSearch, type FoodFilter } from '@/hooks/useFoodSearch';
+import { allergenConflict, allergenSummary, macroCaveat } from '@/store/dining';
 import { QuantityStepper } from '@/components/ui/QuantityStepper';
 import { SegmentedControl } from '@/components/ui/SegmentedControl';
 import { AnimatedPlusButton } from '@/components/ui/AnimatedPlusButton';
 
-type FoodFilter = 'All' | 'Dining halls' | 'Restaurants' | 'My Foods' | 'Quick add';
+
 
 const FILTER_CHIPS: FoodFilter[] = [
   'All',
@@ -38,7 +41,7 @@ const FILTER_CHIPS: FoodFilter[] = [
 
 export default function AddFoodScreen() {
   const { colors, mode } = useTheme();
-  const { allFoods, todayTotals, plan, addFoodToToday, addCustomFood } = useAppState();
+  const { state, allFoods, todayTotals, plan, addFoodToToday, addCustomFood } = useAppState();
   const router = useRouter();
 
   const [query, setQuery] = useState('');
@@ -58,35 +61,34 @@ export default function AddFoodScreen() {
   const [quickPrice, setQuickPrice] = useState('');
   const [saveToMyFoods, setSaveToMyFoods] = useState(true);
 
-  const groupedSections = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    const filtered = allFoods.filter((item) => {
-      if (activeFilter !== 'All' && activeFilter !== 'Quick add' && item.source !== activeFilter) {
-        return false;
-      }
-      if (!q) return true;
-      return (
-        item.name.toLowerCase().includes(q) ||
-        item.location.toLowerCase().includes(q) ||
-        item.section.toLowerCase().includes(q)
-      );
-    });
+  /**
+   * The campus catalogue is a thousand curated dishes on the server, not the
+   * handful that used to ship in the bundle, so searching it is a debounced
+   * request rather than a filter over an array. Saved foods stay local.
+   *
+   * Allergies are passed to the server, which drops a dish that declares the
+   * allergen, might contain it, *or* published nothing at all — absence of
+   * evidence is not safety.
+   */
+  const {
+    sections: groupedSections,
+    details: foodDetails,
+    loading: searchLoading,
+    loadingMore,
+    hasMore,
+    loadMore,
+    offlineReason,
+    total: searchTotal,
+  } = useFoodSearch({
+    query,
+    filter: activeFilter,
+    customFoods: state.customFoods,
+    fallbackCatalogue: allFoods,
+    excludeAllergen: state.profile.allergies[0],
+  });
 
-    const map = new Map<string, { title: string; meta: string; items: FoodItem[] }>();
-    for (const item of filtered) {
-      const existing = map.get(item.section);
-      if (existing) {
-        existing.items.push(item);
-      } else {
-        map.set(item.section, {
-          title: item.section,
-          meta: item.sectionMeta,
-          items: [item],
-        });
-      }
-    }
-    return Array.from(map.values());
-  }, [allFoods, activeFilter, query]);
+  /** The curated extras for whatever is open in the sheet, when it has any. */
+  const selectedDetail = selectedFood ? foodDetails.get(selectedFood.id) : undefined;
 
   const selectFood = (item: FoodItem) => {
     setSelectedFood(item);
@@ -435,6 +437,32 @@ export default function AddFoodScreen() {
             </View>
           ) : (
             <>
+              {offlineReason ? (
+                <View style={[styles.noticeBox, { borderColor: colors.warn }]}>
+                  <Text style={[styles.noticeText, { color: colors.warn }]}>
+                    Campus menus are unavailable right now, so this list is only what is already
+                    on your phone. {offlineReason}
+                  </Text>
+                </View>
+              ) : null}
+
+              {searchLoading ? (
+                <View style={styles.statusRow}>
+                  <ActivityIndicator size="small" color={colors.brand} />
+                  <Text style={[styles.statusText, { color: colors.muted }]}>
+                    Searching campus dining…
+                  </Text>
+                </View>
+              ) : searchTotal > 0 && query.trim().length > 0 ? (
+                <Text style={[styles.statusText, { color: colors.muted }]}>
+                  {searchTotal.toLocaleString()} {searchTotal === 1 ? 'dish' : 'dishes'} match
+                  {searchTotal === 1 ? 'es' : ''} “{query.trim()}”
+                  {state.profile.allergies.length > 0
+                    ? `, excluding ${state.profile.allergies[0]}`
+                    : ''}
+                </Text>
+              ) : null}
+
               {groupedSections.map((sec) => (
                 <View key={sec.title} style={styles.sectionBlock}>
                   <View style={styles.mealH}>
@@ -456,6 +484,11 @@ export default function AddFoodScreen() {
                   >
                     {sec.items.map((item, idx) => {
                       const isSel = selectedFood?.id === item.id;
+                      const detail = foodDetails.get(item.id);
+                      const caveat = detail ? macroCaveat(detail) : null;
+                      const clashes = detail
+                        ? allergenConflict(detail, state.profile.allergies)
+                        : [];
                       return (
                         <Pressable
                           key={item.id}
@@ -482,7 +515,18 @@ export default function AddFoodScreen() {
                               {item.source === 'Restaurants'
                                 ? ` · ${item.location.split('·')[0].trim()}`
                                 : ''}
+                              {/* Most dining halls publish no nutrition at all,
+                                  so these macros were inferred from the dish
+                                  and its portion. Showing an inferred 551 kcal
+                                  exactly like a measured one would be lying by
+                                  omission. */}
+                              {caveat ? ` · ${caveat}` : ''}
                             </Text>
+                            {clashes.length > 0 ? (
+                              <Text style={[styles.resWarn, { color: colors.bad }]}>
+                                Contains {clashes.join(', ')}
+                              </Text>
+                            ) : null}
                             <View style={styles.mdots}>
                               <View style={styles.mdotItem}>
                                 <View style={[styles.mdot, { backgroundColor: colors.p }]} />
@@ -537,10 +581,39 @@ export default function AddFoodScreen() {
                 </View>
               ))}
 
-              {groupedSections.length === 0 ? (
+              {hasMore ? (
+                <Pressable
+                  onPress={loadMore}
+                  disabled={loadingMore}
+                  style={({ pressed }) => [
+                    styles.moreBtn,
+                    {
+                      borderColor: colors.lineStrong,
+                      backgroundColor: pressed ? colors.sunken : 'transparent',
+                      opacity: loadingMore ? 0.6 : 1,
+                    },
+                  ]}
+                >
+                  {loadingMore ? (
+                    <ActivityIndicator size="small" color={colors.brand} />
+                  ) : (
+                    <Text style={[styles.moreBtnText, { color: colors.brandText }]}>
+                      Load more dishes
+                    </Text>
+                  )}
+                </Pressable>
+              ) : null}
+
+              {groupedSections.length === 0 && !searchLoading ? (
                 <View style={[styles.emptyBox, { borderColor: colors.lineStrong }]}>
                   <Text style={[styles.emptyText, { color: colors.muted }]}>
-                    No foods match &quot;{query}&quot;. Switch to Quick add to log a custom item.
+                    {query.trim()
+                      ? `No dishes match “${query.trim()}”${
+                          state.profile.allergies.length > 0
+                            ? ` that are free of ${state.profile.allergies[0]}`
+                            : ''
+                        }. Switch to Quick add to log a custom item.`
+                      : 'Nothing on the campus menus right now. Switch to Quick add to log a custom item.'}
                   </Text>
                 </View>
               ) : null}
@@ -578,6 +651,39 @@ export default function AddFoodScreen() {
                 <Icon name="close" size={15} color={colors.ink} />
               </Pressable>
             </View>
+
+            {/* Where a dish's numbers came from, and what the kitchen did or
+                did not say about allergens. The sheet is the last screen
+                before this lands in the log, so it is the place to be explicit
+                rather than the place to keep things tidy. */}
+            {selectedDetail ? (
+              <View style={styles.sheetNotes}>
+                {macroCaveat(selectedDetail) ? (
+                  <Text style={[styles.sheetNote, { color: colors.warn }]}>
+                    {macroCaveat(selectedDetail)} — no nutrition is published for this dish, so
+                    these macros are inferred from the dish and its portion.
+                  </Text>
+                ) : null}
+                <Text
+                  style={[
+                    styles.sheetNote,
+                    {
+                      color:
+                        allergenConflict(selectedDetail, state.profile.allergies).length > 0
+                          ? colors.bad
+                          : colors.muted,
+                    },
+                  ]}
+                >
+                  {allergenSummary(selectedDetail)}
+                </Text>
+                {selectedDetail.priceNote ? (
+                  <Text style={[styles.sheetNote, { color: colors.muted }]}>
+                    {selectedDetail.priceNote}
+                  </Text>
+                ) : null}
+              </View>
+            ) : null}
 
             <View style={styles.controlsRow}>
               <QuantityStepper value={qty} onChange={setQty} unitLabel="qty" />
@@ -849,6 +955,55 @@ const styles = StyleSheet.create({
     borderRadius: 17,
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  sheetNotes: {
+    gap: 4,
+    marginBottom: 10,
+  },
+  sheetNote: {
+    fontFamily: FONTS.regular,
+    fontSize: 12,
+    lineHeight: 16,
+  },
+  noticeBox: {
+    borderWidth: 1,
+    borderRadius: RADII.md,
+    padding: 12,
+    marginBottom: 12,
+  },
+  noticeText: {
+    fontFamily: FONTS.regular,
+    fontSize: 13,
+    lineHeight: 18,
+  },
+  statusRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    marginBottom: 10,
+  },
+  statusText: {
+    fontFamily: FONTS.medium,
+    fontSize: 13,
+    marginBottom: 10,
+  },
+  resWarn: {
+    fontFamily: FONTS.semiBold,
+    fontSize: 12,
+    marginTop: 2,
+  },
+  moreBtn: {
+    minHeight: 44,
+    borderRadius: RADII.pill,
+    borderWidth: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: 4,
+    marginBottom: 12,
+  },
+  moreBtnText: {
+    fontFamily: FONTS.semiBold,
+    fontSize: 14,
   },
   emptyBox: {
     borderRadius: 12,
