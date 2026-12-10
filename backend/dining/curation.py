@@ -44,6 +44,7 @@ from .models import (
     CuratedFood,
     CuratedMenuEntry,
     DiningLocation,
+    FoodTag,
     MacroSource,
     MenuItem,
     MenuPublication,
@@ -707,6 +708,7 @@ def _upsert_food(group: Group, key: str):
     food, _ = CuratedFood.objects.update_or_create(
         pk=food_id(group.location, key), defaults=defaults
     )
+    _sync_tag_rows(food, profile)
 
     if resolved.estimate is not None and resolved.macro_source == MacroSource.ESTIMATED:
         NutritionEstimate.objects.update_or_create(
@@ -725,6 +727,21 @@ def _upsert_food(group: Group, key: str):
         NutritionEstimate.objects.filter(food=food).delete()
 
     return food, resolved, profile
+
+
+def _sync_tag_rows(food: CuratedFood, profile: dietary.DietaryProfile) -> None:
+    """Mirror the JSON tag columns into FoodTag so the API can filter on them."""
+    wanted = {
+        *((FoodTag.Kind.DIETARY, tag) for tag in profile.dietary_tags),
+        *((FoodTag.Kind.ALLERGEN, tag) for tag in profile.allergens),
+        *((FoodTag.Kind.ALLERGEN_POSSIBLE, tag) for tag in profile.allergens_possible),
+    }
+    existing = {(row.kind, row.value): row for row in food.tag_rows.all()}
+    for kind, value in wanted - set(existing):
+        FoodTag.objects.create(food=food, kind=kind, value=value)
+    stale = [row.pk for pair, row in existing.items() if pair not in wanted]
+    if stale:
+        FoodTag.objects.filter(pk__in=stale).delete()
 
 
 def _write_appearances(group: Group, food: CuratedFood, day: date_type) -> int:
@@ -793,4 +810,9 @@ def _refresh_appearance_windows() -> None:
 
 
 def available_dates() -> list[date_type]:
-    return sorted(MenuPublication.objects.values_list("date", flat=True).distinct())
+    # order_by() cleared first: MenuPublication.Meta orders by location name as
+    # well, and that trailing column defeats the DISTINCT, which would hand
+    # back one row per publication instead of one per date.
+    return sorted(
+        MenuPublication.objects.order_by().values_list("date", flat=True).distinct()
+    )

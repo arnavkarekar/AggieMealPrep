@@ -232,6 +232,14 @@ DISH_RECIPES: list[tuple[str, Recipe, str]] = [
         [("lettuce", 110), ("cheese_parmesan", 20), ("dressing_creamy", 30), ("bread_white", 20)],
         "medium",
     ),
+    (
+        # Last of the salads: a named salad we do not recognise is still a bowl
+        # of leaves with something on it, which is worth more to a tracker than
+        # a null -- at low confidence.
+        r"\bsalad\b",
+        [("lettuce", 100), ("vegetables_mixed", 40), ("tomato", 30), ("dressing_creamy", 25)],
+        "low",
+    ),
     # -- breakfast -------------------------------------------------------
     (r"\boatmeal\b", [("oats_cooked", 234), ("sugar", 8)], "medium"),
     (

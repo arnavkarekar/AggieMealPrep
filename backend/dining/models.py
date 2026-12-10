@@ -286,3 +286,37 @@ class CuratedMenuEntry(models.Model):
 
     def __str__(self) -> str:
         return f"{self.food_id} {self.date} {self.period}"
+
+
+class FoodTag(models.Model):
+    """One dietary tag or allergen of one curated food, as a queryable row.
+
+    CuratedFood keeps the same values in JSON columns because that is what the
+    API serialises and what the client reads. This table exists because a
+    *filter* over them cannot be served from JSON: Django's ``contains`` lookup
+    on a JSONField is Postgres-only, and SQLite is the development and CI
+    database. An ``icontains`` over the serialised text would be worse than a
+    join -- "Nut" would match "Nut-Free" -- and ``exclude_allergen`` is a
+    safety-adjacent filter that has to be exact.
+
+    Written by `curation` in the same transaction as the JSON columns, so the
+    two cannot drift.
+    """
+
+    class Kind(models.TextChoices):
+        DIETARY = "dietary", "Dietary tag"
+        ALLERGEN = "allergen", "Contains allergen"
+        ALLERGEN_POSSIBLE = "allergen_possible", "May contain allergen"
+
+    food = models.ForeignKey(CuratedFood, on_delete=models.CASCADE, related_name="tag_rows")
+    kind = models.CharField(max_length=20, choices=Kind.choices)
+    value = models.CharField(max_length=40)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=["food", "kind", "value"], name="unique_food_tag")
+        ]
+        indexes = [models.Index(fields=["kind", "value"])]
+
+    def __str__(self) -> str:
+        return f"{self.food_id} {self.kind}={self.value}"

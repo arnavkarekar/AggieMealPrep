@@ -18,6 +18,7 @@ Three things to know about the shape of this module:
 
 from __future__ import annotations
 
+import hashlib
 from datetime import date as date_type
 
 from django.core.cache import cache
@@ -28,7 +29,7 @@ from rest_framework.exceptions import ValidationError
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from .models import CuratedFood, CuratedMenuEntry, DiningLocation, MenuPublication
+from .models import CuratedFood, CuratedMenuEntry, DiningLocation, FoodTag, MenuPublication
 from .pricing import AYCTE_AREA
 from .serializers import CuratedFoodSerializer, DiningLocationSerializer
 
@@ -39,6 +40,18 @@ MENU_CACHE_SECONDS = 15 * 60
 #: The catalog moves even less (a location's hours change between terms) but
 #: its open/closed label comes from the last scrape, so it expires sooner.
 LOCATION_CACHE_SECONDS = 5 * 60
+
+def _cache_key(prefix: str, *parts) -> str:
+    """A key safe for every cache backend.
+
+    Area names carry spaces and parentheses ("Dining Halls
+    (All-You-Care-To-Eat)"), which memcached rejects outright and which Django
+    warns about even on the local-memory backend, so the variable part is
+    hashed rather than interpolated.
+    """
+    digest = hashlib.sha1("|".join(str(part) for part in parts).encode()).hexdigest()[:16]
+    return f"{prefix}:{digest}"
+
 
 _TRUE = {"1", "true", "yes", "on"}
 _FALSE = {"0", "false", "no", "off"}
@@ -76,7 +89,7 @@ class LocationListView(APIView):
         area = (request.query_params.get("area") or "").strip()
         serves_menus = _flag(request, "serves_menus")
         open_now = _flag(request, "open_now")
-        cache_key = f"dining:locations:v1:{area}:{serves_menus}:{open_now}"
+        cache_key = _cache_key("dining:locations:v1", area, serves_menus, open_now)
         cached = cache.get(cache_key)
         if cached is not None:
             return Response(cached)
@@ -99,9 +112,13 @@ class LocationListView(APIView):
 
         payload = {
             "count": queryset.count(),
+            # order_by() cleared because DiningLocation.Meta orders by area
+            # *and* name, and the trailing column would defeat the DISTINCT.
             "areas": sorted(
                 area
-                for area in DiningLocation.objects.values_list("area", flat=True).distinct()
+                for area in DiningLocation.objects.order_by()
+                .values_list("area", flat=True)
+                .distinct()
                 if area
             ),
             "results": DiningLocationSerializer(queryset, many=True).data,
@@ -124,7 +141,7 @@ class MenuView(APIView):
         day = self._date(request)
         location = (request.query_params.get("location") or "").strip()
         include = (request.query_params.get("include") or "food").strip().lower()
-        cache_key = f"dining:menu:v1:{day}:{location}:{include}"
+        cache_key = _cache_key("dining:menu:v1", day, location, include)
         cached = cache.get(cache_key)
         if cached is not None:
             return Response(cached)
@@ -141,11 +158,7 @@ class MenuView(APIView):
 
         publications = MenuPublication.objects.filter(date=day).select_related("location")
         if location:
-            publications = publications.filter(
-                Q(location__external_id=location)
-                | Q(location__slug=location)
-                | Q(location__id=location if location.isdigit() else 0)
-            )
+            publications = publications.filter(self._location_filter(location, prefix=""))
 
         payload = {
             "date": day.isoformat(),
@@ -170,10 +183,18 @@ class MenuView(APIView):
         return day
 
     @staticmethod
-    def _location_filter(location: str) -> Q:
-        query = Q(food__location__external_id=location) | Q(food__location__slug=location)
+    def _location_filter(location: str, prefix: str = "food__") -> Q:
+        """Accept an external id, a slug or our own pk, for both querysets.
+
+        The client holds whichever of the three it was last served, and the
+        three spaces cannot collide: Dine On Campus ids are 24-character hex,
+        slugs are hyphenated words, our pks are short integers.
+        """
+        query = Q(**{f"{prefix}location__external_id": location}) | Q(
+            **{f"{prefix}location__slug": location}
+        )
         if location.isdigit():
-            query |= Q(food__location_id=int(location))
+            query |= Q(**{f"{prefix}location_id": int(location)})
         return query
 
     @staticmethod
@@ -252,9 +273,12 @@ class FoodSearchView(generics.ListAPIView):
 
         for tag in params.getlist("tag"):
             if tag.strip():
-                # JSON list containment, which SQLite's JSON1 and Postgres's
-                # jsonb both support through Django's `contains` lookup.
-                queryset = queryset.filter(dietary_tags__contains=[tag.strip()])
+                # Through FoodTag rather than the JSON column: see FoodTag's
+                # docstring. Repeating `tag` ANDs the tags, one join each,
+                # which is what "vegetarian AND high protein" should mean.
+                queryset = queryset.filter(
+                    tag_rows__kind=FoodTag.Kind.DIETARY, tag_rows__value=tag.strip()
+                )
 
         for allergen in params.getlist("exclude_allergen"):
             allergen = allergen.strip()
@@ -265,8 +289,13 @@ class FoodSearchView(generics.ListAPIView):
             # it. Someone with a peanut allergy is better served a short list
             # than a confident one.
             queryset = queryset.exclude(
-                Q(allergens__contains=[allergen])
-                | Q(allergens_possible__contains=[allergen])
+                Q(
+                    tag_rows__kind__in=[
+                        FoodTag.Kind.ALLERGEN,
+                        FoodTag.Kind.ALLERGEN_POSSIBLE,
+                    ],
+                    tag_rows__value=allergen,
+                )
                 | Q(allergen_confidence=CuratedFood.AllergenConfidence.UNKNOWN)
             )
 
