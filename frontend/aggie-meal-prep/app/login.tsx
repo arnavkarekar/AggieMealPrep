@@ -1,4 +1,5 @@
-import React, { useRef, useState } from 'react';
+import * as AppleAuthentication from 'expo-apple-authentication';
+import React, { useCallback, useRef, useState } from 'react';
 import {
   Alert,
   Image,
@@ -16,7 +17,17 @@ import { useRouter } from 'expo-router';
 import { useTheme } from '@/theme/ThemeContext';
 import { FONTS, RADII } from '@/theme/tokens';
 import { useAppState } from '@/store/AppContext';
-import { authErrorMessage } from '@/lib/firebase';
+import {
+  authErrorMessage,
+  isAuthCancellation,
+  sendVerificationEmail,
+} from '@/lib/firebase';
+import {
+  completePendingLink,
+  useAppleSignIn,
+  useGoogleSignIn,
+  type SocialSignInResult,
+} from '@/lib/oauth';
 import { BrandLockup, Icon, type IconName } from '@/components/ui/Icons';
 import { hapticMedium, hapticSelect, hapticTap } from '@/utils/haptics';
 
@@ -33,6 +44,56 @@ const GOOGLE_BTN = {
 };
 const GOOGLE_BTN_ASPECT = 188 / 44;
 const GOOGLE_BTN_HEIGHT = 48;
+const GOOGLE_BTN_WIDTH = GOOGLE_BTN_HEIGHT * GOOGLE_BTN_ASPECT;
+
+/**
+ * One labelled text field.
+ *
+ * This is a component and not the render helper it used to be. The helper
+ * closed over `passwordRef` and built the `onSubmitEditing` prop inside the
+ * screen's own render, which React Compiler reads as touching a ref during
+ * render and rejects — correctly, since a helper call is not a component
+ * boundary and nothing about it is memoisable. As a real component the same
+ * closure is just a prop, and the field re-renders only when its own props
+ * change.
+ */
+interface AuthFieldProps extends React.ComponentProps<typeof TextInput> {
+  icon: IconName;
+  /** Paints the border and icon in the error colour. */
+  invalid?: boolean;
+  /** Rendered inside the field, after the input — the show/hide eye. */
+  trailing?: React.ReactNode;
+  inputRef?: React.Ref<React.ComponentRef<typeof TextInput>>;
+}
+
+function AuthField({ icon, invalid = false, trailing, inputRef, ...props }: AuthFieldProps) {
+  const { colors } = useTheme();
+  return (
+    <View style={styles.field}>
+      <View
+        style={[
+          styles.inputWrap,
+          {
+            backgroundColor: colors.surface,
+            borderColor: invalid ? colors.bad : colors.lineStrong,
+          },
+        ]}
+      >
+        <Icon name={icon} size={18} color={invalid ? colors.bad : colors.muted} />
+        <TextInput
+          ref={inputRef}
+          placeholderTextColor={colors.muted}
+          style={[styles.input, { color: colors.ink }]}
+          {...props}
+        />
+        {trailing}
+      </View>
+    </View>
+  );
+}
+
+/** `login` and `signup` are the two forms; `link` is the account-merge detour. */
+type Mode = 'login' | 'signup' | 'link';
 
 export default function LoginScreen() {
   const { colors, mode: themeMode, toggleTheme } = useTheme();
@@ -41,13 +102,70 @@ export default function LoginScreen() {
 
   const passwordRef = useRef<React.ComponentRef<typeof TextInput>>(null);
 
-  const [mode, setMode] = useState<'login' | 'signup'>('login');
+  const google = useGoogleSignIn();
+  const apple = useAppleSignIn();
+
+  const [mode, setMode] = useState<Mode>('login');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+
+  const working = busy || google.inProgress || apple.inProgress;
+
+  const goOnward = useCallback(() => {
+    router.replace(state.hasCompletedOnboarding ? '/(tabs)' : '/onboarding');
+  }, [router, state.hasCompletedOnboarding]);
+
+  /**
+   * Act on whatever the provider came back with.
+   *
+   * `cancelled` deliberately says nothing: the user closed the sheet, and an
+   * error line for that reads like a malfunction.
+   */
+  const handleSocialResult = useCallback(
+    (result: SocialSignInResult) => {
+      switch (result.status) {
+        case 'signed-in':
+        case 'linked':
+          goOnward();
+          return;
+        case 'cancelled':
+          return;
+        case 'unavailable':
+          setError(result.message);
+          return;
+        case 'needs-password':
+          // One person, one account: they already have a password here, so
+          // collect it and attach the provider to the account they own rather
+          // than opening a second, empty one.
+          setMode('link');
+          setEmail(result.email);
+          setPassword('');
+          setError(null);
+          setNotice(result.message);
+          return;
+      }
+    },
+    [goOnward]
+  );
+
+  const runSocial = useCallback(
+    async (attempt: () => Promise<SocialSignInResult>) => {
+      setError(null);
+      setNotice(null);
+      hapticMedium();
+      try {
+        handleSocialResult(await attempt());
+      } catch (err) {
+        if (!isAuthCancellation(err)) setError(authErrorMessage(err));
+      }
+    },
+    [handleSocialResult]
+  );
 
   const handleSubmit = async () => {
     const trimmed = email.trim();
@@ -70,13 +188,28 @@ export default function LoginScreen() {
     setBusy(true);
     hapticMedium();
     try {
+      if (mode === 'link') {
+        await completePendingLink(trimmed, password);
+        setNotice(null);
+        goOnward();
+        return;
+      }
       if (mode === 'signup') {
         await signUp(trimmed, password);
+        // Ask Firebase to send the confirmation link now, while we know the
+        // address is fresh in the user's mind. A failure here must not undo a
+        // successful sign-up, so it only ever becomes a notice.
+        try {
+          await sendVerificationEmail();
+          setNotice(`We sent a confirmation link to ${trimmed}.`);
+        } catch {
+          setNotice('Account created. We could not send the confirmation email — try again later.');
+        }
         router.replace('/onboarding');
         return;
       }
       await signIn(trimmed, password);
-      router.replace(state.hasCompletedOnboarding ? '/(tabs)' : '/onboarding');
+      goOnward();
     } catch (err) {
       setError(authErrorMessage(err));
     } finally {
@@ -103,40 +236,34 @@ export default function LoginScreen() {
     }
   };
 
-  const handleGoogle = () => {
-    hapticMedium();
-    Alert.alert(
-      'Google sign-in',
-      'Google sign-in is not connected yet. Use your email and password.'
-    );
+  const switchMode = (next: Mode) => {
+    hapticTap();
+    setMode(next);
+    setConfirmPassword('');
+    setError(null);
+    setNotice(null);
   };
 
-  const renderField = (
-    icon: IconName,
-    props: React.ComponentProps<typeof TextInput>,
-    trailing?: React.ReactNode
-  ) => (
-    <View style={styles.field}>
-      <View
-        style={[
-          styles.inputWrap,
-          {
-            backgroundColor: colors.surface,
-            borderColor: error ? colors.bad : colors.lineStrong,
-          },
-        ]}
-      >
-        <Icon name={icon} size={18} color={error ? colors.bad : colors.muted} />
-        <TextInput
-          placeholderTextColor={colors.muted}
-          style={[styles.input, { color: colors.ink }]}
-          editable={!busy}
-          {...props}
-        />
-        {trailing}
-      </View>
-    </View>
-  );
+  const headings: Record<Mode, { title: string; sub: string }> = {
+    login: { title: 'Welcome back', sub: "Log in to see today's targets." },
+    signup: {
+      title: 'Create your account',
+      sub: 'Use your email and a password to get started.',
+    },
+    link: {
+      title: 'Connect your accounts',
+      sub: 'Enter the password you already use, once.',
+    },
+  };
+  const submitLabel: Record<Mode, string> = {
+    login: 'Log in',
+    signup: 'Create account',
+    link: 'Connect accounts',
+  };
+
+  // Social sign-in belongs on the way *in*, not halfway through creating an
+  // account or confirming a password.
+  const showSocial = mode === 'login' && (google.available || apple.available);
 
   return (
     <SafeAreaView style={[styles.safe, { backgroundColor: colors.bg }]}>
@@ -175,113 +302,119 @@ export default function LoginScreen() {
               <BrandLockup />
             </View>
 
-            <Text style={[styles.heading, { color: colors.ink }]}>
-              {mode === 'login' ? 'Welcome back' : 'Create your account'}
-            </Text>
-            <Text style={[styles.sub, { color: colors.muted }]}>
-              {mode === 'login'
-                ? "Log in to see today's targets."
-                : 'Use your email and a password to get started.'}
-            </Text>
+            <Text style={[styles.heading, { color: colors.ink }]}>{headings[mode].title}</Text>
+            <Text style={[styles.sub, { color: colors.muted }]}>{headings[mode].sub}</Text>
 
-            {renderField('user', {
-              value: email,
-              onChangeText: (t) => {
+            {notice ? (
+              <Text style={[styles.notice, { color: colors.brandText }]}>{notice}</Text>
+            ) : null}
+
+            <AuthField
+              icon="user"
+              invalid={!!error}
+              editable={!working && mode !== 'link'}
+              value={email}
+              onChangeText={(t) => {
                 setEmail(t);
                 if (error) setError(null);
-              },
-              placeholder: 'you@email.com',
-              keyboardType: 'email-address',
-              autoCapitalize: 'none',
-              autoCorrect: false,
-              autoComplete: 'email',
-              textContentType: 'emailAddress',
-              returnKeyType: 'next',
-              onSubmitEditing: () => passwordRef.current?.focus(),
-              submitBehavior: 'submit',
-              accessibilityLabel: 'Email',
-            })}
+              }}
+              placeholder="you@email.com"
+              keyboardType="email-address"
+              autoCapitalize="none"
+              autoCorrect={false}
+              autoComplete="email"
+              textContentType="emailAddress"
+              returnKeyType="next"
+              onSubmitEditing={() => passwordRef.current?.focus()}
+              submitBehavior="submit"
+              accessibilityLabel="Email"
+            />
 
             {error ? <Text style={[styles.err, { color: colors.bad }]}>{error}</Text> : null}
 
-            {renderField(
-              'lock',
-              {
-                ref: passwordRef,
-                value: password,
-                onChangeText: (t) => {
-                  setPassword(t);
+            <AuthField
+              icon="lock"
+              invalid={!!error}
+              editable={!working}
+              inputRef={passwordRef}
+              value={password}
+              onChangeText={(t) => {
+                setPassword(t);
+                if (error) setError(null);
+              }}
+              placeholder="Password"
+              secureTextEntry={!showPassword}
+              autoCapitalize="none"
+              autoCorrect={false}
+              autoComplete={mode === 'signup' ? 'new-password' : 'current-password'}
+              textContentType={mode === 'signup' ? 'newPassword' : 'password'}
+              returnKeyType={mode === 'signup' ? 'next' : 'go'}
+              onSubmitEditing={mode === 'signup' ? undefined : handleSubmit}
+              accessibilityLabel="Password"
+              trailing={
+                <Pressable
+                  onPress={() => {
+                    hapticSelect();
+                    setShowPassword((v) => !v);
+                  }}
+                  hitSlop={10}
+                  accessibilityRole="button"
+                  accessibilityLabel={showPassword ? 'Hide password' : 'Show password'}
+                >
+                  <Icon name={showPassword ? 'eyeOff' : 'eye'} size={18} color={colors.muted} />
+                </Pressable>
+              }
+            />
+
+            {mode === 'signup' ? (
+              <AuthField
+                icon="lock"
+                invalid={!!error}
+                editable={!working}
+                value={confirmPassword}
+                onChangeText={(t) => {
+                  setConfirmPassword(t);
                   if (error) setError(null);
-                },
-                placeholder: 'Password',
-                secureTextEntry: !showPassword,
-                autoCapitalize: 'none',
-                autoCorrect: false,
-                autoComplete: mode === 'login' ? 'current-password' : 'new-password',
-                textContentType: mode === 'login' ? 'password' : 'newPassword',
-                returnKeyType: mode === 'signup' ? 'next' : 'go',
-                onSubmitEditing: mode === 'login' ? handleSubmit : undefined,
-                accessibilityLabel: 'Password',
-              },
-              <Pressable
-                onPress={() => {
-                  hapticSelect();
-                  setShowPassword((v) => !v);
                 }}
-                hitSlop={10}
-                accessibilityRole="button"
-                accessibilityLabel={showPassword ? 'Hide password' : 'Show password'}
-              >
-                <Icon name={showPassword ? 'eyeOff' : 'eye'} size={18} color={colors.muted} />
-              </Pressable>
-            )}
+                placeholder="Confirm password"
+                secureTextEntry={!showPassword}
+                autoCapitalize="none"
+                autoCorrect={false}
+                autoComplete="new-password"
+                textContentType="newPassword"
+                returnKeyType="go"
+                onSubmitEditing={handleSubmit}
+                accessibilityLabel="Confirm password"
+              />
+            ) : null}
 
-            {mode === 'signup'
-              ? renderField('lock', {
-                  value: confirmPassword,
-                  onChangeText: (t) => {
-                    setConfirmPassword(t);
-                    if (error) setError(null);
-                  },
-                  placeholder: 'Confirm password',
-                  secureTextEntry: !showPassword,
-                  autoCapitalize: 'none',
-                  autoCorrect: false,
-                  autoComplete: 'new-password',
-                  textContentType: 'newPassword',
-                  returnKeyType: 'go',
-                  onSubmitEditing: handleSubmit,
-                  accessibilityLabel: 'Confirm password',
-                })
-              : null}
-
-            {mode === 'login' ? (
-              <Pressable onPress={handleForgotPassword} disabled={busy} style={styles.forgotWrap}>
+            {mode === 'signup' ? (
+              <View style={styles.forgotSpacer} />
+            ) : (
+              <Pressable onPress={handleForgotPassword} disabled={working} style={styles.forgotWrap}>
                 <Text style={[styles.link, { color: colors.brandText }]}>Forgot password?</Text>
               </Pressable>
-            ) : (
-              <View style={styles.forgotSpacer} />
             )}
 
             <Pressable
               onPress={handleSubmit}
-              disabled={busy}
+              disabled={working}
               accessibilityRole="button"
               style={({ pressed }) => [
                 styles.solidBtn,
                 {
                   backgroundColor: colors.brand,
-                  opacity: busy ? 0.7 : pressed ? 0.88 : 1,
-                  transform: [{ scale: pressed && !busy ? 0.985 : 1 }],
+                  opacity: working ? 0.7 : pressed ? 0.88 : 1,
+                  transform: [{ scale: pressed && !working ? 0.985 : 1 }],
                 },
               ]}
             >
               <Text style={[styles.solidBtnText, { color: colors.brandInk }]}>
-                {busy ? 'Please wait…' : mode === 'login' ? 'Log in' : 'Create account'}
+                {working ? 'Please wait…' : submitLabel[mode]}
               </Text>
             </Pressable>
 
-            {mode === 'login' ? (
+            {showSocial ? (
               <>
                 <View style={styles.orRow}>
                   <View style={[styles.orLine, { backgroundColor: colors.lineStrong }]} />
@@ -289,19 +422,51 @@ export default function LoginScreen() {
                   <View style={[styles.orLine, { backgroundColor: colors.lineStrong }]} />
                 </View>
 
-                <Pressable
-                  onPress={handleGoogle}
-                  accessibilityRole="button"
-                  accessibilityLabel="Sign in with Google"
-                  style={({ pressed }) => [styles.googleBtn, { opacity: pressed ? 0.85 : 1 }]}
-                >
-                  <Image
-                    source={themeMode === 'dark' ? GOOGLE_BTN.dark : GOOGLE_BTN.light}
-                    style={styles.googleImg}
-                    resizeMode="contain"
-                    accessible={false}
-                  />
-                </Pressable>
+                <View style={styles.socialStack}>
+                  {google.available ? (
+                    <Pressable
+                      onPress={() => runSocial(google.signIn)}
+                      disabled={working}
+                      accessibilityRole="button"
+                      accessibilityLabel="Sign in with Google"
+                      style={({ pressed }) => [
+                        styles.googleBtn,
+                        { opacity: working ? 0.6 : pressed ? 0.85 : 1 },
+                      ]}
+                    >
+                      <Image
+                        source={themeMode === 'dark' ? GOOGLE_BTN.dark : GOOGLE_BTN.light}
+                        style={styles.googleImg}
+                        resizeMode="contain"
+                        accessible={false}
+                      />
+                    </Pressable>
+                  ) : null}
+
+                  {/*
+                    Apple's own button component, for the same reason Google's
+                    asset is used above: the Human Interface Guidelines fix the
+                    mark, the wording and the corner radius, and an imitation
+                    is grounds for review rejection. It is also why Apple
+                    sign-in has to be offered at all once Google is — see
+                    docs/AUTH.md.
+                  */}
+                  {apple.available ? (
+                    <AppleAuthentication.AppleAuthenticationButton
+                      buttonType={
+                        AppleAuthentication.AppleAuthenticationButtonType.SIGN_IN
+                      }
+                      buttonStyle={
+                        themeMode === 'dark'
+                          ? AppleAuthentication.AppleAuthenticationButtonStyle.WHITE
+                          : AppleAuthentication.AppleAuthenticationButtonStyle.BLACK
+                      }
+                      cornerRadius={RADII.pill}
+                      style={styles.appleBtn}
+                      onPress={() => runSocial(apple.signIn)}
+                    />
+                  ) : null}
+                </View>
               </>
             ) : null}
 
@@ -309,30 +474,19 @@ export default function LoginScreen() {
               {mode === 'login' ? (
                 <>
                   <Text style={[styles.footText, { color: colors.muted }]}>New here? </Text>
-                  <Pressable
-                    onPress={() => {
-                      hapticTap();
-                      setMode('signup');
-                      setError(null);
-                    }}
-                  >
+                  <Pressable onPress={() => switchMode('signup')}>
                     <Text style={[styles.link, { color: colors.brandText }]}>Create an account</Text>
                   </Pressable>
                 </>
               ) : (
                 <>
                   <Text style={[styles.footText, { color: colors.muted }]}>
-                    Already have an account?{' '}
+                    {mode === 'link' ? 'Rather not? ' : 'Already have an account? '}
                   </Text>
-                  <Pressable
-                    onPress={() => {
-                      hapticTap();
-                      setMode('login');
-                      setConfirmPassword('');
-                      setError(null);
-                    }}
-                  >
-                    <Text style={[styles.link, { color: colors.brandText }]}>Log in</Text>
+                  <Pressable onPress={() => switchMode('login')}>
+                    <Text style={[styles.link, { color: colors.brandText }]}>
+                      {mode === 'link' ? 'Go back' : 'Log in'}
+                    </Text>
                   </Pressable>
                 </>
               )}
@@ -392,6 +546,13 @@ const styles = StyleSheet.create({
     marginTop: 8,
     marginBottom: 28,
   },
+  notice: {
+    fontFamily: FONTS.medium,
+    fontSize: 13,
+    textAlign: 'center',
+    marginTop: -18,
+    marginBottom: 20,
+  },
   field: {
     gap: 6,
     marginBottom: 14,
@@ -449,12 +610,20 @@ const styles = StyleSheet.create({
     fontFamily: FONTS.regular,
     fontSize: 12,
   },
+  socialStack: {
+    alignItems: 'center',
+    gap: 12,
+  },
   googleBtn: {
     alignSelf: 'center',
   },
   googleImg: {
     height: GOOGLE_BTN_HEIGHT,
-    width: GOOGLE_BTN_HEIGHT * GOOGLE_BTN_ASPECT,
+    width: GOOGLE_BTN_WIDTH,
+  },
+  appleBtn: {
+    height: GOOGLE_BTN_HEIGHT,
+    width: GOOGLE_BTN_WIDTH,
   },
   footRow: {
     flexDirection: 'row',

@@ -47,7 +47,13 @@ import {
 } from 'firebase/auth';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Platform } from 'react-native';
-import { auth, authError, authErrorCode, isAuthCancellation } from './firebase';
+import {
+  auth,
+  authError,
+  authErrorCode,
+  isAuthCancellation,
+  reauthenticateWithPassword,
+} from './firebase';
 
 // Closes the sign-in pop-up when the web build is loaded as the OAuth
 // redirect target. A no-op on native, and required on web.
@@ -633,6 +639,5 @@ export async function reauthenticate(options: { password?: string } = {}): Promi
     throw authError('auth/missing-password', 'Enter your password to confirm.');
   }
 
-  const { reauthenticateWithPassword } = await import('./firebase');
   await reauthenticateWithPassword(options.password);
 }

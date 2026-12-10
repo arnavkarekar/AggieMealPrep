@@ -83,6 +83,8 @@ REFERENCE_PER_100G: dict[str, tuple[float, float, float, float, float, float]] =
     "fries": (312, 3.4, 15.0, 41.0, 3.8, 210),
     "oats_cooked": (71, 2.5, 1.5, 12.0, 1.7, 4),
     "granola": (471, 10.0, 20.0, 64.0, 7.0, 30),
+    "pita": (275, 9.1, 1.2, 55.7, 2.2, 536),
+    "peanut_butter": (588, 25.0, 50.0, 20.0, 6.0, 476),
     # Legumes and vegetables
     "beans_pinto": (143, 9.0, 0.7, 26.0, 9.0, 2),
     "beans_black": (132, 8.9, 0.5, 24.0, 8.7, 2),
@@ -343,6 +345,23 @@ DISH_RECIPES: list[tuple[str, Recipe, str]] = [
         [("rice_white", 150), ("chicken_breast", 100), ("vegetables_mixed", 80)],
         "low",
     ),
+    (
+        r"\bgyro\b",
+        [("pita", 70), ("beef_sliced", 85), ("yogurt_greek", 30), ("onion", 20), ("tomato", 20)],
+        "medium",
+    ),
+    (
+        r"\bmozzarella stick|\bcheese stick",
+        [("cheese_mozzarella", 85), ("bread_white", 30), ("oil", 10)],
+        "medium",
+    ),
+    (
+        r"\bp\.?b\.? ?(and|&) ?j\.?\b|peanut butter",
+        [("bread_white", 56), ("peanut_butter", 32), ("syrup", 20)],
+        "medium",
+    ),
+    (r"\b(brownie|blondie)\b", [("cake", 70)], "low"),
+    (r"\bcookie", [("cookie", 60)], "low"),
     # -- drinks ----------------------------------------------------------
     # Estimated too, because a 16 oz latte is 200-odd kcal a student will log.
     (r"\b(drip coffee|americano|espresso|cortado|macchiat|cold brew)\b", [("espresso", 60)], "medium"),

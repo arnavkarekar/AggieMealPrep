@@ -16,12 +16,35 @@ import { FONTS, RADII } from '@/theme/tokens';
 import { useAppState } from '@/store/AppContext';
 import { TagPicker } from '@/components/ui/TagPicker';
 import { ALLERGY_OPTIONS, DIETARY_OPTIONS } from '@/store/dietary';
-import { GoalMode } from '@/store/types';
+import { ActivityLevel, GoalMode, UserProfile } from '@/store/types';
+import {
+  ACTIVITY_LABELS,
+  estimateExpenditure,
+  maxSafeWeeklyRate,
+  rateWarning,
+} from '@/lib/energy';
+import { heightFromInput, weightFromInput } from '@/lib/units';
 import { Icon, IconName } from '@/components/ui/Icons';
 import { RadioOptionCard } from '@/components/ui/RadioOptionCard';
 import { FilterChip } from '@/components/ui/FilterChips';
 
 const TOTAL_STEPS = 4;
+
+const SEX_OPTIONS: { id: UserProfile['sex']; label: string }[] = [
+  { id: 'female', label: 'Female' },
+  { id: 'male', label: 'Male' },
+  { id: 'other', label: 'Prefer not to say' },
+];
+
+const ACTIVITY_ORDER: ActivityLevel[] = ['sedentary', 'light', 'moderate', 'active'];
+
+/** Reusing the existing icon set rather than adding four one-off glyphs. */
+const ACTIVITY_ICONS: Record<ActivityLevel, IconName> = {
+  sedentary: 'minus',
+  light: 'list',
+  moderate: 'target',
+  active: 'arrowUp',
+};
 
 const GOAL_OPTIONS: {
   id: GoalMode;
@@ -62,16 +85,28 @@ export default function OnboardingScreen() {
   // and Step 4 is the signature Goal selection screen from MobileLightOnboarding.html.
   const [step, setStep] = useState(1);
 
+  const [error, setError] = useState<string | null>(null);
+
   // Step 1: About you
   const [fullName, setFullName] = useState(state.profile.fullName);
   const [email, setEmail] = useState(state.profile.email);
-  const [age, setAge] = useState(String(state.profile.age));
+  const [age, setAge] = useState(state.profile.age ? String(state.profile.age) : '');
 
   // Step 2: Body stats
-  const [heightFeet, setHeightFeet] = useState(String(Math.floor(state.profile.heightInches / 12)));
-  const [heightIn, setHeightIn] = useState(String(state.profile.heightInches % 12));
-  const [currentLb, setCurrentLb] = useState(String(state.profile.currentWeightLb));
-  const [goalLb, setGoalLb] = useState(String(state.profile.goalWeightLb));
+  const [heightFeet, setHeightFeet] = useState(
+    state.profile.heightInches ? String(Math.floor(state.profile.heightInches / 12)) : ''
+  );
+  const [heightIn, setHeightIn] = useState(
+    state.profile.heightInches ? String(state.profile.heightInches % 12) : ''
+  );
+  const [currentLb, setCurrentLb] = useState(
+    state.profile.currentWeightLb ? String(state.profile.currentWeightLb) : ''
+  );
+  const [goalLb, setGoalLb] = useState(
+    state.profile.goalWeightLb ? String(state.profile.goalWeightLb) : ''
+  );
+  const [sex, setSex] = useState<UserProfile['sex']>(state.profile.sex);
+  const [activityLevel, setActivityLevel] = useState<ActivityLevel>(state.profile.activityLevel);
 
   // Step 3: Dietary & allergies
   const [dietary, setDietary] = useState<string[]>(state.profile.dietaryTags);
@@ -83,12 +118,72 @@ export default function OnboardingScreen() {
 
   const progressPct = (step / TOTAL_STEPS) * 100;
 
+  // The fastest loss offered is capped at 1 % of body weight a week, so a
+  // 130 lb student is not shown a 1.5 lb/wk option that would put them under a
+  // 1200 kcal floor. The warning below covers anyone who had a faster rate set
+  // already.
+  const weightForPacing = weightFromInput(currentLb, 'imperial') ?? state.profile.currentWeightLb;
+  const rateCap = maxSafeWeeklyRate(weightForPacing);
   const rateChoices =
     goal === 'lose'
-      ? [-0.5, -1.0, -1.5]
+      ? [-0.5, -1.0, -1.5].filter((r) => Math.abs(r) <= rateCap + 0.001)
       : goal === 'build'
         ? [0.25, 0.5, 0.75]
         : [];
+
+  const paceWarning = goal === 'lose' ? rateWarning(rate, weightForPacing) : null;
+
+  const estimate = (() => {
+    const heightInches = heightFromInput('imperial', { feet: heightFeet, inches: heightIn });
+    const weightLb = weightFromInput(currentLb, 'imperial');
+    const parsedAge = parseInt(age, 10);
+    if (heightInches === null || weightLb === null || !Number.isFinite(parsedAge)) return null;
+    return estimateExpenditure({
+      sex,
+      age: parsedAge,
+      heightInches,
+      weightLb,
+      activityLevel,
+    });
+  })();
+
+
+  /**
+   * What is wrong with the current step, or null.
+   *
+   * Onboarding used to let anyone tap through four empty screens and then
+   * substituted the demo profile's name, email, height and weight for whatever
+   * was missing — so a user who skipped it became Jordan Ramirez, 5'8", and got
+   * targets computed for a body that was not theirs. Every step now has to be
+   * answered, and the message says what is missing.
+   */
+  const stepProblem = (which: number): string | null => {
+    if (which === 1) {
+      if (fullName.trim().length < 2) return 'Enter your name.';
+      const trimmedEmail = email.trim();
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(trimmedEmail)) return 'Enter a valid email address.';
+      const parsedAge = parseInt(age, 10);
+      if (!Number.isFinite(parsedAge) || parsedAge < 13 || parsedAge > 100) {
+        return 'Enter an age between 13 and 100.';
+      }
+      return null;
+    }
+    if (which === 2) {
+      if (heightFromInput('imperial', { feet: heightFeet, inches: heightIn }) === null) {
+        return "Enter a height between 3'0\" and 8'0\".";
+      }
+      if (weightFromInput(currentLb, 'imperial') === null) {
+        return 'Enter your current weight in pounds (50–800).';
+      }
+      if (weightFromInput(goalLb, 'imperial') === null) {
+        return 'Enter a goal weight in pounds (50–800).';
+      }
+      return null;
+    }
+    // Step 3 (dietary) is genuinely optional — "no restrictions" is an answer,
+    // and TagPicker's None option records it. Step 4 always has a goal selected.
+    return null;
+  };
 
   const handleBack = () => {
     if (step > 1) {
@@ -99,31 +194,57 @@ export default function OnboardingScreen() {
   };
 
   const handleNext = () => {
+    const problem = stepProblem(step);
+    if (problem) {
+      setError(problem);
+      return;
+    }
+    setError(null);
+
     if (step < TOTAL_STEPS) {
       setStep(step + 1);
       return;
     }
 
-    const totalInches =
-      (parseInt(heightFeet, 10) || 5) * 12 + (parseInt(heightIn, 10) || 8);
-    const parsedWeight = parseFloat(currentLb) || state.profile.currentWeightLb;
-    const parsedGoal = parseFloat(goalLb) || state.profile.goalWeightLb;
-    const parsedAge = parseInt(age, 10) || 20;
+    // Validated above, so the non-null assertions below hold.
+    const heightInches = heightFromInput('imperial', { feet: heightFeet, inches: heightIn })!;
+    const currentWeightLb = weightFromInput(currentLb, 'imperial')!;
+    const goalWeightLb = weightFromInput(goalLb, 'imperial')!;
+    const parsedAge = parseInt(age, 10);
 
+    const trimmedName = fullName.trim();
     completeOnboarding({
       profile: {
-        fullName: fullName.trim() || 'Jordan Ramirez',
-        email: email.trim() || 'jramirez@tamu.edu',
+        fullName: trimmedName,
+        // A username nobody was asked for, derived rather than left blank so
+        // the avatar initials and the More header have something to show.
+        username:
+          trimmedName.toLowerCase().replace(/[^a-z0-9]+/g, '').slice(0, 20) ||
+          email.trim().split('@')[0],
+        email: email.trim(),
+        sex,
         age: parsedAge,
-        heightInches: totalInches,
-        currentWeightLb: parsedWeight,
-        goalWeightLb: parsedGoal,
+        heightInches,
+        startWeightLb: currentWeightLb,
+        currentWeightLb,
+        goalWeightLb,
+        activityLevel,
         dietaryTags: dietary,
         allergies,
       },
       strategy: {
         goal,
         rate: goal === 'maintain' ? 0 : rate,
+        // The number the screen promised: Mifflin-St Jeor from what was just
+        // entered, times an activity factor. The weekly adaptation corrects it
+        // from real logs; this is only where it starts.
+        expenditure: estimateExpenditure({
+          sex,
+          age: parsedAge,
+          heightInches,
+          weightLb: currentWeightLb,
+          activityLevel,
+        }),
       },
     });
     router.replace('/(tabs)');
@@ -182,7 +303,7 @@ export default function OnboardingScreen() {
                   <Text style={[styles.label, { color: colors.muted }]}>Full name</Text>
                   <TextInput
                     value={fullName}
-                    onChangeText={setFullName}
+                    onChangeText={(t) => { setFullName(t); if (error) setError(null); }}
                     placeholder="Jordan Ramirez"
                     placeholderTextColor={colors.muted}
                     style={[
@@ -200,7 +321,7 @@ export default function OnboardingScreen() {
                   <Text style={[styles.label, { color: colors.muted }]}>TAMU email</Text>
                   <TextInput
                     value={email}
-                    onChangeText={setEmail}
+                    onChangeText={(t) => { setEmail(t); if (error) setError(null); }}
                     placeholder="netid@tamu.edu"
                     placeholderTextColor={colors.muted}
                     keyboardType="email-address"
@@ -220,7 +341,7 @@ export default function OnboardingScreen() {
                   <Text style={[styles.label, { color: colors.muted }]}>Age</Text>
                   <TextInput
                     value={age}
-                    onChangeText={setAge}
+                    onChangeText={(t) => { setAge(t); if (error) setError(null); }}
                     keyboardType="number-pad"
                     placeholder="20"
                     placeholderTextColor={colors.muted}
@@ -249,7 +370,7 @@ export default function OnboardingScreen() {
                     <Text style={[styles.label, { color: colors.muted }]}>Height (ft)</Text>
                     <TextInput
                       value={heightFeet}
-                      onChangeText={setHeightFeet}
+                      onChangeText={(t) => { setHeightFeet(t); if (error) setError(null); }}
                       keyboardType="number-pad"
                       style={[
                         styles.input,
@@ -265,7 +386,7 @@ export default function OnboardingScreen() {
                     <Text style={[styles.label, { color: colors.muted }]}>Height (in)</Text>
                     <TextInput
                       value={heightIn}
-                      onChangeText={setHeightIn}
+                      onChangeText={(t) => { setHeightIn(t); if (error) setError(null); }}
                       keyboardType="number-pad"
                       style={[
                         styles.input,
@@ -283,7 +404,7 @@ export default function OnboardingScreen() {
                   <Text style={[styles.label, { color: colors.muted }]}>Current weight (lb)</Text>
                   <TextInput
                     value={currentLb}
-                    onChangeText={setCurrentLb}
+                    onChangeText={(t) => { setCurrentLb(t); if (error) setError(null); }}
                     keyboardType="decimal-pad"
                     style={[
                       styles.input,
@@ -300,7 +421,7 @@ export default function OnboardingScreen() {
                   <Text style={[styles.label, { color: colors.muted }]}>Goal weight (lb)</Text>
                   <TextInput
                     value={goalLb}
-                    onChangeText={setGoalLb}
+                    onChangeText={(t) => { setGoalLb(t); if (error) setError(null); }}
                     keyboardType="decimal-pad"
                     style={[
                       styles.input,
@@ -312,6 +433,43 @@ export default function OnboardingScreen() {
                     ]}
                   />
                 </View>
+
+                <View style={styles.field}>
+                  <Text style={[styles.label, { color: colors.muted }]}>
+                    Sex (for the expenditure formula)
+                  </Text>
+                  <View style={styles.chipRow}>
+                    {SEX_OPTIONS.map((option) => (
+                      <FilterChip
+                        key={option.id}
+                        label={option.label}
+                        selected={sex === option.id}
+                        onPress={() => setSex(option.id)}
+                      />
+                    ))}
+                  </View>
+                </View>
+
+                <View style={styles.field}>
+                  <Text style={[styles.label, { color: colors.muted }]}>How active are you?</Text>
+                  {ACTIVITY_ORDER.map((level) => (
+                    <RadioOptionCard
+                      key={level}
+                      title={ACTIVITY_LABELS[level].title}
+                      subtitle={ACTIVITY_LABELS[level].sub}
+                      icon={ACTIVITY_ICONS[level]}
+                      selected={activityLevel === level}
+                      onPress={() => setActivityLevel(level)}
+                    />
+                  ))}
+                </View>
+
+                {estimate !== null ? (
+                  <Text style={[styles.sub, { color: colors.muted }]}>
+                    Starting estimate: about {estimate.toLocaleString()} kcal a day. This is only a
+                    starting point — it is re-fitted from your logged weight and intake each week.
+                  </Text>
+                ) : null}
               </>
             )}
 
@@ -394,7 +552,21 @@ export default function OnboardingScreen() {
                         );
                       })}
                     </View>
+                    {paceWarning ? (
+                      <Text style={[styles.sub, { color: colors.warn, marginTop: 10 }]}>
+                        {paceWarning}
+                      </Text>
+                    ) : null}
                   </View>
+                ) : null}
+
+                {estimate !== null ? (
+                  <Text style={[styles.sub, { color: colors.muted, marginTop: 16 }]}>
+                    Based on your answers we will start you at about{' '}
+                    {Math.max(1200, estimate + Math.round((goal === 'maintain' ? 0 : rate) * 500))
+                      .toLocaleString()}{' '}
+                    kcal a day, against an estimated {estimate.toLocaleString()} burned.
+                  </Text>
                 ) : null}
               </>
             )}
@@ -402,6 +574,9 @@ export default function OnboardingScreen() {
         </ScrollView>
 
         <View style={styles.ctaWrap}>
+          {error ? (
+            <Text style={[styles.sub, { color: colors.bad, textAlign: 'center' }]}>{error}</Text>
+          ) : null}
           <Pressable
             onPress={handleNext}
             style={({ pressed }) => [
@@ -480,6 +655,11 @@ const styles = StyleSheet.create({
     lineHeight: 22,
     marginTop: 10,
     marginBottom: 26,
+  },
+  chipRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 8,
   },
   rowFields: {
     flexDirection: 'row',

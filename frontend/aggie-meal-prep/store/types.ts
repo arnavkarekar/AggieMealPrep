@@ -2,6 +2,8 @@ export type GoalMode = 'lose' | 'maintain' | 'build';
 export type FoodSource = 'Dining halls' | 'Restaurants' | 'My Foods';
 export type MacroAccent = 'k' | 'p' | 'f' | 'c' | 'brand';
 export type UnitSystem = 'imperial' | 'metric';
+export type Sex = 'male' | 'female' | 'other';
+export type ActivityLevel = 'sedentary' | 'light' | 'moderate' | 'active';
 export type WeightRange = '7D' | '14D' | '30D';
 
 export interface FoodItem {
@@ -51,13 +53,13 @@ export interface UserProfile {
   fullName: string;
   username: string;
   email: string;
-  sex: 'male' | 'female' | 'other';
+  sex: Sex;
   age: number;
   heightInches: number;
   startWeightLb: number;
   currentWeightLb: number;
   goalWeightLb: number;
-  activityLevel: 'sedentary' | 'light' | 'moderate' | 'active';
+  activityLevel: ActivityLevel;
   dietaryTags: string[];
   allergies: string[];
   units: UnitSystem;

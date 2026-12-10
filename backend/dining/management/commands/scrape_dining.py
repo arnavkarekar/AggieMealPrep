@@ -4,6 +4,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from django.conf import settings
+from django.core.management import call_command
 from django.core.management.base import BaseCommand, CommandError
 
 from dining.dineoncampus import scrape
@@ -26,6 +27,11 @@ class Command(BaseCommand):
             action="store_true",
             help="Load data/dining instead of calling Dine On Campus. Use this for the snapshot already on disk.",
         )
+        parser.add_argument(
+            "--curate",
+            action="store_true",
+            help="Run curate_dining for the same date once the raw rows are stored.",
+        )
 
     def handle(self, *args, **options):
         menu_date = options["date"]
@@ -43,6 +49,11 @@ class Command(BaseCommand):
                 f"{counts['items']} items ({counts['usable_items']} usable)."
             )
         )
+        if options["curate"]:
+            # The raw rows are useless to the app on their own, so the daily
+            # job is really "scrape then curate". Chained here rather than in a
+            # shell script so a cron entry cannot run half of it.
+            call_command("curate_dining", date=menu_date)
 
     def _read_snapshot(self, menu_date: str) -> tuple[list[dict], dict]:
         data_dir = Path(settings.DINING_DATA_DIR)

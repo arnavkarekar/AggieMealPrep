@@ -245,6 +245,12 @@ DRINK_WORDS = [
     r"\bsteamer\b",
     r"hot tea",
     r"iced tea",
+    r"\bbeverage\b",
+    r"frappuccino",
+    r"doubleshot",
+    r"oatmilk",
+    r"\b(blonde|dark|light|featured|house) roast\b",
+    r"pike place",
 ]
 
 #: Sauces, dressings and spreads: real items, but a condiment's macros belong
@@ -320,8 +326,19 @@ CONDIMENT_STATION = "Condiments"
 _SMALL_PORTION = re.compile(r"\b(tbsp|tablespoon|tsp|teaspoon|ladle|packet|pump)\b", re.I)
 _VOLUME_PORTION = re.compile(r"\b(\d+(?:\.\d+)?)\s*(fl\s*oz|floz|oz)\b", re.I)
 #: "Blended Bowls" at Shake Smart is a drink station, but an acai bowl eaten
-#: with a spoon is food. A name that says bowl wins over the station.
-_FOOD_OVERRIDE = re.compile(r"\bbowl\b|\bparfait\b|\boatmeal\b|\bwrap\b|\bsandwich\b|\btoast\b", re.I)
+#: with a spoon is food; "Cinnamon Coffee Cake" is cake, not coffee. A name
+#: that says what you chew wins over the station and over a drink keyword.
+_FOOD_OVERRIDE = re.compile(
+    r"\bbowl\b|\bparfait\b|\boatmeal\b|\bwrap\b|\bsandwich\b|\btoast\b|\bcake\b|\bcookie"
+    r"|\bmuffin\b|\bscone\b|\bbagel\b|\bcroissant\b|\bpastr|\bdonut\b|\bdoughnut\b|\bpie\b"
+    r"|\bbread\b|\bbrownie\b|\bsalad\b|\bburrito\b|\btaco\b|\bquesadilla\b|\bpizza\b"
+    r"|\bkolache\b|\bbiscuit\b|\bmelt\b|\bsub\b|\bburger\b|\bbar\b",
+    re.I,
+)
+#: A description that calls the item a beverage settles it. Several dishes at
+#: Sbisa are named like sandwiches ("Design Building Special") and described as
+#: "Iced Beverage with espresso, chocolate and spices".
+_BEVERAGE_DESCRIPTION = re.compile(r"\b(beverage|drink|latte|espresso|brewed|smoothie)\b", re.I)
 
 
 def classify_category(
@@ -329,6 +346,7 @@ def classify_category(
     station: str,
     portion: str,
     publication_quality: str = MenuPublication.Quality.OK,
+    description: str = "",
 ) -> str:
     """Food, drink or condiment for one scraped item."""
     station_key = (station or "").strip().lower()
@@ -340,9 +358,13 @@ def classify_category(
         # A tablespoon of anything is a condiment however it is named.
         return CuratedFood.Category.CONDIMENT
 
-    if DRINK_RE.search(lowered) and not _FOOD_OVERRIDE.search(lowered):
+    if _FOOD_OVERRIDE.search(lowered):
+        return CuratedFood.Category.FOOD
+    if DRINK_RE.search(lowered):
         return CuratedFood.Category.DRINK
-    if station_key in BEVERAGE_STATIONS and not _FOOD_OVERRIDE.search(lowered):
+    if _BEVERAGE_DESCRIPTION.search(description or ""):
+        return CuratedFood.Category.DRINK
+    if station_key in BEVERAGE_STATIONS:
         return CuratedFood.Category.DRINK
 
     if publication_quality == MenuPublication.Quality.MISASSIGNED:
@@ -350,7 +372,7 @@ def classify_category(
         # list wearing food station names, so the station proves nothing and a
         # big liquid portion is the deciding evidence.
         volume = _VOLUME_PORTION.search(portion or "")
-        if volume and float(volume.group(1)) >= 8 and not _FOOD_OVERRIDE.search(lowered):
+        if volume and float(volume.group(1)) >= 8:
             return CuratedFood.Category.DRINK
 
     return CuratedFood.Category.FOOD
@@ -437,7 +459,11 @@ def group_publications(publications) -> dict[tuple[int, str], Group]:
             if not normalized:
                 continue
             category = classify_category(
-                item.name, item.station, item.portion, publication.quality
+                item.name,
+                item.station,
+                item.portion,
+                publication.quality,
+                item.description,
             )
             key = merge_key(normalized, markers)
             bucket = groups.get((publication.location_id, key))
