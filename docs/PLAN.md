@@ -86,6 +86,7 @@ Owns all of `backend/tracker/`, `frontend/store/remote.ts`, `frontend/lib/sync.t
 - D5 Weigh-in entry, meal reminders, unit switching actually applied
 - D6 `docs/API.md`, `docs/DEPLOY.md`, README rewrite
 - D7 End-to-end check: sign up → onboard → log → see targets adapt
+- D8 Client test runner (`package.json` is not in any stream's ownership)
 
 ## Gates every stream must pass
 
@@ -93,5 +94,46 @@ Owns all of `backend/tracker/`, `frontend/store/remote.ts`, `frontend/lib/sync.t
 # backend
 cd backend && .venv/bin/python manage.py check && .venv/bin/python manage.py test
 # client
-cd frontend/aggie-meal-prep && npx tsc --noEmit && npx expo lint
+cd frontend/aggie-meal-prep && npx tsc --noEmit && npx expo lint && npm test
 ```
+
+Run each from the directory shown. `manage.py test` from the repo root finds
+zero tests and still exits 0, which looks exactly like a pass.
+
+## Status
+
+Every task above is done, and all four gates are green: 149 backend tests,
+85 client tests, `tsc --noEmit` and `expo lint` clean, and `expo export
+--platform web` builds all eight routes.
+
+Verified against a running server rather than only in tests:
+
+- The adaptive loop applies. Seeded with 8 weigh-ins trending −1.4 lb/week
+  against 2,000 kcal/day logged, `strategy/adapt` observed 2,700 kcal/day
+  (2000 + 1.4 × 3500 ÷ 7 = 2700, as the arithmetic requires), damped the
+  correction and clamped it to +150, moving 2,350 → 2,500 and saying it had
+  capped it. A second call the same day refused with `too_soon`, which is what
+  makes calling it on every sync safe.
+- `dining/menus/` serves 30 locations with food periods, stations and items
+  carrying their macro source, allergen confidence and price basis.
+- `dining/foods/?on_menu=true` returns 354 dishes, and 184 once `Peanuts` is
+  excluded — the gap is dishes that publish nothing, which the filter drops
+  rather than assume safe.
+
+## Known gaps, deliberately left
+
+- **Google sign-in cannot work in Expo Go.** The `auth.expo.io` proxy was
+  removed in SDK 48; it needs a dev build or web. Email/password and Apple
+  work in Expo Go. Not a bug in the code — a platform constraint.
+- **No shared cache.** Menu caching uses per-process `LocMemCache`, so on
+  multi-instance App Runner a stale menu can live up to 15 minutes per
+  instance. One Redis entry in `CACHES` fixes it when that matters.
+- **`SECURE_HSTS_PRELOAD` is off**, so `check --deploy` reports `security.W021`.
+  Preloading is near-permanent and submitted out of band; it is not a
+  deployment-time toggle.
+- **The bundle id `app.aggiemealprep` is a placeholder.** Apple and Google
+  verify domain ownership, so this needs replacing with a domain the project
+  controls before a store submission.
+- **No automated test drives the UI.** The suite covers pure logic and the
+  write queue; the screens were checked by building them and reading the
+  payloads, not by a rendering test.

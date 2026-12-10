@@ -77,10 +77,22 @@ find . -path ./node_modules -prune -o -name "*conflicted copy*" -print
 
 ## Tests
 
+149 on the server, 85 in the client.
+
 ```bash
 cd backend && .venv/bin/python manage.py test
-cd frontend/aggie-meal-prep && npx tsc --noEmit && npx expo lint
+cd frontend/aggie-meal-prep && npx tsc --noEmit && npx expo lint && npm test
 ```
+
+Run each from the directory shown. `manage.py test` from the repo root finds
+zero tests and exits 0, which is indistinguishable from a pass.
+
+The client suite covers the pure logic worth being sure about: unit conversion
+and input range checks, the Mifflin-St Jeor estimate (checked against the
+equation worked by hand), the food log's day bookkeeping, the offline write
+queue, and the helpers that decide how honestly a dish's macros and allergens
+are described. It needs no credentials — `jest.setup.js` supplies placeholder
+Firebase config, and nothing in the suite touches the network.
 
 ## Repo layout
 
@@ -90,6 +102,7 @@ cd frontend/aggie-meal-prep && npx tsc --noEmit && npx expo lint
 | `backend/dining/` | Dine On Campus scraper, menu curation, public menu endpoints |
 | `backend/tracker/` | Everything a user owns: profile, strategy, food log, weigh-ins |
 | `frontend/aggie-meal-prep/` | The Expo app |
+| `frontend/aggie-meal-prep/__tests__/` | The client suite |
 | `data/dining/` | A real scrape snapshot, so development needs no network |
 | `design/` | Approved screens, the design canvas handoff, the ERD |
 | `docs/` | Plan, API reference, auth setup, deployment |
