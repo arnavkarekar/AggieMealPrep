@@ -15,6 +15,7 @@ import { GoalMode } from '@/store/types';
 import { computeStrategyPlan } from '@/store/seedData';
 import { ScreenHeader } from '@/components/ui/ScreenHeader';
 import { Card } from '@/components/ui/Card';
+import { AdaptCard } from '@/components/ui/AdaptCard';
 import { Icon } from '@/components/ui/Icons';
 import { StrategyVisuals } from '@/components/ui/StrategyVisuals';
 import { SegmentedControl } from '@/components/ui/SegmentedControl';
@@ -153,8 +154,13 @@ export default function StrategyScreen() {
             />
           </Card>
 
+          <Card>
+            <AdaptCard />
+          </Card>
+
           <Text style={[styles.caption, { color: colors.muted }]}>
-            Recalculates every Sunday from your logged weight and intake.
+            Re-fitted from your logged weight and intake, at most once a week. Until there is
+            enough logged to fit, this stays the formula estimate from onboarding.
           </Text>
 
           <Pressable

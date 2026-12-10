@@ -24,6 +24,7 @@ import { TagPicker } from '@/components/ui/TagPicker';
 import { ALLERGY_OPTIONS, DIETARY_OPTIONS } from '@/store/dietary';
 import { DEFAULT_MEAL_REMINDERS, setMealRemindersEnabled } from '@/lib/notifications';
 import { exportAppState } from '@/lib/exportData';
+import { deleteAccountEverywhere } from '@/lib/account';
 import {
   heightFromInput,
   inchesToCm,
@@ -159,18 +160,47 @@ export default function MoreScreen() {
     }
   };
 
+  const [deleteBusy, setDeleteBusy] = useState(false);
+
+  /**
+   * Delete the account everywhere, not just on this phone.
+   *
+   * The old version cleared the local cache and went back to login, which left
+   * the Firebase account and every server row intact — signing back in handed
+   * the data straight back. The local wipe now happens only once the server
+   * confirms the delete, so a failure cannot look like a success.
+   */
   const handleDeleteAccount = () => {
+    if (deleteBusy) return;
     Alert.alert(
       'Delete account?',
-      'This clears your local profile, food logs, and strategy settings and returns to onboarding.',
+      'This permanently deletes your profile, food log, weigh-ins and saved foods, here and on our servers. It cannot be undone.',
       [
         { text: 'Cancel', style: 'cancel' },
         {
-          text: 'Delete',
+          text: 'Delete everything',
           style: 'destructive',
-          onPress: () => {
-            resetAllData();
-            router.replace('/login');
+          onPress: async () => {
+            setDeleteBusy(true);
+            try {
+              const result = await deleteAccountEverywhere();
+              if (result.status === 'deleted') {
+                // Only now is it safe to drop the local copy and the queue.
+                resetAllData();
+                router.replace('/login');
+                return;
+              }
+              if (result.status === 'reauth_required') {
+                Alert.alert(
+                  'Confirm it is you',
+                  'Deleting an account needs a recent sign-in. Sign out, sign back in, and try again within five minutes.'
+                );
+                return;
+              }
+              Alert.alert('Could not delete your account', result.message);
+            } finally {
+              setDeleteBusy(false);
+            }
           },
         },
       ]

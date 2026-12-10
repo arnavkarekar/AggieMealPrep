@@ -16,6 +16,7 @@ import { useTheme } from '@/theme/ThemeContext';
 import { FONTS, RADII } from '@/theme/tokens';
 import { useAppState } from '@/store/AppContext';
 import { ScreenHeader } from '@/components/ui/ScreenHeader';
+import { SyncBanner } from '@/components/ui/SyncBanner';
 import { Card } from '@/components/ui/Card';
 import { CalorieGauge } from '@/components/ui/CalorieGauge';
 import { MacroBars } from '@/components/ui/MacroBars';
@@ -82,6 +83,8 @@ export default function DashboardScreen() {
         refreshControl={refreshControl}
       >
         <ScreenHeader eyebrow={todayLabel} title="Dashboard" />
+
+        <SyncBanner />
 
         <View style={styles.body}>
           <Card>

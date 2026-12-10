@@ -16,6 +16,7 @@ import { FONTS, RADII } from '@/theme/tokens';
 import { useAppState } from '@/store/AppContext';
 import { FoodLogEntry, MacroAccent } from '@/store/types';
 import { ScreenHeader } from '@/components/ui/ScreenHeader';
+import { SyncBanner } from '@/components/ui/SyncBanner';
 import { Icon } from '@/components/ui/Icons';
 import { PricePill } from '@/components/ui/PricePill';
 import { PriceInput } from '@/components/ui/PriceInput';
@@ -101,6 +102,8 @@ export default function FoodLogScreen() {
         keyboardShouldPersistTaps="handled"
       >
         <ScreenHeader eyebrow={monthLabel(state.logDays)} title="Food Log" />
+
+        <SyncBanner />
 
         <View style={styles.body}>
           <View style={[styles.searchPlain, { borderBottomColor: colors.lineStrong }]}>

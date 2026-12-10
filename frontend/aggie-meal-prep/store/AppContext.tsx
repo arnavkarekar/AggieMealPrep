@@ -260,6 +260,26 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
           return next;
         });
         setRemoteError(null);
+
+        // Ask the server to re-fit expenditure from logged data. It is the
+        // other half of the adaptive targets the app promises, and nothing
+        // else would ever trigger it — a user who never opens Strategy would
+        // keep the formula estimate forever. Safe to call on every read: the
+        // server refuses within six days of the last applied correction, and
+        // refuses outright on thin data, so this is a no-op until it is not.
+        try {
+          const adaptation = await remote.adaptStrategy();
+          if (adaptation.applied && ownerUid.current === uid) {
+            setState((prev) => {
+              const next = { ...prev, strategy: adaptation.strategy };
+              writeCache(next);
+              return next;
+            });
+          }
+        } catch {
+          // Adapting is an improvement, not a requirement. A failure here must
+          // not make a successful read look like a failed one.
+        }
       } catch (error) {
         // A failed read is not a failure for the user: the cache is already on
         // screen. Record it so the UI can admit the data may be stale.
