@@ -163,8 +163,18 @@ export default function AddFoodScreen() {
     router.back();
   };
 
-  // Sheet computed nutrition
-  const sheetStats = useMemo(() => {
+  // Destructured before the memo rather than reached into inside it: React
+  // Compiler cannot correlate a `todayTotals.kcal` dependency with the value
+  // the body reads, and refuses to compile the component when it cannot.
+  const { kcal: eatenKcal, spend: spentToday } = todayTotals;
+
+  // Sheet computed nutrition.
+  //
+  // Not memoized: it is a dozen multiplications on scalars, and React Compiler
+  // drops a useMemo it judges unnecessary — which then trips its own
+  // "manual memoization not preserved" check and stops it optimizing the whole
+  // screen. An IIFE keeps the early return without the hook.
+  const sheetStats = (() => {
     if (!selectedFood) return null;
     const factor = (unitIdx === 1 ? selectedFood.altFactor : 1) * qty;
     const kcal = Math.round(selectedFood.kcal * factor);
@@ -182,8 +192,8 @@ export default function AddFoodScreen() {
     const pPct = Math.min(100, Math.round((p / Math.max(1, plan.protein)) * 100));
     const fPct = Math.min(100, Math.round((f / Math.max(1, plan.fat)) * 100));
     const cPct = Math.min(100, Math.round((c / Math.max(1, plan.carbs)) * 100));
-    const afterLeft = plan.target - (todayTotals.kcal + kcal);
-    const afterSpend = Math.round((todayTotals.spend + price) * 100) / 100;
+    const afterLeft = plan.target - (eatenKcal + kcal);
+    const afterSpend = Math.round((spentToday + price) * 100) / 100;
     return {
       kcal,
       p,
@@ -199,7 +209,7 @@ export default function AddFoodScreen() {
       afterSpend,
       over: afterLeft < 0,
     };
-  }, [selectedFood, unitIdx, qty, customSheetPrice, plan, todayTotals.kcal, todayTotals.spend]);
+  })();
 
   return (
     <SafeAreaView style={[styles.safe, { backgroundColor: colors.bg }]}>

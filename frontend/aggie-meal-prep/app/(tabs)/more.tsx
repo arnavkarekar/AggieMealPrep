@@ -23,6 +23,7 @@ import { usePullToRefresh } from '@/hooks/usePullToRefresh';
 import { TagPicker } from '@/components/ui/TagPicker';
 import { ALLERGY_OPTIONS, DIETARY_OPTIONS } from '@/store/dietary';
 import { DEFAULT_MEAL_REMINDERS, setMealRemindersEnabled } from '@/lib/notifications';
+import { exportAppState } from '@/lib/exportData';
 import {
   heightFromInput,
   inchesToCm,
@@ -131,12 +132,31 @@ export default function MoreScreen() {
     updateProfile({ units: profile.units === 'imperial' ? 'metric' : 'imperial' });
   };
 
-  const handleExport = () => {
-    const totalEntries = state.logDays.reduce((acc, d) => acc + d.items.length, 0);
-    Alert.alert(
-      'Data Export Ready',
-      `Prepared JSON export for ${profile.fullName} (${totalEntries} food log entries, target ${plan.target} kcal/day).`
-    );
+  const [exportBusy, setExportBusy] = useState(false);
+
+  const handleExport = async () => {
+    if (exportBusy) return;
+    setExportBusy(true);
+    try {
+      const result = await exportAppState(state);
+      if (result.status === 'unsupported') {
+        Alert.alert(
+          'Not available on web',
+          'Open AggieMealPrep on your phone to export your log as a file.'
+        );
+      } else if (result.status === 'written') {
+        Alert.alert(
+          'Export saved',
+          `${result.entries} food log entries were written to ${result.uri}.`
+        );
+      }
+      // The 'shared' case needs no alert: the share sheet already told the user
+      // what happened, and a confirmation on top of it is noise.
+    } catch {
+      Alert.alert('Export failed', 'The file could not be written. Try again.');
+    } finally {
+      setExportBusy(false);
+    }
   };
 
   const handleDeleteAccount = () => {
