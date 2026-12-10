@@ -360,12 +360,17 @@ export default function MoreScreen() {
                 label: 'Export my data',
                 onPress: handleExport,
               })}
-              {renderRow({
-                icon: 'dashboard',
-                label: 'Dev UI Kit',
-                sub: 'Numbered component catalog (/dev)',
-                onPress: () => router.push('/dev'),
-              })}
+              {/* The component catalogue is a build-time tool, not a feature.
+                  __DEV__ is false in a release bundle, so shipping users never
+                  see a row that opens an internal design reference. */}
+              {__DEV__
+                ? renderRow({
+                    icon: 'dashboard',
+                    label: 'Dev UI Kit',
+                    sub: 'Numbered component catalog (/dev)',
+                    onPress: () => router.push('/dev'),
+                  })
+                : null}
             </View>
           </View>
 
