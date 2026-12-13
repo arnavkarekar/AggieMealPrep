@@ -299,8 +299,9 @@ behind which the next sign-in quietly replaces with a fresh empty account.
 
 ## Running the server without a service account
 
-`backend/config/serviceAccountKey.json` is not in the repository and must not
-be. Without it `settings.FIREBASE_READY` is `False`, and
+`backend/secrets/firebase-admin.json` is not in the repository and must not
+be; `backend/secrets/` is gitignored whole. `backend/secrets/README.md` says
+how to get the key and how to tell it apart from the public web config. Without it `settings.FIREBASE_READY` is `False`, and
 `FirebaseAuthentication` refuses every token rather than trusting what it
 cannot verify — which is the right failure, but makes the API unusable.
 

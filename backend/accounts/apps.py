@@ -48,6 +48,6 @@ class AccountsConfig(AppConfig):
                 "No Firebase service account: every authenticated request will "
                 "be rejected. Download one from the Firebase console under "
                 "Project Settings -> Service accounts -> Generate new private "
-                "key, then drop it in backend/ or set "
+                "key, then save it as backend/secrets/firebase-admin.json or set "
                 "FIREBASE_SERVICE_ACCOUNT_JSON."
             )

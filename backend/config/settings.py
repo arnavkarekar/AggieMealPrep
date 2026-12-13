@@ -48,17 +48,22 @@ def _env_list(name: str, default: list[str]) -> list[str]:
 # Admin SDK key only. The web config (apiKey, appId, ...) is not a service
 # account and is read by the Expo app instead. In production the same JSON is
 # supplied through FIREBASE_SERVICE_ACCOUNT_JSON rather than a file on disk.
+FIREBASE_SECRETS_DIR = BASE_DIR / "secrets"
+
 FIREBASE_CREDENTIALS_PATH = Path(
-    os.environ.get("FIREBASE_CREDENTIALS_PATH", BASE_DIR / "config" / "serviceAccountKey.json")
+    os.environ.get("FIREBASE_CREDENTIALS_PATH", FIREBASE_SECRETS_DIR / "firebase-admin.json")
 )
 
-#: Where Firebase's own download lands if you just drop it in the repo.
-#: "Generate new private key" saves a file named like
-#: ``aggiemealprep-firebase-adminsdk-fbsvc-ceb8748ae7.json``, and expecting
+#: The key's home is ``backend/secrets/firebase-admin.json`` -- one gitignored
+#: directory, named for what is in it, so nothing secret sits next to code.
+#:
+#: These globs are the fallback. "Generate new private key" saves a file named
+#: like ``aggiemealprep-firebase-adminsdk-fbsvc-ceb8748ae7.json``, and expecting
 #: someone to rename it to match a path they cannot see is a good way to spend
-#: an afternoon on a 401. Any of these globs is accepted; the explicit
-#: FIREBASE_CREDENTIALS_PATH and FIREBASE_SERVICE_ACCOUNT_JSON still win.
-FIREBASE_KEY_GLOBS = ("*-firebase-adminsdk-*.json", "serviceAccount*.json")
+#: an afternoon on a 401, so the download is accepted as-is wherever it lands in
+#: ``backend/``. The explicit FIREBASE_CREDENTIALS_PATH and
+#: FIREBASE_SERVICE_ACCOUNT_JSON still win.
+FIREBASE_KEY_GLOBS = ("firebase-admin*.json", "*-firebase-adminsdk-*.json", "serviceAccount*.json")
 
 
 def _looks_like_service_account(info: object) -> bool:
@@ -86,7 +91,7 @@ def _discover_service_account() -> tuple[dict | None, list[Path]]:
     token and no clue why.
     """
     rejected: list[Path] = []
-    for directory in (BASE_DIR, BASE_DIR / "config"):
+    for directory in (FIREBASE_SECRETS_DIR, BASE_DIR, BASE_DIR / "config"):
         for pattern in FIREBASE_KEY_GLOBS:
             for candidate in sorted(directory.glob(pattern)):
                 info = _read_json(candidate)

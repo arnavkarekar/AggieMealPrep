@@ -30,7 +30,7 @@ aws secretsmanager create-secret --name aggiemealprep/database-url \
 # The Firebase Admin SDK service account, as one JSON string. This is what
 # lets the API verify ID tokens; without it every request is rejected.
 aws secretsmanager create-secret --name aggiemealprep/firebase-service-account \
-  --secret-string "$(cat serviceAccountKey.json)"
+  --secret-string "$(cat backend/secrets/firebase-admin.json)"
 
 aws secretsmanager create-secret --name aggiemealprep/allowed-hosts \
   --secret-string 'api.aggiemealprep.com,.apprunner.amazonaws.com'

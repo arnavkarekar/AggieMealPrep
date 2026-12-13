@@ -160,16 +160,21 @@ class ConfiguredCheckoutTests(SimpleTestCase):
             )
         )
 
-    def test_the_rejected_list_names_the_file_that_fooled_us(self):
+    def test_a_file_at_the_default_path_is_never_silently_ignored(self):
         from django.conf import settings
 
-        # This checkout still has the web config sitting at the path settings
-        # tries first. Being *in* the rejected list is the correct outcome: it
-        # is what puts the explanation in the startup log.
-        if settings.FIREBASE_CREDENTIALS_PATH.is_file():
-            self.assertIn(
-                settings.FIREBASE_CREDENTIALS_PATH,
-                settings.FIREBASE_REJECTED_FILES,
-                "A file at the default path parsed as a credential; if that is "
-                "intended, FIREBASE_READY should have come from it.",
-            )
+        # Whatever sits at the path settings tries first, exactly one of two
+        # things must be true of it: it loaded, or it is named in the rejected
+        # list. The third outcome -- parsed, discarded, unmentioned -- is the
+        # one that costs an afternoon, because the server then 401s everything
+        # and says nothing about why.
+        path = settings.FIREBASE_CREDENTIALS_PATH
+        if not path.is_file():
+            self.skipTest(f"No file at {path}; nothing to account for.")
+        loaded = settings.FIREBASE_READY and app_settings._looks_like_service_account(
+            app_settings._read_json(path)
+        )
+        self.assertTrue(
+            loaded or path in settings.FIREBASE_REJECTED_FILES,
+            f"{path} exists but neither loaded nor got reported as a near-miss.",
+        )

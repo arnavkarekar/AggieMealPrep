@@ -43,8 +43,8 @@ The client finds the API on its own in development: with no
 `EXPO_PUBLIC_API_URL` set it uses the Expo dev server's LAN address on port
 8000, which is the address a phone running Expo Go can actually reach.
 
-Without a Firebase service account at `backend/config/serviceAccountKey.json`
-the API cannot verify tokens and rejects every authenticated request. For
+Without a Firebase Admin SDK key at `backend/secrets/firebase-admin.json`
+(see `backend/secrets/README.md`) the API cannot verify tokens and rejects every authenticated request. For
 local work without one, set `DEV_FAKE_UID=devuser` in `backend/.env` — it is
 ignored unless `DJANGO_DEBUG` is on, so it cannot leak into a deployment.
 
