@@ -52,9 +52,65 @@ FIREBASE_CREDENTIALS_PATH = Path(
     os.environ.get("FIREBASE_CREDENTIALS_PATH", BASE_DIR / "config" / "serviceAccountKey.json")
 )
 
+#: Where Firebase's own download lands if you just drop it in the repo.
+#: "Generate new private key" saves a file named like
+#: ``aggiemealprep-firebase-adminsdk-fbsvc-ceb8748ae7.json``, and expecting
+#: someone to rename it to match a path they cannot see is a good way to spend
+#: an afternoon on a 401. Any of these globs is accepted; the explicit
+#: FIREBASE_CREDENTIALS_PATH and FIREBASE_SERVICE_ACCOUNT_JSON still win.
+FIREBASE_KEY_GLOBS = ("*-firebase-adminsdk-*.json", "serviceAccount*.json")
+
+
+def _looks_like_service_account(info: object) -> bool:
+    return (
+        isinstance(info, dict)
+        and info.get("type") == "service_account"
+        and bool(info.get("private_key"))
+    )
+
+
+def _read_json(path: Path) -> dict | None:
+    try:
+        with path.open() as handle:
+            return json.load(handle)
+    except (OSError, json.JSONDecodeError):
+        return None
+
+
+def _discover_service_account() -> tuple[dict | None, list[Path]]:
+    """Find an Admin SDK key on disk, and report near-misses.
+
+    The near-misses matter. The web config is often saved as
+    ``serviceAccountKey.json`` because the name sounds right, and a loader that
+    silently returns None for it leaves you with a server that rejects every
+    token and no clue why.
+    """
+    rejected: list[Path] = []
+    for directory in (BASE_DIR, BASE_DIR / "config"):
+        for pattern in FIREBASE_KEY_GLOBS:
+            for candidate in sorted(directory.glob(pattern)):
+                info = _read_json(candidate)
+                if _looks_like_service_account(info):
+                    return info, rejected
+                if info is not None:
+                    rejected.append(candidate)
+    return None, rejected
+
 #: Set when the Admin SDK came up. ``accounts.authentication`` refuses to verify
 #: tokens without it rather than silently trusting whatever it is handed.
 FIREBASE_READY = False
+
+
+#: Files that exist, parse, but are not Admin SDK keys. Reported once at
+#: startup so the cause of a 401 is in the log instead of in a debugger.
+FIREBASE_REJECTED_FILES: list[Path] = []
+
+
+def _note_rejected(path: Path) -> None:
+    """Record a near-miss once. Settings reads the key more than once (the
+    project id is taken from it too), so appending blindly double-reports."""
+    if path not in FIREBASE_REJECTED_FILES:
+        FIREBASE_REJECTED_FILES.append(path)
 
 
 def _firebase_service_account() -> dict | None:
@@ -64,18 +120,23 @@ def _firebase_service_account() -> dict | None:
             return json.loads(inline)
         except json.JSONDecodeError:
             return None
+
     if FIREBASE_CREDENTIALS_PATH.is_file():
-        with FIREBASE_CREDENTIALS_PATH.open() as handle:
-            try:
-                return json.load(handle)
-            except json.JSONDecodeError:
-                return None
-    return None
+        info = _read_json(FIREBASE_CREDENTIALS_PATH)
+        if _looks_like_service_account(info):
+            return info
+        if info is not None:
+            _note_rejected(FIREBASE_CREDENTIALS_PATH)
+
+    info, rejected = _discover_service_account()
+    for path in rejected:
+        _note_rejected(path)
+    return info
 
 
 def _init_firebase() -> bool:
     info = _firebase_service_account()
-    if not info or info.get("type") != "service_account" or "private_key" not in info:
+    if not _looks_like_service_account(info):
         return False
     import firebase_admin
     from firebase_admin import credentials
