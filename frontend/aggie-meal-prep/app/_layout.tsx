@@ -35,7 +35,9 @@ import {
 export { ErrorBoundary } from 'expo-router';
 
 export const unstable_settings = {
-  initialRouteName: 'login',
+  // `initialRouteName` was renamed `anchor` in expo-router 58; the old key
+  // still works but logs a deprecation on every bundle.
+  anchor: 'login',
 };
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
